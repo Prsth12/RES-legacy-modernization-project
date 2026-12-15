@@ -1,0 +1,63 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-4 col-xs-12">
+        <h2>User Work Log Report</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8 col-xs-12">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li class="active">
+                <strong>User Work Log</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="ibox-content">
+    <form name="useractivity"  novalidate>
+        <div class="row">
+            <div class="col-md-2"></div>
+            <div class="col-md-3 form-group" show-errors>
+                <label>From Date *</label>
+                <div class="input-group date">
+                    <input type="text" reentrydatepicker class="form-control" name="startDate" ng-model="loginTime.startDate" ng-required="true"
+                           ng-change="calculateDateRange(useractivity,loginTime.startDate,loginTime.endDate)"/>
+                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                </div>
+                <p class="help-block" ng-if="useractivity.startDate.$error.required">From date is required</p>
+                <p class="help-block" ng-if="useractivity.startDate.$error.invaliddates">Start date and End date difference upto 7 days</p>
+                <p class="help-block" ng-if="useractivity.startDate.$error.mismatch">From date should comes before To date</p>
+            </div>
+            <div class="col-md-3 form-group" show-errors>
+                <label>To Date *</label>
+                <div class="input-group date">
+                    <input type="text" reentrydatepicker class="form-control" name="endDate" ng-model="loginTime.endDate" ng-required="true"
+                           ng-change="calculateDateRange(useractivity,loginTime.startDate,loginTime.endDate)"/>
+                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                </div>
+                <p class="help-block" ng-if="useractivity.endDate.$error.required">To date is required</p>
+                <p class="help-block" ng-if="useractivity.endDate.$error.invaliddates">End date can only be a week from Start date</p>
+                <p class="help-block" ng-if="useractivity.endDate.$error.mismatch">To date should come after From date</p>
+            </div>
+            <div class="col-lg-4">
+                <div class="form-group assess-btn">
+                    <button type="button" class="btn btn-primary" ng-click="showLoginDetails(useractivity)">Show</button>
+                </div>
+            </div>
+        </div>
+        <div class="h-scroll" ng-if="details">
+            <table class="table table-striped table-bordered">
+                <thead>
+                <th ng-repeat="attdate in range">{{attdate}}</th>
+                </thead>
+                <tbody>
+                <tr ng-repeat="row  in worklog track by $index">
+                    <td ng-repeat="column in range">
+                        {{ row[column] }}
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </form>
+</div>

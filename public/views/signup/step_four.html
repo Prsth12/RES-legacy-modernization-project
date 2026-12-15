@@ -1,0 +1,39 @@
+<fieldset ng-form name="signup_form3" novalidate>
+<h2 align="center">Account Details</h2>
+<div class="middle-box text-center loginscreen   animated fadeInDown">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="form-group" show-errors>
+                <input type="text" ng-model="user.name.first" name="firstname" class="form-control" placeholder="First Name" ng-required="true">
+                <p class="help-block" ng-if="signup_form3.firstname.$error.required">First Name Required</p>
+            </div>
+            <div class="form-group" show-errors>
+                <input type="text" ng-model="user.name.last" name="lastname" class="form-control" placeholder="Last Name"  ng-required="true">
+                <p class="help-block" ng-if="signup_form3.lastname.$error.required">Last Name Required</p>
+            </div>
+            <div class="form-group" show-errors>
+                <input type="text" ng-model="user.phone" name="phone" class="form-control"  ng-required="true" placeholder="xxx-xxx-xxxx" mask="999-999-9999" restrict="reject" ng-pattern="/^[0-9]{3}[/-][0-9]{3}[/-][0-9]{4}$/">
+                <p class="help-block" ng-if="signup_form3.phone.$error.pattern">Length of digits should be 10</p>
+                <p class="help-block" ng-if="signup_form3.phone.$error.required">Phone Required</p>
+            </div>
+            <div class="form-group" show-errors>
+                <input type="email" ng-model="user.email" name="email" class="form-control" placeholder="Email" ng-disabled="true" ng-required="true">
+                <p class="help-block" ng-if="signup_form3.email.$error.required">Email Address Required</p>
+                <p class="help-block" ng-if="signup_form3.email.$error.email">Enter Valid Email Address</p>
+            </div>
+            <div class="form-group" show-errors>
+                <input type="password" ng-model="user.password" name="password" class="form-control" placeholder="Password" required="" ng-minlength="7" ng-required="true">
+                <p class="help-block" ng-if="signup_form3.password.$error.required">Password Required</p>
+                <p class="help-block" ng-if="signup_form3.password.$error.minlength">Password should be more than 6 chars</p>
+            </div>
+            <div class="form-group">
+                <div class="checkbox i-checks"><label> <input type="checkbox"><i></i> Agree the terms and policy </label></div>
+            </div>
+            <!--<p class="text-danger" ng-if="user.loginError">{{user.loginError}}</p>-->
+            <button type="submit" class="btn btn-primary block full-width m-b" ng-click="registerUser(signup_form3)" >Register</button>
+                <!--<p class="m-t"> <small>Reentry Application module we app framework base on Bootstrap 3 &copy; 2014</small> </p>-->
+        </div>
+    </div>
+    <hr>
+</div>
+</fieldset>

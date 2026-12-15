@@ -1,0 +1,13 @@
+<div class="modal-header" style="padding: 5px; margin-bottom: 20px">
+    <button type="button" ng-click="closeModal()" class="close"><i class="fa fa-times"></i> </button>
+    <h2 class="text-center">Notification</h2>
+</div>
+
+
+      <div class="modal-notification">
+  <a ng-click="viewNotification();closeModal()" data-toggle="collapse" data-parent="#accordion7">You have been assigned new task(s)
+                   <span style="color: #2a62bc"></span>&nbsp;<span class="badge badge-warning" style="background-color: #f8ac59" ng-if="currentUser.user.taskNotificationCount">{{currentUser.user.taskNotificationCount}}</span></a>
+            </h4>
+      </div>
+
+

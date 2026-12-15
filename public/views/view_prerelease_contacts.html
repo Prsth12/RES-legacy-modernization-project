@@ -1,0 +1,68 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6">
+        <h2>Participants</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Participants</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_prerelease_contact_info">Pre-release Info</a>
+            </li>
+            <li class="active">
+                <strong>View Pre-release Contacts</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{{prereleasecontactsview.firstname}} {{prereleasecontactsview.lastname}}</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="m-b-lg gray-bg p-sm" ng-repeat="contact in prereleasecontactsview.prereleasecontacts">
+                        <h2> Contact {{$index+1}} </h2>
+                        <div class="row m-t-lg">
+                            <div class="col-md-6">
+                                <div class="col-md-4"><label>Contact Name</label> <span class="pull-right">:</span></div><div class="col-md-8">{{contact.contactname}}</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="col-md-4"><label>Address</label> <span class="pull-right">:</span></div><div class="col-md-8">{{contact.address1}} <br> {{contact.address2}} <br> {{contact.city}} <br/> {{contact.state.stateDesc}} - {{contact.zip}}</div>
+                            </div>
+                        </div>
+                        <div class="row m-t-lg">
+                            <div class="col-md-6">
+                                <div class="col-md-4"><label>Phone</label> <span class="pull-right">:</span></div><div class="col-md-8">{{contact.homephone}}</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="col-md-4"><label>Relationship to Contact</label> <span class="pull-right">:</span></div><div class="col-md-8">{{contact.relationship}}</div>
+                            </div>
+
+                        </div>
+                        <div class="row m-t-lg">
+                            <div class="col-md-6">
+                                <div class="col-md-4"><label>Release Date</label> <span class="pull-right">:</span></div><div class="col-md-8">{{contact.releaseDate | date : 'MM-dd-yyyy'}}</div>
+                            </div>
+                        </div>
+                        <div class="row m-t-lg">
+                            <div class="col-md-12">
+                                <div class="col-md-2"><label>Transport Details </label> </div><div class="col-md-8">{{contact.transport}}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-12">
+                            <a ui-sref="participants.view_prerelease_contact_info" class="btn btn-warning pull-right">Back</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

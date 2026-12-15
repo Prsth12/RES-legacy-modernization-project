@@ -1,0 +1,177 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-4">
+        <h2>Munission SSP Reports</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Reports</a>
+            </li>
+            <li>
+                <a>Case Management</a>
+            </li>
+            <li class="active">
+                <strong>View CPPA Assessments Report</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight" ng-init="getPrograms();getCPPAParticipants()">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <div class="col-lg-8 col-md-6 col-xs-6 col-sm-6">
+                        <div class="row">
+                            <h5>View CPPA Assessments Report</h5>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-xs-6 col-sm-6 text-right">
+                        <!--<div class="col-lg-10 col-md-10 col-xs-8 col-sm-6 PZero">
+                            <div class="btn-group">
+                                <span class="btn dropdown-toggle PZero" data-toggle="dropdown"> PDF Setup <span class="caret"></span></span>
+                                <div class="dropdown-menu p-sm">
+                                    <label>Orientation</label>
+                                    <li><input type="radio" name="orientaation" ng-click="setPDFOrientation('landscape')"> Landscape </li>
+                                    <li><input type="radio" name="orientaation" ng-click="setPDFOrientation('portrait')"> Portrait </li>
+                                    <hr class="m-xs"/>
+                                    <label>Pagesize</label>
+                                    <li><input type="radio" name="size" ng-click="setPDFPageSize('A4')"> A4 </li>
+                                    <li><input type="radio" name="size" ng-click="setPDFPageSize('A3')"> A3 </li>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-2 col-xs-4 col-sm-6 text-right">
+                            <div class="help-tip">
+                                &lt;!&ndash;<p>You can adjust the default PDF settings by clicking "PDF Setup"</p>&ndash;&gt;
+                            </div>
+                        </div>-->
+                    </div>
+                </div>
+                <div class="ibox-content">
+                    <form name="assessmentReportFrm" novalidate>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="form-group" show-errors>
+                                    <div class="row">
+                                        <div class="col-lg-2">
+                                            <label>Select Category *</label>
+                                        </div>
+                                        <div class="col-lg-3">
+                                            <div class="form-group">
+                                                <input type="radio" icheck ng-value="'byParticipants'" name="assessmentCategory" ng-model="assessments.category" ng-required="true" ng-change="hideChart()">&nbsp;CPPA Accumulative Report By Client
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3">
+                                            <div class="form-group">
+                                                <input type="radio" icheck ng-value="'byPrograms'"  name="assessmentCategory" ng-model="assessments.category" ng-required="true" ng-change="hideChart()">&nbsp;CPPA Accumulative Report By Domain
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-offset-2 col-lg-10">
+                                        <p class="help-block" ng-if="assessmentReportFrm.assessmentCategory.$error.required">Assessments category is required</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div ng-switch="assessments.category">
+                            <div ng-switch-when="byParticipants">
+                                <div class="row">
+                                    <div class="col-lg-2">
+                                        <label>Select Clients *</label>
+                                    </div>
+                                    <div class="col-lg-5">
+                                        <div class="form-group" show-errors>
+                                            <ui-select name="participants" multiple ng-model="assessments.participants"
+                                                       theme="bootstrap" ng-disabled="disabled" sortable="true"
+                                                       close-on-select="false" on-select=""
+                                                       on-remove="" ng-change="hideChart()" ui-select-required>
+                                                <ui-select-match placeholder="">{{$item.firstname}} {{$item.lastname}}
+                                                </ui-select-match>
+                                                <ui-select-choices
+                                                        repeat="participant._id as participant in assessmentPrcntsList | propsFilter: {firstname: $select.search, lastname: $select.search, birthdate: $select.search}">
+                                                    <div ng-bind-html="participant.firstname+' '+participant.lastname |  highlight: $select.search"></div>
+                                                    <small>
+                                                        Date Of Birth: <span
+                                                            ng-bind-html="''+participant.birthdate | date : 'MM-dd-yyyy' | highlight: $select.search"></span>
+                                                    </small>
+                                                </ui-select-choices>
+                                            </ui-select>
+                                            <p class="help-block" ng-if="assessmentReportFrm.participants.$invalid">Client(s) required</p>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div ng-switch-when="byPrograms">
+                                <div class="row">
+                                    <div class="col-lg-2">
+                                        <label>Select Domains *</label>
+                                    </div>
+                                    <div class="col-lg-5">
+                                        <div class="form-group" show-errors>
+                                            <ui-select name="programs"  multiple ng-model="assessments.programs" theme="bootstrap"  ng-change="hideChart()" ng-disabled="disabled" sortable="true" close-on-select="false"  on-select="" on-remove="" ui-select-required>
+                                                <ui-select-match placeholder="">{{$item.question}}</ui-select-match>
+                                                <ui-select-choices repeat="question.order as question in cppaPrograms | propsFilter: {question: $select.search, order: $select.search}">
+                                                    <div ng-bind-html="question.question | highlight: $select.search"></div>
+                                                    <!--<small>
+                                                        Order: <span ng-bind-html="question.order | highlight: $select.search"></span>
+                                                    </small>-->
+                                                </ui-select-choices>
+                                            </ui-select>
+                                            <p class="help-block" ng-if="assessmentReportFrm.programs.$invalid">Domain(s) required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-2"></div>
+                                <div class="col-lg-3">
+                                    <label>Start Date </label>
+                                    <div class="input-group date">
+                                        <input id="startDate" name="startDate" class="form-control" reentrydatepicker ng-model="assessments.startDate" mask="99-99-9999"  ng-change="calculateDateRange(assessmentReportFrm,assessments.startDate, assessments.endDate)" placeholder="mm-dd-yyyy" ng-pattern="regexpDate">
+                                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 form-group" show-errors>
+                                    <label>End Date </label>
+                                    <div class="input-group date">
+                                        <input id="endDate" name="endDate" class="form-control" reentrydatepicker ng-model="assessments.endDate" mask="99-99-9999"  ng-change="calculateDateRange(assessmentReportFrm,assessments.startDate, assessments.endDate)" placeholder="mm-dd-yyyy" ng-pattern="regexpDate">
+                                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                    </div>
+                                    <p class="help-block" ng-if="assessmentReportFrm.endDate.$error.mismatch">End date should come after Start date</p>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="form-group assess-btn">
+                                        <button type="button" class="btn btn-primary" ng-click="getCPPAReportByCategory(assessmentReportFrm)">Show</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    <div class="row" ng-if="assessments.showChart">
+                        <div class="col-lg-12">
+                            <div class="ibox">
+                                <div class="col-lg-6 h-scroll" style="width: 50%" name="cppa-pnt-content-chart1" ng-if="assessments.chartsList['cppaLineChartConfigLS']">
+                                    <highchart id="cppaChartgrapghLS" config="cppaLineChartConfigLS" class="span10"></highchart>
+                                </div>
+                                <div class="col-lg-6 h-scroll" style="width: 50%" name="cppa-pnt-content-chart2" ng-if="assessments.chartsList['cppaLineChartConfigSW']">
+                                    <highchart id="cppaChartgrapghSW" config="cppaLineChartConfigSW" class="span10"></highchart>
+                                </div>
+                                <div class="col-lg-6 h-scroll" style="width: 50%" name="cppa-pnt-content-chart3" ng-if="assessments.chartsList['cppaLineChartConfigSF']">
+                                    <highchart id="cppaChartgrapghSF" config="cppaLineChartConfigSF" class="span10"></highchart>
+                                </div>
+                                <div class="col-lg-6 h-scroll" style="width: 50%" name="cppa-pnt-content-chart4" ng-if="assessments.chartsList['cppaLineChartConfigCBT']">
+                                    <highchart id="cppaChartgrapghCBT" config="cppaLineChartConfigCBT" class="span10"></highchart>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

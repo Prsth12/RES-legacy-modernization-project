@@ -1,0 +1,136 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<body>
+<table class="body-wrap">
+    <tr>
+        <td></td>
+        <td class="container" width="600">
+            <div class="content">
+                <table class="main" width="100%" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td class="content-wrap">
+                            <table cellpadding="0" cellspacing="0">
+                                <tr>
+                                    <td class="aligncenter header ">
+                                        <img class="img-responsive" alt="reentry"
+                                             src="https://www.reentrysoftware.com/img/landing/munission-logo-white.png"/>
+                                    </td>
+                                </tr>
+                                <tr style="border:0">
+                                    <td class="content-block">
+                                        <h3>Hi <%= name %>,</h3>
+                                    </td>
+                                </tr>
+                                <tr style="border:0">
+                                    <td style="padding: 10px 20px" class="content-block">
+                                        We have scheduled an event. The details are shown below,
+                                    </td>
+                                </tr>
+                                <tr style="border:0">
+                                    <td style="padding: 10px 20px" class="content-block">
+                                        <b>Start Date :</b>
+                                        <%= startDate %>
+                                    </td>
+                                </tr>
+                                <tr style="border:0">
+                                    <td style="padding: 10px 20px" class="content-block">
+                                        <b>Start Time :</b>
+                                        <%= startTime %>
+                                    </td>
+                                </tr>
+                                <tr style="border:0">
+                                    <td style="padding: 10px 20px" class="content-block">
+                                        <b>End Time :</b>
+                                        <%= endTime %>
+                                    </td>
+                                </tr>
+                                <%if(serviceType == "true") {%>
+                                <tr style="border:0">
+                                    <td style="padding: 10px 20px" class="content-block">
+                                        <b>Referred Services :</b>
+                                        <%= services %>
+                                    </td>
+                                </tr>
+                                <% } %>
+                                <%if(serviceType == "true") {%>
+                                <tr style="border:0">
+                                    <td style="padding: 10px 20px" class="content-block">
+                                        <b>Referred Initiatives :</b>
+                                        <%= initiatives %>
+                                    </td>
+                                </tr>
+                                <% } %>
+                                <tr style="border:0">
+                                    <td style="padding: 10px 20px" class="content-block">
+                                        <b>Email Description :</b>
+                                        <%= desc %>
+                                    </td>
+                                </tr>
+                                <%if(participantlen){%>
+                                <div class="row">
+                                    <table width="90%">
+                                        <caption>Referred Client Details</caption>
+                                        <thead>
+                                        <th>#</th>
+                                        <th>Client</th>
+                                        <th>Address</th>
+                                        </thead>
+                                        <% for(var i=0; i<participants.length; i++) { %>
+                                        <tr>
+                                            <td> <%= i+1 %></td>
+                                            <td> <%= participants[i].firstname %> <%= participants[i].lastname %></td>
+                                            <td>
+                                                <% for(var j = 0; j < participants[i].addresses.length; j++) { %>
+
+                                                <%= participants[i].addresses[j].address1 %> <br/>
+                                                <%= participants[i].addresses[j].city %> <br/>
+                                                <% if(participants[i].addresses[j].state != null) { %>
+                                                <%= participants[i].addresses[j].state.stateDesc %> <br/>
+                                                <% } %>
+                                                <%= participants[i].addresses[j].zip %> <br/>
+                                                phone:<% for(var k = 0; k < participants[i].addresses[j].phone.length; k++) { %>
+                                                <% if(k < participants[i].addresses[j].phone.length-1) { %>
+                                                <%= participants[i].addresses[j].phone[k].phoneNum%>
+                                                <%=participants[i].addresses[j].phone[k].phoneType ?'('+participants[i].addresses[j].phone[k].phoneType+'),':','; %>
+                                                <br/>
+                                                <% } else{ %>
+                                                <%= participants[i].addresses[j].phone[k].phoneNum%>
+                                                <%=participants[i].addresses[j].phone[k].phoneType   ?'('+participants[i].addresses[j].phone[k].phoneType+')':''; %>
+                                                <% } %>
+                                                <% } %>
+                                                <a href="mailto:<%= participants[i].addresses[j].email %>"
+                                                   target="_top"><%= participants[i].addresses[j].email %></a><br/>
+                                                <% } %>
+                                            </td>
+                                        </tr>
+                                        <% } %>
+                                    </table>
+                                </div>
+                                <% } %>
+                                <tr>
+                                    <td class="content-block">
+                                        Best,<br>
+                                        Munission Reentry Team<br>
+                                        <!-- ReEntry Software LLC<br>
+                                         560 E Chatham St<br>
+                                         Cary, NC 27511-->
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+                <div class="footer">
+                    <table width="100%">
+                        <tr>
+                            <td class="aligncenter content-block"><a href="https://www.reentrysoftware.com">www.reentrysoftware.com</a>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </td>
+        <td></td>
+    </tr>
+</table>
+</body>
+</html>

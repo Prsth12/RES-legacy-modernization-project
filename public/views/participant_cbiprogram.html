@@ -1,0 +1,144 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-4">
+        <h2>Clients</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Clients</a>
+            </li>
+            <li class="active">
+                <strong>CBI Program Participant</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Client Name : {{participantName}}</h5>
+                </div>
+                <form name="partCBIProgramForm" >
+                    <div class="ibox-content wizard">
+                        <div class="wizard">
+                            <div class="content">
+                                <div class="ibox-title">
+                                    <h5>LINC - CBI Program Participant</h5>
+                                </div>
+                                <div class="p-lg">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Group Participation Date</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="cbiProgram.groupparticipationdate" ng-disabled="viewCBI"
+                                                           reentrydatepicker class="form-control" name="groupparticipationdate"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partCBIProgramForm.groupparticipationdate.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label> Participation Notes </label>
+                                                <input  name="participationnotes"  type="text" class="form-control" ng-model="cbiProgram.participationnotes" ng-disabled="viewCBI"  ng-maxlength="100">
+                                                <p class="help-block" ng-if="partCBIProgramForm.participationnotes.$error.maxlength">Participation Notes maximum allow 100 digits only</p>
+                                            </div>
+                                        </div>
+                                    </div>                                    
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Check-In Score (1-10)</label>                                                                                                                                                                                       
+                                                <input type="number" class="form-control" name="checkin" ng-model="cbiProgram.checkin" min="0"
+                                                max="10" ng-maxlength="2" ng-required="false" ng-disabled="viewCBI"/>
+                                                <p class="help-block" ng-if="partCBIProgramForm.checkin.$error.required">Check In is required</p>    
+                                            <p class="help-block"
+                                                ng-if="partCBIProgramForm.checkin.$error.min || partCBIProgramForm.checkin.$error.max">
+                                                Check-In Score should be between 0 to 10</p>
+                                            <p class="help-block" ng-if="partCBIProgramForm.checkin.$error.maxlength">Check-In Score should be maximum 2 digits</p>
+                                            <p class="help-block" ng-if="partCBIProgramForm.checkin.$invalid">Check-In Score should be valid</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Check-Out Score (1-10)</label>                                                                                                                                                                                       
+                                                <input type="number" class="form-control" name="checkout" ng-model="cbiProgram.checkout" min="0"
+                                                max="10" ng-maxlength="2" ng-required="false" ng-disabled="viewCBI"/>
+                                                <p class="help-block" ng-if="partCBIProgramForm.checkout.$error.required">Check Out is required</p>    
+                                            <p class="help-block"
+                                                ng-if="partCBIProgramForm.checkout.$error.min || partCBIProgramForm.checkout.$error.max">
+                                                Check-Out Score should be between 0 to 10</p>
+                                            <p class="help-block" ng-if="partCBIProgramForm.checkout.$error.maxlength">Check-Out Score should be maximum 2 digits</p>
+                                            <p class="help-block" ng-if="partCBIProgramForm.checkout.$invalid">Check-Out Score should be valid</p>
+                                            </div>
+                                        </div>
+                                    </div>                                    
+                                    <hr/>
+                                    <div class="row"   style="padding-left: 16px">
+                                        <button class="btn btn-primary" type="button" ng-show="!editCBI && !viewCBI" ng-click="addcbiProgram(partCBIProgramForm)" access="part_cbi_program.write">Add</button>
+                                        <button class="btn btn-info" type="button"  ng-show="editCBI" ng-click="updatecbiProgram(partCBIProgramForm)" access="part_cbi_program.write" >Update</button>
+                                        <button class="btn btn-warning" type="button" ng-show="editCBI" ng-click="cancelcbiProgram(partCBIProgramForm)" access="part_cbi_program.write">Cancel</button>
+                                        <a ui-sref="participants.view_participants" ng-show="!editCBI && !viewCBI" class="btn btn-warning">Cancel</a>
+                                    </div>
+                                    <button class="btn btn-warning" type="button" ng-show="viewCBI" ng-click="cancelcbiProgram(partCBIProgramForm)">Cancel</button>
+                                    <div style="padding-left: 5px;padding-right: 5px">
+                                        <div class="h-scroll">
+                                            <table class="table table-striped table-bordered table_bg_color" ng-init="getParticipantCBIPrograms()">                                                
+                                                <thead>
+                                                <tr>
+                                                    <th>Date</th>
+                                                    <th>Notes</th>
+                                                    <th>Check-In Score</th>
+                                                    <th>Check-Out Score</th>                                                    
+                                                    <th>Action</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody> 
+                                                <tr ng-repeat="partCbiProg in partCbiPrograms">
+                                                    <td>
+                                                        {{partCbiProg.groupparticipationdate | dateFormat}}
+                                                    </td>
+                                                    <td>
+                                                        <span tooltip-placement="top" tooltip="{{partCbiProg.participationnotes}}">{{partCbiProg.participationnotes}}</span>
+                                                    </td>                                                
+                                                    <td>
+                                                        <span tooltip-placement="top" tooltip="{{partCbiProg.checkin}}">{{partCbiProg.checkin}}</span>
+                                                    </td>
+                                                    <td>
+                                                        <span tooltip-placement="top" tooltip="{{partCbiProg.checkout}}">{{partCbiProg.checkout}}</span>
+                                                    </td>                                                    
+                                                    <td>
+                                                        <button type="button" class="btn btn-default btn-circle" ng-disabled="editCBI" tooltip-placement="top" tooltip="View CBI Program" onclick="angular.element(this).scope().viewcbiProgram(this.value)" value="{{partCbiProg._id}}"><i class="glyphicon glyphicon-eye-open"></i></button>
+                                                        <button type="button" access="part_cbi_program.write" ng-disabled="editCBI || viewCBI" class="btn btn-warning btn-circle" tooltip-placement="top" tooltip="Edit CBIProgram Contact" onclick="angular.element(this).scope().getcbiProgramByID(this.value)" value="{{partCbiProg._id}}"><i class="glyphicon glyphicon-edit"></i></button>
+                                                        <button type="button" access="part_cbi_program.write" ng-disabled="editCBI || viewCBI" class="btn btn-danger btn-circle" tooltip-placement="top" tooltip="Delete CBIProgram Contact" onclick="angular.element(this).scope().deletecbiProgram(this.value)" value="{{partCbiProg._id}}"><i class="glyphicon glyphicon-remove"></i> </button>
+                                                    </td>
+                                                </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="pull-right">                                            
+                                            <a ng-click="savePage(['part_assessments.read','part_assessments.write','followup.read','followup.write','outcome_exit.read','outcome_exit.write','emp_edu_credentials.read','emp_edu_credentials.write','training_services.read','training_services.write','core_services.write','core_services.read','WIOA_criminal_justice.read','WIOA_criminal_justice.write','emp_edu_public_assistance.read','emp_edu_public_assistance.write','new_participant.write','new_participant.read','core_services.write','core_services.read','prerelease_contact.write','prerelease_contact.read','medical_mental_health.write','medical_mental_health.read','employment.write','employment.read','education.write','education.read','residential_info.write','residential_info.read'],partCBIProgramForm,'cbiProgram')" class="btn btn-outline btn-primary">Back</a>
+                                            <a ng-click="savePage(['part_liteyouth.read','part_liteyouth.write','notes.read','notes.write'], partCBIProgramForm,'cbiProgram')" class="btn btn-outline btn-primary">Next</a>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                </form>
+            </div>
+            </div>
+        </div>
+    </div>
+

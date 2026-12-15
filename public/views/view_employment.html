@@ -1,0 +1,87 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6">
+        <h2>Participants</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Participants</a>
+            </li>
+            <li class="active">
+                <strong>View Employment</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>{{participantName}}</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="col-md-4"><label>Job Title </label><span class="pull-right">:</span></div><div class="col-md-8"> {{employmentview.jobtitle}} </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="col-md-4"><label>Job Description </label><span class="pull-right">:</span></div><div class="col-md-8"> {{employmentview.jobdesc}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6">
+                            <div class="col-md-4"><label>Job Code </label><span class="pull-right">:</span></div><div class="col-md-8"> {{employmentview.jobcode.jobDesc}} </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="col-md-4"><label>Wage </label><span class="pull-right">:</span></div><div class="col-md-8"> {{employmentview.wage}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6">
+                            <div class="col-md-4"><label>Dates of Employment  </label><span class="pull-right">:</span></div><div class="col-md-8"> {{employmentview.startdate}} to {{employmentview.enddate}} </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="col-md-4"><label>Name of Employer </label><span class="pull-right">:</span></div><div class="col-md-8"> {{employmentview.employer.empName}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6">
+                            <div class="col-md-4"><label>Address  </label> <span class="pull-right">:</span></div><div class="col-md-8"> {{employmentview.address1}} <br> {{employmentview.address2}} <br> {{employmentview.city}} <br/> {{employmentview.state.stateDesc}} - {{employmentview.zip}} </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="col-md-4"><label>Supervisor Name </label><span class="pull-right">:</span></div><div class="col-md-8"> {{employmentview.supervisorname}}  </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6">
+                            <div class="col-md-4"><label>Phone  </label><span class="pull-right">:</span></div><div class="col-md-8"> {{employmentview.phone}} </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="col-md-4"><label>Employment Type </label><span class="pull-right">:</span></div><div class="col-md-8"> {{employmentview.emptype.employmenttypeDesc}}  </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6">
+                            <div class="col-md-4"><label>Currently Employed  </label><span class="pull-right">:</span></div><div class="col-md-8"> {{employmentview.isEmployed}} </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="col-md-4"><label>Positive/Negative Termination </label><span class="pull-right">:</span></div><div class="col-md-8"> {{employmentview.termination}}  </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg" ng-if="employmentview.isEmployed=='No'">
+                        <div class="col-lg-12">
+                            <div class="col-md-2"><label>Reason for Leaving  </label></div><div class="col-md-10"> {{employmentview.leavingreason}} </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <a ui-sref="participants.view_employment_history" class="btn btn-warning pull-right">Back</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

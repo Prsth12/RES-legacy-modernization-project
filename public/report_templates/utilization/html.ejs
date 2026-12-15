@@ -1,0 +1,25 @@
+<div id="pageHeader-first"><h2>Utilization Report</h2></div>
+<table width='100%' class='report'>
+    <tr>
+        <th>Supplier </th>
+        <th>Service </th>
+        <th>Initiative </th>
+        <th>Track </th>
+        <th>Capacity </th>
+        <th>Assigned </th>
+        <th>Available</th>
+    </tr>
+<%
+    for(var i=0; i < arr.length; i++) {
+%>
+    <tr>
+        <td><%= arr[i].suppliername %></td>
+        <td><%= arr[i].programname %></td>
+        <td><%= arr[i].initiative %></td>
+        <td><%= arr[i].track %></td>
+        <td><%= arr[i].capacity %></td>
+        <td><%= arr[i].assigned %></td>
+        <td><%= arr[i].availableCapacity %></td>
+    </tr>
+<% } %>
+</table>

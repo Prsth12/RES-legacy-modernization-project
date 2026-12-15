@@ -1,0 +1,213 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6">
+        <h2>Case Management</h2>
+    </div>
+    <div class="col-lg-6">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Case Management</a>
+            </li>
+            <li>
+                <a ui-sref="assessments.rnr_toolkit">RNR Toolkit</a>
+            </li>
+            <li>
+                <a ui-sref="assessments.participant_rnranalysis">RNR</a>
+            </li>
+            <li class="active">
+                <strong>RNR Analysis</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn" ng-init="scrollOnTop()">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>RNR Analysis</h5>
+                    <span class="pull-right">
+                        <a ng-click="generateRNRPdf('rnrAnalysis-pnt-content','Risk-Needs-Responsivity Analysis')"><i
+                                class="glyphicon glyphicon-download-alt"></i> <u>Export as PDF</u></a>
+                    </span>
+                </div>
+                <div name="rnrAnalysis-pnt-content" class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-offset-2 col-lg-8" name="rnrAnalysis-pnt-content-info">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <h3> Name: {{priorAnalysis.firstname}} {{priorAnalysis.lastname}}</h3>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <h4> Birth Date: {{priorAnalysis.birthdate | dateFormat}}</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <h4> Status: {{priorAnalysis.isActive? 'Active': 'Inactive'}}</h4>
+                                            <span ng-if="RNRLINC && priorAnalysis.riskLevel"
+                                                  ng-style="{
+                                                  'display': 'inline-block',
+                                                  'padding': '4px 10px',
+                                                  'border-radius': '10px',
+                                                  'font-size': '12px',
+                                                  'font-weight': '600',
+                                                  'color': '#fff',
+                                                  'text-transform': 'capitalize',
+                                                  'background-color': priorAnalysis.riskLevel.trim().toLowerCase() === 'high' ? '#d9534f' : (priorAnalysis.riskLevel.trim().toLowerCase() === 'moderate' ? '#f0ad4e' : '#5cb85c')
+                                              }">{{priorAnalysis.riskLevel}} Risk</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr/>
+                    <div class="row">
+                        <div class="col-lg-6 h-scroll">
+                            <h4>Risks & Goal</h4>
+                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" name="rnrAnalysis-pnt-content-chart-gauge">
+                                <highchart id="riskAnalysisChart" config="riskAnalysisChartConfig"
+                                           style="width: 300px;height: 250px; float: left"></highchart>
+                            </div>
+                        </div>
+                        <div class="col-lg-6" name="rnrAnalysis-pnt-content-table-need">
+                            <span name="rnrAnalysis-pnt-content-heading-need"><b>Responsive Scores By Specified Topic of Need</b></span>
+                            <table datatable="ng" dt-options="dtOptionsNeedAnalysis" dt-column-defs="dtColumnDefsNeed"
+                                   class="table table-striped table-bordered">
+                                <thead>
+                                <tr>
+                                    <th>Categories</th>
+                                    <th>Percentage(%)</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr ng-repeat="need in needAnalysisSubCategory">
+                                    <td>
+                                        <span tooltip-placement="top"
+                                              tooltip="{{need.category}}">{{need.category}}</span>
+                                    </td>
+                                    <td>
+                                        <span tooltip-placement="top" tooltip="{{need.categoryPerTooltip}}">{{need.categoryPer}}</span>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <hr/>
+                    <div class="row">
+                        <div class="col-lg-6" name="rnrAnalysis-pnt-content-chart-type">
+                            <highchart style="width: 300px;height: 470px;" id="needAnalysisPieChartConfig" config="needAnalysisPieChartConfig"></highchart>
+                        </div>
+                        <div class="col-lg-6" ng-if="showSubChart" name="rnrAnalysis-pnt-content-chart-subtype">
+                            <highchart style="width: 300px;height: 470px" id="NAPChartDrillConfig" config="NAPChartDrillConfig"></highchart>
+                        </div>
+                    </div>
+                    <hr/>
+                    <!--Pie chart for VFFI assessments-->
+                    <div ng-if="needSpecialPie && needSpecialPie.length > 0">
+                        <div class="row" access="fmhprepostAssessment">
+                            <div class="col-lg-6" name="rnrAnalysis-pnt-content-chart-type">
+                                <highchart style="width: 300px;height: 475px;" id="needAnalysisSPieChartConfig"
+                                           config="needAnalysisSPieChartConfig"></highchart>
+                            </div>
+                            <div class="col-lg-6" ng-if="showSubChartSP"
+                                 name="rnrAnalysis-pnt-content-chart-subtype">
+                                <highchart style="width: 300px;height: 475px;" id="needAnalysisSPieDrillConfig"
+                                           config="needAnalysisSPieDrillConfig"></highchart>
+                            </div>
+                        </div>
+                        <hr/>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6 h-scroll" name="rnrAnalysis-pnt-content-chart-bar">
+                            <h4>Target Needs</h4>
+                            <highchart style="width: 400px;height: 300px" id="needAnalysisBarChart" config="needAnalysisBarChartConfig"
+                                       class="span10"></highchart>
+                        </div>
+                        <div class="col-lg-6">
+                            <div name="rnrAnalysis-pnt-content-list-risk">
+                                <h4>Risk Factors</h4>
+                                <ul ng-repeat="msg in needAnalysisRiskFactors">
+                                    <li ng-if="msg.riskFactor">
+                                        {{msg.riskFactor}}
+                                    </li>
+                                </ul>
+                                <ul ng-repeat="msg in riskFactorsMsg">
+                                    <li ng-if="msg.riskFactor">
+                                        {{msg.riskFactor}}
+                                    </li>
+                                </ul>
+                            </div>
+                            <br/>
+                            <div name="rnrAnalysis-pnt-content-list-strength">
+                                <h4>Strengths</h4>
+                                <ul ng-repeat="msg in needAnalysisStrengths">
+                                    <li ng-if="msg.strengthMsg">
+                                        {{msg.strengthMsg}}
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <hr/>
+                    <div class="row">
+                        <div class="col-lg-12" name="rnrAnalysis-pnt-content-list">
+                            <h4>Program Recommendations </h4>
+                            <ul ng-repeat="pgm in pgmRec">
+                                <li>
+                                    <label>{{pgm.title}}</label>
+                                </li>
+                                <ul>
+                                    <li>
+                                        {{pgm.pgmRecommends.summary}}
+                                    </li>
+                                    <ul>
+                                        <li ng-repeat="level in pgm.pgmRecommends.levels">
+                                            {{level}}
+                                        </li>
+                                    </ul>
+                                </ul>
+
+                            </ul>
+                        </div>
+                    </div>
+                    <hr/>
+                    <div class="row">
+                        <div class="col-lg-12" ng-if="!priorAnalysis.saved">
+                        <!--<div class="col-lg-12" ng-init="saveRnrAnalysis = false" ng-if="!priorAnalysis.saved">
+                            <input type="checkbox" icheck ng-value="true" ng-model="saveRnrAnalysis"
+                                   name="saveRnrAnalysis"> Would you like to save the results of this analysis?
+                            <br/>
+                            <br/>
+                            <button ng-disabled="!saveRnrAnalysis" type="button" class="btn btn-primary"
+                                    ng-click="saveRnrAnalysisReport(saveRnrAnalysis)">Save
+                            </button>
+                        </div>-->
+                            <a ui-sref="assessments.participant_rnranalysis" class="btn btn-warning">Cancel</a>
+                        </div>
+                        <div class="col-lg-12" ng-if="priorAnalysis.saved">
+                            <a ui-sref="assessments.participant_riskanalyses" class="btn btn-warning">Back</a>
+                        </div>
+                    </div>
+                    <br/>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+

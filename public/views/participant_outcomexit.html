@@ -1,0 +1,324 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-4">
+        <h2>Clients</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Clients</a>
+            </li>
+            <li class="active">
+                <strong>Outcome Exit</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn" ng-init="getOutcomeExit();">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Client Name : {{participantName}}</h5>
+                </div>
+                <form name="partOutcomeForm">
+                    <div class="ibox-content wizard">
+                        <div class="wizard">
+                            <div class="ibox-title">
+                                <h5>LINC - Other Outcomes</h5>
+                            </div>
+                            <div class="content">
+                                <div class="p-lg">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Housing Status at 6 Months After Program Entry</label>
+                                                <select name="housingStatus" class="form-control"  ng-model="custOutcomeExit.housingStatus" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="Own/rent apartment, room or house">Own/rent apartment, room or house</option>
+                                                    <option value="Staying at someone’s apartment, room or house (stable)">Staying at someone’s apartment, room or house (stable)</option>
+                                                    <option value="Transitional house">Transitional house</option>
+                                                    <option value="Residential Treatment">Residential Treatment</option>
+                                                    <option value="Homeless">Homeless</option>
+                                                    <option value="Staying at someone’s apartment, room or house (unstable)">Staying at someone’s apartment, room or house (unstable)</option>
+                                                    <option value="Monitored home confinement Incarcerated">Monitored home confinement Incarcerated</option>
+                                                    <option value="Halfway house / residential re-entry center">Halfway house / residential re-entry center</option>
+                                                    <option value="Did not specify due to exit or re-arrest">Did not specify due to exit or re-arrest</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Alcohol/Drug Abuse Six Months After Enrollment</label>
+                                                <select name="alcoholDrug " class="form-control"  ng-model="custOutcomeExit.alcoholDrug" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Re-arrested within 12 months of Release for a New Crime</label>
+                                                <select name="reArrestedNewCrime " class="form-control" ng-model="custOutcomeExit.reArrestedNewCrime" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Re-arrested for a previous crime</label>
+                                                <select name="reArrestedPreviousCrime " class="form-control" ng-model="custOutcomeExit.reArrestedPreviousCrime" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                    <option value="Unknown">Unknown</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Re-incarcerated for a revocation of the parole or probation order for violations of terms of sentence</label>
+                                                <select name="reIncarcerated" class="form-control" ng-model="custOutcomeExit.reIncarcerated" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Revocation of Parole">Revocation of Parole</option>
+                                                    <option value="Revocation of Probation">Revocation of Probation</option>
+                                                    <option value="Other Violations">Other Violations</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Not Re-arrested</label>
+                                                <select name="notRearrested" class="form-control" ng-model="custOutcomeExit.notRearrested" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Date arrested for new/previous crime</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custOutcomeExit.dateofArrested" reentrycurrentdatepicker ng-disabled="viewparticipant"
+                                                           class="form-control" name="dateofArrested" mask="99-99-9999" placeholder="mm-dd-yyyy"  ng-pattern=regexpDate>
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partOutcomeForm.dateofArrested.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Convicted for new/previous crime</label>
+                                                <select name="convictedCrime" class="form-control" ng-model="custOutcomeExit.convictedCrime" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No" >No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group"  show-errors>
+                                                <label>Date re-incarcerated</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custOutcomeExit.dateofreIncarcerated" ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control" name="dateofreIncarcerated"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partOutcomeForm.dateofreIncarcerated.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group"  show-errors>
+                                                <label>Date charges dropped</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custOutcomeExit.dateOfChargesDropped" ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control" name="dateOfChargesDropped"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partOutcomeForm.dateOfChargesDropped.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Completed Diversion without Out of Home Placement</label>
+                                                <select name="homePlacement" class="form-control" ng-model="custOutcomeExit.homePlacement" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No" >No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Records Expunged</label>
+                                                <select name="recordsExpunged" class="form-control" ng-model="custOutcomeExit.recordsExpunged" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No" >No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Date arrested for new crime after enrollment</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custOutcomeExit.dateofcrimeAfterEnrollment" reentrycurrentdatepicker ng-disabled="viewparticipant"
+                                                           class="form-control" name="dateofcrimeAfterEnrollment" mask="99-99-9999" placeholder="mm-dd-yyyy"  ng-pattern=regexpDate>
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partOutcomeForm.dateofcrimeAfterEnrollment.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Type of Crime</label>
+                                                <select name="typeofCrime" class="form-control" ng-model="custOutcomeExit.typeofCrime" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="Violent Felony" >Violent Felony</option>
+                                                    <option value="Nonviolent Felony">Nonviolent Felony</option>
+                                                    <option value="Misdemeanor">Misdemeanor</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Reached 12 month point since release from correctional facility or placement on probation</label>
+                                                <select name="reachedProbation" class="form-control" ng-model="custOutcomeExit.reachedProbation" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No" >No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Incarcerated for new crime committed after enrollment</label>
+                                                <select name="IncarceratedEnrollment" class="form-control" ng-model="custOutcomeExit.IncarceratedEnrollment" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Convicted for a new crime committed within 12 months of release from correctional facility or placement on probation</label>
+                                                <select name="convictedProbation" class="form-control" ng-model="custOutcomeExit.convictedProbation" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No" >No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ibox-title">
+                            <h5>LINC - Exit</h5>
+                        </div>
+                        <div class="wizard">
+                            <div class="content">
+                                <div class="p-lg">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Date of Program Exit </label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custOutcomeExit.dateOfProgramExit" ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control" name="dateOfProgramExit"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy" ng-change="changeProgramExit()"
+                                                           ng-pattern=regexpDate >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partOutcomeForm.dateOfProgramExit.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Successful Exit</label>
+                                                <select name="successfulExit" class="form-control" ng-model="custOutcomeExit.successfulExit" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No" >No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Other Reason for Exit</label>
+                                                <select name="otherReasonOfExit" class="form-control" ng-model="custOutcomeExit.otherReasonOfExit" ng-disabled="viewparticipant || programExit" ng-required="viewOtherReason">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Institutionalized">Institutionalized</option>
+                                                    <option value="Health/Medical">Health/Medical</option>
+                                                    <option value="Deceased">Deceased</option>
+                                                    <option value="Reserve Forces called to Active Duty">Reserve Forces called to Active Duty</option>
+                                                    <option value="Foster Care">Foster Care</option>
+                                                </select>
+                                                <p class="help-block" ng-if="partOutcomeForm.otherReasonOfExit.$error.required">Other Reason for Exit is required</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Accountability Exit Status</label>
+                                                <select name="accountabilityExit" class="form-control" ng-model="custOutcomeExit.accountabilityExit" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="None of the above conditions apply">None of the above conditions apply</option>
+                                                    <option value="Invalid SSN or failed to disclosed SSN">Invalid SSN or failed to disclosed SSN</option>
+                                                    <option value="Retirement">Retirement</option>
+                                                    <option value="TAA participant began receiving TAA benefits and services under subsequent petition certification">TAA participant began receiving TAA benefits and services under subsequent petition certification</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <button type="button"  ng-click="addOutcomeExit(partOutcomeForm)" class="btn btn-primary" ng-show="addCustomPage" ng-disabled="viewparticipant" access="outcome_exit.write" >Save</button>
+                                            <button type="button"  ng-click="addOutcomeExit(partOutcomeForm)" class="btn btn-primary" ng-show="editCustomPage" access="outcome_exit.write" >Update</button>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                    <div class="pull-right">
+                                        <a ng-click="savePage(['emp_edu_credentials.read','emp_edu_credentials.write','training_services.read','training_services.write','core_services.write','core_services.read','WIOA_criminal_justice.read','WIOA_criminal_justice.write','emp_edu_public_assistance.read','emp_edu_public_assistance.write','new_participant.write','new_participant.read','core_services.write','core_services.read','prerelease_contact.write','prerelease_contact.read','medical_mental_health.write','medical_mental_health.read','employment.write','employment.read','education.write','education.read','residential_info.write','residential_info.read'],partOutcomeForm,'custOutCome')" class="btn btn-outline btn-primary">Back</a>
+                                        <a  ng-click="savePage(['followup.read','followup.write','part_assessments.write','part_assessments.read','notes.write','notes.read'],partOutcomeForm,'custOutCome')" class="btn btn-outline btn-primary">Next</a>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

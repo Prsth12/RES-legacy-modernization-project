@@ -1,0 +1,107 @@
+<fieldset ng-form="addPrereleaseContactInfo2" novalidate>
+    <h2>Select from support person</h2>
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="form-group">
+                <label>Select Participant</label>
+                <select id="participantid" name="participantid" ng-model="prereleasecontact.participantID" class="form-control">
+                    <option value="" ng-selected="true">-- Select --</option>
+                    <option ng-repeat="participant1 in participants" value="{{participant1.participantID}}">
+                        {{participant1.lastname}},{{participant1.firstname}}
+                    </option>
+                </select>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="form-group">
+                <label>Select Support person</label>
+                <select id="supporterid" name="participantid" ng-model="prereleasecontact.prereleaseContactID" class="form-control">
+                    <option value="" ng-selected="true">-- Select --</option>
+                    <option ng-repeat="participant1 in participants" value="{{participant1.participantID}}">
+                        {{participant1.lastname}},{{participant1.firstname}}
+                    </option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="form-group">
+                <label>First name *</label>
+                <input name="firstname" ng-model="prereleasecontact.firstname" type="text" class="form-control">
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="form-group">
+                <label>Last name *</label>
+                <input name="lastname1" ng-model="prereleasecontact.lastName" type="text" class="form-control">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="form-group" show-errors>
+                <label>Cell Phone *</label>
+                <input name="cellphone1" ng-model="prereleasecontact.cellPhone" type="text" class="form-control">
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="form-group">
+                <label>Home Phone</label>
+                <input name="homephone1" ng-model="prereleasecontact.homePhone" type="text" class="form-control">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="form-group" show-errors>
+                <label>Address1 *</label>
+                <input name="address11" ng-model="prereleasecontact.address1" type="text" class="form-control">
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="form-group">
+                <label>Address2</label>
+                <input name="address21" ng-model="prereleasecontact.address2" type="text" class="form-control">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="form-group">
+                <label>City *</label>
+                <input name="city1" ng-model="prereleasecontact.city" type="text" class="form-control">
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="form-group">
+                <label>State *</label>
+                <input name="state1" ng-model="prereleasecontact.state" type="text" class="form-control">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="form-group">
+                <label>Zip *</label>
+                <input name="zip1" ng-model="prereleasecontact.zip" type="text" class="form-control">
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input name="email" ng-model="prereleasecontact.emailId" type="email" class="form-control">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="form-group">
+                <label>Relationship</label>
+                <input name="relationship" ng-model="prereleasecontact.relationship" type="text" class="form-control">
+            </div>
+        </div>
+    </div>
+    <button class="btn btn-primary" ng-click="addPrereleaseContact_Support()">Save</button>
+    <!--<a ui-sref="participants.view_prerelease_contact_info" class="btn btn-warning">Cancel</a>-->
+</fieldset>

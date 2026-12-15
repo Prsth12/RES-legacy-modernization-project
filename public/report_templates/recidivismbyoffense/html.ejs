@@ -1,0 +1,25 @@
+<div id="pageHeader-first"><h2>Recidivized Participant Listing - Like-Crime</h2></div>
+
+<table width='100%' class='report'>
+    <tr>
+        <th>Participant Name </th>
+        <th>Type Of Crime </th>
+        <th>Date Of Offense </th>
+        <th>Date Of Conviction </th>
+        <th>Sentence </th>
+    </tr>
+<%
+    for(var i=0; i < arr.length; i++) {
+
+%>
+    <tr>
+
+        <td><%= arr[i].firstname %> <%= arr[i].lastname %></td>
+        <td><%= arr[i].crimetype %></td>
+        <td><%= arr[i].offensedate %></td>
+        <td><%= arr[i].cddate %></td>
+        <td><%= arr[i].sentence %></td>
+    </tr>
+
+<%}%>
+</table>

@@ -1,0 +1,208 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-4">
+        <h2>Clients</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Clients</a>
+            </li>
+            <li class="active">
+                <strong>Edit Education</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Edit Education </h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="panel-body">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h5 class="panel-title">
+                                    Clients : {{participantName}}
+                                </h5>
+                            </div>
+                            <div class="panel-body">
+                                <form name="editEducationForm" ng-submit="updateEducation(editEducationForm)" class="p-lg" confirm-on-exit novalidate>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>School / Institution Name *</label>
+                                                <input  name="schoolName" ng-model="educationedit.schoolName" type="text" class="form-control" ng-required="true" ng-pattern=regexpOrgName ng-maxlength="40">
+                                                <p class="help-block" ng-if="editEducationForm.schoolName.$error.required">School / Institution name is required</p>
+                                                <p class="help-block" ng-if="editEducationForm.schoolName.$error.pattern">School / Institution name should contain only [a-z,A-Z,0-9,-,&,',/,.]</p>
+                                                <p class="help-block" ng-if="editEducationForm.schoolName.$error.maxlength">School / Institution name should be less than 40 characters</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>City *</label>
+                                                <input  name="city" ng-model="educationedit.city" type="text" class="form-control" ng-required="true" ng-pattern=regexpName ng-maxlength="20">
+                                                <p class="help-block" ng-if="editEducationForm.city.$error.required">City is required</p>
+                                                <p class="help-block" ng-if="editEducationForm.city.$error.pattern">City should contain alphabets only</p>
+                                                <p class="help-block" ng-if="editEducationForm.city.$error.maxlength">City should be less than 20 characters</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>State *</label>
+                                                <select name="state" ng-model="educationedit.state" class="form-control"  ng-required="true" ng-options="states._id as states.stateDesc for states in state">
+                                                    <option value="" ng-selected="true">-- Select --</option>
+                                                </select>
+                                                <p class="help-block" ng-if="editEducationForm.state.$error.required">State is required</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Year Obtained </label>
+                                                <input  name="year" ng-model="educationedit.year" type="text" class="form-control" placeholder="xxxx" mask="9999" restrict="reject" ng-maxlength="4">
+                                                <!--<p class="help-block" ng-if="editEducationForm.year.$error.required">Year obtained is required</p>-->
+                                                <p class="help-block" ng-if="editEducationForm.year.$error.mask">Year obtained should be 4 digits</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Diploma / Certification Received </label>
+                                                <select name="diplomaOrCertification" ng-model="educationedit.diplomaOrCertification" ng-change="clearGEDS(educationedit.diplomaOrCertification);clearOtherCertEdit()" type="text" class="form-control" >
+                                                    <option value="">-- Select --</option>
+                                                    <option>Associates Degree</option>
+                                                    <option>Bachelors Degree</option>
+                                                    <option>Doctorate</option>
+                                                    <option>Others</option>
+
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" ng-if="educationedit.diplomaOrCertification == 'Others'" show-errors>
+                                                <label>If others, please specify *</label>
+                                                <textarea  name="diplomaOrCertificationOthers" ng-model="educationedit.diplomaOrCertificationOthers" cols="20" rows="3" class="form-control" ng-maxlength="150" ng-required="true"></textarea>
+                                                <p class="help-block" ng-if="editEducationForm.diplomaOrCertificationOthers.$error.required">Diploma / Certification specification is required</p>
+                                                <p class="help-block" ng-if="editEducationForm.diplomaOrCertificationOthers.$error.maxlength">Diploma / Certification specification should be less than 150 characters</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group" ng-if="educationedit.diplomaOrCertification == 'GED'">
+                                        <div data-ng-repeat="GED in gedCertifications">
+                                            <div ng-form name="innerForm">
+                                                <div class="ib-contents">
+                                                    <div class="row">
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group" show-errors>
+                                                                <label>Result</label>
+                                                                <select name="status" ng-model="GED.status" type="text"
+                                                                        class="form-control">
+                                                                    <option value="" ng-selected="GED.status == ''">--
+                                                                        Select --
+                                                                    </option>
+                                                                    <option value="pass">Pass</option>
+                                                                    <option value="fail">Fail</option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group" show-errors>
+                                                                <label>Final GPA</label>
+                                                                <input name="finalGpa" ng-model="GED.finalGpa"
+                                                                       type="text"
+                                                                       class="form-control" ng-pattern="regCost"
+                                                                       ng-maxlength="9">
+                                                                <p class="help-block" ng-if="innerForm.finalGpa.$error.pattern">Valid final GPA is required</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group" show-errors>
+                                                                <label>Course Components </label>
+                                                                <select name="course" ng-model="GED.course"
+                                                                        type="text" ng-change="checkdubGEDCourse(GED.course,$index)"
+                                                                        class="form-control">
+                                                                    <option value="" ng-selected="GED.course == ''">--
+                                                                        Select --
+                                                                    </option>
+                                                                    <option value="English">English</option>
+                                                                    <option value="Science">Science</option>
+                                                                    <option value="Maths">Maths</option>
+                                                                    <option value="Social">Social</option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group" show-errors>
+                                                                <label>Course Components GPA</label>
+                                                                <input name="courseComponentGpa"
+                                                                       ng-model="GED.courseComponentGpa"
+                                                                       type="text"
+                                                                       class="form-control" ng-pattern="regCost"
+                                                                       ng-maxlength="9">
+                                                                <p class="help-block" ng-if="innerForm.courseComponentGpa.$error.pattern">Valid course components GPA is required</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-lg-6">
+                                                            <div style="padding-bottom: 10px">
+                                                                <button class="btn btn-primary glyphicon glyphicon-plus btn-sm"
+                                                                        tooltip="Add Certification" ng-show="$last"
+                                                                        type="button"
+                                                                        ng-click="addNewGed(GED,innerForm)"></button>
+                                                                <button class="btn btn-danger glyphicon glyphicon-minus btn-sm "
+                                                                        tooltip="Delete Certification"
+                                                                        ng-click="removeGeds($index)"></button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Start Date </label>
+                                                <div class="input-group date">
+                                                    <!--<input type="datetime" name="startDate" class="form-control" reentrydatepicker ng-model="education.startDate">-->
+                                                    <input name="startDate" class="form-control" reentrydatepicker ng-model="educationedit.startDate" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-pattern="regexpDate">
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="editEducationForm.startDate.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>End Date </label>
+                                                <div class="input-group date">
+                                                    <!-- <input type="datetime" name="endDate" class="form-control" reentrydatepicker ng-model="education.endDate">-->
+                                                    <input name="endDate" class="form-control" reentrydatepicker ng-model="educationedit.endDate" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-pattern="regexpDate">
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="editEducationForm.endDate.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-info">Update</button>
+                                    <a ui-sref="participants.view_participant_education" class="btn btn-warning">Cancel</a>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

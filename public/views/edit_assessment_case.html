@@ -1,0 +1,410 @@
+<div class="row wrapper border-bottom white-bg page-heading" xmlns="http://www.w3.org/1999/html">
+    <div class="col-lg-6">
+        <h2>Case Management</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="assessments.view_assessments">Assessments</a>
+            </li>
+            <li class="active">
+                <strong>Edit Assessment</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Edit Assessment</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="panel-body" ng-init="caseAssessment.page = 'page1'">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h5 class="panel-title">
+                                    Assessment Detail
+                                </h5>
+                            </div>
+                            <div class="panel-body">
+                                <form role="form" name="editCaseAssessmentForm" ng-submit="updateCaseAssessment(editCaseAssessmentForm)" class="p-lg" novalidate>
+                                    <div ng-switch="caseAssessment.page">
+                                        <div ng-switch-when="page1">
+                                            <div ng-form="subForm1" novalidate>
+                                                <div class="row">
+                                                    <div class="col-lg-12">
+                                                        <div class="form-group">
+                                                            <label>1.	Family history</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="checkbox" name="familyHistory" ng-disabled="editcaseAssessment.familyHistory13" icheck ng-model="editcaseAssessment.familyHistory1" ng-change="editaddOrRemoveAnswer(1,'Absent mother in childhood')" value="Absent mother in childhood">&nbsp;a.&nbsp;Absent mother in childhood
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="checkbox" name="familyHistory" ng-disabled="editcaseAssessment.familyHistory13" icheck ng-model="editcaseAssessment.familyHistory2" ng-change="editaddOrRemoveAnswer(1,'Absent father in childhood')" value="Absent father in childhood">&nbsp;b.&nbsp;Absent father in childhood
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="checkbox" name="familyHistory" ng-disabled="editcaseAssessment.familyHistory13" icheck ng-model="editcaseAssessment.familyHistory3" ng-change="editaddOrRemoveAnswer(1,'Primarily raised in a single parent home')" value="Primarily raised in a single parent home">&nbsp;c.&nbsp;Primarily raised in a single parent home
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="checkbox" name="familyHistory" ng-disabled="editcaseAssessment.familyHistory13" icheck ng-model="editcaseAssessment.familyHistory4" ng-change="editaddOrRemoveAnswer(1,'High marital conflict among parents')" value="High marital conflict among parents">&nbsp;d.&nbsp;High marital conflict among parents
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="checkbox" name="familyHistory" ng-disabled="editcaseAssessment.familyHistory13" icheck ng-model="editcaseAssessment.familyHistory5" ng-change="editaddOrRemoveAnswer(1,'Violence among caregivers')" value="Violence among caregivers">&nbsp;e.&nbsp;Violence among caregivers
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="checkbox" name="familyHistory" ng-disabled="editcaseAssessment.familyHistory13" icheck ng-model="editcaseAssessment.familyHistory6" ng-change="editaddOrRemoveAnswer(1,'Victim of physical/sexual abuse')" value="Victim of physical/sexual abuse">&nbsp;f.&nbsp;Victim of physical/sexual abuse
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="checkbox" name="familyHistory" ng-disabled="editcaseAssessment.familyHistory13" icheck ng-model="editcaseAssessment.familyHistory7" ng-change="editaddOrRemoveAnswer(1,'Kicked out of home')" value="Kicked out of home">&nbsp;g.&nbsp;Kicked out of home
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="checkbox" name="familyHistory" ng-disabled="caseAssessment.familyHistory13" icheck ng-model="editcaseAssessment.familyHistory8" ng-change="editaddOrRemoveAnswer(1,'Frequent conflicts with parents in childhood')" value="Frequent conflicts with parents in childhood">&nbsp;h.&nbsp;Frequent conflicts with parents in childhood
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="checkbox" name="familyHistory" ng-disabled="editcaseAssessment.familyHistory13" icheck ng-model="editcaseAssessment.familyHistory9" ng-change="editaddOrRemoveAnswer(1,'Foster or other placements')" value="Foster or other placements">&nbsp;i.&nbsp;Foster or other placements
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="checkbox" name="familyHistory" ng-disabled="editcaseAssessment.familyHistory13" icheck ng-model="editcaseAssessment.familyHistory10" ng-change="editaddOrRemoveAnswer(1,'Parenting substance abuse problems')" value="Parenting substance abuse problems">&nbsp;j.&nbsp;Parenting substance abuse problems
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="checkbox" name="familyHistory" ng-disabled="editcaseAssessment.familyHistory13" icheck ng-model="editcaseAssessment.familyHistory11" ng-change="editaddOrRemoveAnswer(1,'Parental mental disorders')"  value="Parental mental disorders">&nbsp;k.&nbsp;Parental mental disorders
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="checkbox" name="familyHistory" ng-disabled="editcaseAssessment.familyHistory13" icheck ng-model="editcaseAssessment.familyHistory12" ng-change="editaddOrRemoveAnswer(1,'Strong/positive family of origin')" value="Strong/positive family of origin">&nbsp;l.&nbsp;Strong/positive family of origin
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="checkbox" name="familyHistory" ng-disabled="editcaseAssessment.familyHistoryforNone" icheck ng-model="editcaseAssessment.familyHistory13" ng-change="editaddOrRemoveAnswer(1,'None of the above')" value="None of the above">&nbsp;m.&nbsp;None of the above
+                                                        </div>
+                                                    </div>
+                                                </div><hr>
+                                                <div class="row">
+                                                    <div class="col-lg-12">
+                                                        <div class="form-group">
+                                                            <label>2.	Pro-social models in the family</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="checkbox" name="pro_socialModel" ng-disabled="editcaseAssessment.pro_socialModel6" icheck ng-model="editcaseAssessment.pro_socialModel1" ng-change="editaddOrRemoveAnswer(2,'No pro-social models in the family of origin, marital or extended family')" value="No pro-social models in the family of origin, marital or extended family">&nbsp;a.&nbsp;No pro-social models in the family of origin, marital or extended family
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="checkbox" name="pro_socialModel" ng-disabled="editcaseAssessment.pro_socialModel6" icheck ng-model="editcaseAssessment.pro_socialModel2" ng-change="editaddOrRemoveAnswer(2,'No contact with pro-social family members')" value="No contact with pro-social family members">&nbsp;b.&nbsp;No contact with pro-social family members
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="checkbox" name="pro_socialModel" ng-disabled="editcaseAssessment.pro_socialModel6" icheck ng-model="editcaseAssessment.pro_socialModel3" ng-change="editaddOrRemoveAnswer(2,'Some anti-social family members or members with criminal history')" value="Some anti-social family members or members with criminal history">&nbsp;c.&nbsp;Some anti-social family members or members with criminal history
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="checkbox" name="pro_socialModel" ng-disabled="editcaseAssessment.pro_socialModel6" icheck ng-model="editcaseAssessment.pro_socialModel4" ng-change="editaddOrRemoveAnswer(2,'Accessible pro-social models among family members')" value="Accessible pro-social models among family members">&nbsp;d.&nbsp;Accessible pro-social models among family members
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="checkbox" name="pro_socialModel" ng-disabled="editcaseAssessment.pro_socialModel6" icheck ng-model="editcaseAssessment.pro_socialModel5" ng-change="editaddOrRemoveAnswer(2,'Attachment to pro-social models in family')" value="Attachment to pro-social models in family">&nbsp;e.&nbsp;Attachment to pro-social models in family
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="checkbox" name="pro_socialModel" ng-disabled="editcaseAssessment.pro_socialModelforNone" icheck ng-model="editcaseAssessment.pro_socialModel6" ng-change="editaddOrRemoveAnswer(2,'None of the above')" value="None of the above">&nbsp;f.&nbsp;None of the above
+                                                        </div>
+                                                    </div>
+                                                </div><hr>
+                                                <div class="row">
+                                                    <div class="col-lg-12">
+                                                        <div class="form-group">
+                                                            <label>3.	Individual depended on public shelters or supportive living within the last 12 months (or the 12 months prior to incarceration)</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="living" icheck ng-change="editaddOrRemoveAnswer(3,'Yes')" ng-model="Yes" value="Yes">&nbsp;a.&nbsp;Yes
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="living" icheck ng-change="editaddOrRemoveAnswer(3,'No')" ng-model="No" value="No">&nbsp;b.&nbsp;No
+                                                        </div>
+                                                    </div>
+                                                </div><hr>
+                                                <div class="row">
+                                                    <div class="col-lg-12">
+                                                        <div class="form-group">
+                                                            <label>4.	Job search skills</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="skills" icheck ng-model="editcaseAssessment.skills"  ng-change="editaddOrRemoveAnswer(4,'Poorly informed of labor market opportunities, unaware of job search skills, poor presentation to potential employers')"  value="Poorly informed of labor market opportunities, unaware of job search skills, poor presentation to potential employers">&nbsp;a.&nbsp;Poorly informed of labor market opportunities, unaware of job search skills, poor presentation to potential employers
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="skills" icheck ng-model="editcaseAssessment.skills"  ng-change="editaddOrRemoveAnswer(4,'Not confident about ability to find employment, or lacks knowledge necessary to succeed in job search')"  value="Not confident about ability to find employment, or lacks knowledge necessary to succeed in job search">&nbsp;b.&nbsp;Not confident about ability to find employment, or lacks knowledge necessary to succeed in job search
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="skills" icheck ng-model="editcaseAssessment.skills" ng-change="editaddOrRemoveAnswer(4,'Possesses sufficient job search skills to obtain employment or has secured job')" value="Possesses sufficient job search skills to obtain employment or has secured job">&nbsp;c.&nbsp;Possesses sufficient job search skills to obtain employment or has secured job
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="skills" icheck ng-model="editcaseAssessment.skills" ng-change="editaddOrRemoveAnswer(4,'Understands labor market and possesses adequate job search skills for securing a desired position')" value="Understands labor market and possesses adequate job search skills for securing a desired position">&nbsp;d.&nbsp;Understands labor market and possesses adequate job search skills for securing a desired position
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="skills" icheck ng-model="editcaseAssessment.skills" ng-change="editaddOrRemoveAnswer(4,'Confident about job search techniques and can present extremely well to potential employers')" value="Confident about job search techniques and can present extremely well to potential employers">&nbsp;e.&nbsp;Confident about job search techniques and can present extremely well to potential employers
+                                                        </div>
+                                                    </div>
+                                                </div><hr>
+                                                <div class="row">
+                                                    <div class="col-lg-12">
+                                                        <div class="form-group">
+                                                            <label>5.	Individual meets DSM-IV criteria for dependence on alcohol or marijuana and/or uses (but does not meet criteria for dependence on) illicit substances (i.e., heroin, opiates, methamphetamine, amphetamines, crack, or cocaine)</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="criteria" icheck ng-model="editcaseAssessment.living" ng-change="editaddOrRemoveAnswer(5,'Yes')" value="Yes">&nbsp;a.&nbsp;Yes
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="criteria" icheck ng-model="editcaseAssessment.living" ng-change="editaddOrRemoveAnswer(5,'No')" value="No">&nbsp;b.&nbsp;No
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-lg-12 offset10">
+                                                        <div class="form-group">
+                                                            <a ui-sref="assessments.view_reviews" class="btn btn-warning">Cancel</a>
+                                                            <button type="button" class="btn btn-default pull-right" ng-click="nextPage()">Next</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div ng-switch-when="page2">
+                                            <div ng-form="subForm2" novalidate>
+                                                <div class="row">
+                                                    <div class="col-lg-12">
+                                                        <div class="form-group">
+                                                            <label>6.	Individual has been diagnosed with or treated (counseling, medication, hospitalization) for a mental health condition within the last 12 months</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="treated" icheck ng-model="editcaseAssessment.treated" ng-change="editaddOrRemoveAnswer(6,'Yes')" value="Yes">&nbsp;a.&nbsp;Yes
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="treated" icheck ng-model="editcaseAssessment.treated"  ng-change="editaddOrRemoveAnswer(6,'No')" value="No">&nbsp;b.&nbsp;No
+                                                        </div>
+                                                    </div>
+                                                </div><hr>
+                                                <div class="row">
+                                                    <div class="col-lg-12">
+                                                        <div class="form-group">
+                                                            <label>7.	If Yes, which?</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="treatedReason" icheck ng-model="editcaseAssessment.treatedReason" value="Depression">&nbsp;a.&nbsp;Depression
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="treatedReason" icheck ng-model="editcaseAssessment.treatedReason" value="Anxiety">&nbsp;b.&nbsp;Anxiety
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="treatedReason" icheck ng-model="editcaseAssessment.treatedReason" value="Other Mood Disorder">&nbsp;c.&nbsp;Other Mood Disorder (please specify)
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-6">
+                                                        <div class="form-group">
+                                                            <input type="text" name="moodDisorder" icheck ng-model="editcaseAssessment.moodDisorder" class="form-control">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="treatedReason" icheck ng-model="editcaseAssessment.treatedReason" value="Personality Disorder">&nbsp;d.&nbsp;Personality Disorder (please specify)
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-6" >
+                                                        <div class="form-group">
+                                                            <input type="text" name="personalityDisorder" icheck ng-model="editcaseAssessment.personalityDisorder" class="form-control">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="treatedReason" icheck ng-model="editcaseAssessment.treatedReason" value="Others1">&nbsp;e.&nbsp;Other (please specify)
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-6">
+                                                        <div class="form-group">
+                                                            <input type="text" name="other1" icheck ng-model="editcaseAssessment.other1" class="form-control">
+                                                        </div>
+                                                    </div>
+                                                </div><hr>
+                                                <div class="row">
+                                                    <div class="col-lg-12">
+                                                        <div class="form-group">
+                                                            <label>8.	Has the re-entering individual directed violence toward victims unknown to him/her?</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="reentering" icheck ng-model="editcaseAssessment.reentering" ng-change="editaddOrRemoveAnswer(8,'Yes')" value="Yes">&nbsp;a.&nbsp;Yes
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="reentering" icheck ng-model="editcaseAssessment.reentering" ng-change="editaddOrRemoveAnswer(8,'No')" value="No">&nbsp;b.&nbsp;No
+                                                        </div>
+                                                    </div>
+                                                </div><hr>
+                                                <div class="row">
+                                                    <div class="col-lg-12">
+                                                        <div class="form-group">
+                                                            <label>9.	Any history of violence associated with mental disorder?</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="re-history" icheck ng-model="editcaseAssessment.history" ng-change="editaddOrRemoveAnswer(9,'Yes')" value="Yes">&nbsp;a.&nbsp;Yes
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="history" icheck ng-model="editcaseAssessment.history" ng-change="editaddOrRemoveAnswer(9,'No')" value="No">&nbsp;b.&nbsp;No
+                                                        </div>
+                                                    </div>
+                                                </div><hr>
+                                                <div class="row">
+                                                    <div class="col-lg-12">
+                                                        <div class="form-group">
+                                                            <label>10.	How does the individual view the use of physical violence to solve conflicts?</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="view" icheck ng-model="editcaseAssessment.view" ng-change="editaddOrRemoveAnswer(10,'Views violence as only option to solving conflict')" value="Views violence as only option to solving conflict">&nbsp;a.&nbsp;Views violence as only option to solving conflict
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="view" icheck ng-model="editcaseAssessment.view" ng-change="editaddOrRemoveAnswer(10,'Believes violence is often justifiable')" value="Believes violence is often justifiable">&nbsp;b.&nbsp;Believes violence is often justifiable
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="view" icheck ng-model="editcaseAssessment.view" ng-change="editaddOrRemoveAnswer(10,'Believes violence is sometimes justifiable')" value="Believes violence is sometimes justifiable">&nbsp;c.&nbsp;Believes violence is sometimes justifiable
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="view" icheck ng-model="editcaseAssessment.view" ng-change="editaddOrRemoveAnswer(10,'Believes violence is not appropriate')" value="Believes violence is not appropriate">&nbsp;d.&nbsp;Believes violence is not appropriate
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="view" icheck ng-model="editcaseAssessment.view" ng-change="editaddOrRemoveAnswer(10,'Believes violence is always wrong')"  value="Believes violence is always wrong">&nbsp;e.&nbsp;Believes violence is always wrong
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <hr>
+                                                <div class="row">
+                                                    <div class="col-lg-12">
+                                                        <div class="form-group">
+                                                            <input type="checkbox" name="status" icheck ng-model="editcaseAssessment.status" ng-true-value="'Completed'" ng-false-value="'Pending'">&nbsp;&nbsp;Completed
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <hr>
+
+                                                <button type="button" class="btn btn-default" ng-click="caseAssessment.page='page1'">Previous</button>
+                                                <div class="pull-right">
+                                                    <button type="submit" class="btn btn-info">Update</button>
+                                                    <a ui-sref="assessments.view_assessments" class="btn btn-warning">Cancel</a>
+                                                </div>
+
+                                                <!--<div class="row">
+                                                    <div class="col-lg-2">
+                                                        <div class="form-group">
+                                                            <button type="button" class="btn btn-default" ng-click="caseAssessment.page='page1'">Previous</button>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-10">
+                                                        <div class="form-group">
+                                                            <a ui-sref="assessments.view_assessments" class="btn btn-warning pull-right">Cancel</a>
+                                                            <button type="submit" class="btn btn-info pull-right">Update</button>
+                                                        </div>
+                                                    </div>
+                                                </div>-->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,116 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-5">
+        <h2>Munission SSP Initiative Attachments</h2>
+    </div>
+    <div class="col-lg-6 col-sm-7">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="programming.view_initiatives">Munission SSP Initiatives</a>
+            </li>
+            <li class="active">
+                <strong>Initiative Attachments</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn" ng-init="getTracksAndInits();">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Add Initiative Documents</h5>
+                </div>
+                <div class="ibox-content wizard">
+                    <div class="wizard">
+                        <div class="content">
+                            <form role="form" name="uInitiativeForm" ng-submit="uploadInitiativeDoc(uInitiativeForm)" class="p-lg" confirm-on-exit novalidate>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Select Initiative *</label>
+                                            <ui-select name="initiativeID" ng-model="initiativeDoc.initiativeID" theme="bootstrap" ng-disabled="disabled" sortable="true" ng-required="true" ng-change="getInitiativeDocs(inmateDoc.initiativeID)">
+                                                <ui-select-match placeholder="">{{$select.selected.track}}</ui-select-match>
+                                                <ui-select-choices repeat="item._id as item in tracksAndInits | propsFilter: {track: $select.search, initiativename: $select.search}">
+                                                    <div ng-bind-html="item.track | highlight: $select.search"></div>
+                                                    <small>
+                                                        Initiative: <span ng-bind-html="''+item.initiativename | highlight: $select.search"></span>
+                                                    </small>
+                                                </ui-select-choices>
+                                            </ui-select>
+                                            <p class="help-block" ng-if="uInitiativeForm.initiativeID.$error.required">Initiative is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>File Name *</label>
+                                            <input  name="fileName" ng-model="initiativeDoc.fileName" type="text" class="form-control" ng-required="true" ng-maxlength="50">
+                                            <p class="help-block" ng-if="uInitiativeForm.fileName.$error.required">File Name is required</p>
+                                            <p class="help-block" ng-if="uInitiativeForm.fileName.$error.maxlength">File Name should be less than 50 characters</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Choose File *</label>
+                                            <input type="file" ngf-select ng-model="initiativeDoc.document" name="document" accept=".pdf,.doc,.docx,.xlsx,.txt,.png,.jpg"
+                                                   ngf-max-size="4MB" ngf-model-invalid="errorFile" ng-required="true" ngf-pattern=".pdf,.doc,.docx,.xlsx,.txt,.png,.jpg">
+                                            <i>Max Size: 4MB</i><br />
+                                            <i>File Extension: .pdf, .doc, .docx, .xlsx, .txt, .png, .jpg</i>
+                                            <p class="help-block" ng-if="uInitiativeForm.document.$error.required">Please select file</p>
+                                            <p class="help-block" ng-if="uInitiativeForm.document.$error.maxSize">File too large: {{errorFile.size / 1000000|number:1}}MB(max 4MB)</p>
+                                            <p class="help-block" ng-if="uInitiativeForm.document.$error.pattern">Invalid file format</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br>
+                                <button type="submit" class="btn btn-primary" access="initiatives.write">Upload</button>
+                                <a ui-sref="programming.view_initiatives" class="btn btn-warning">Cancel</a>
+                            </form>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 m-l-sm">
+                                <h2>Attachments</h2>
+                                <div class="h-scroll">
+                                    <table datatable="ng" dt-options="dtOptionsRia" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered table-hover dataTables-example">
+                                        <thead>
+                                        <tr>
+                                            <th>File Name</th>
+                                            <th>Uploaded On</th>
+                                            <th>Uploaded By</th>
+                                            <th>Action</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr ng-repeat="doc in initiativeDocs">
+                                            <td>
+                                                <span tooltip-placement="top" tooltip="{{doc.fileName}}">{{doc.fileName}}</span>
+                                            </td>
+                                            <td>
+                                                {{doc.created | date : "MM-dd-yyyy"}}
+                                            </td>
+                                            <td>
+                                                <span tooltip-placement="top" tooltip="{{doc.createdBy.displayName}}">{{doc.createdBy.displayName}}</span>
+                                            </td>
+                                            <td>
+                                                <button type="button" ng-if="doc.fileType === 'application/pdf'" class="btn btn-default btn-circle" tooltip-placement="top" tooltip="View Document" onclick="angular.element(this).scope().viewDoc(this.value)" value="{{doc._id}}"><i class="glyphicon glyphicon-eye-open"></i></button>
+                                                <button type="button" class="btn btn-primary btn-circle" tooltip-placement="top" tooltip="Download Document" onclick="angular.element(this).scope().downloadInitiativeDoc(this.value)" value="{{doc._id}}"><i class="glyphicon glyphicon-download-alt"></i></button>
+                                                <button type="button" access="initiatives.write" class="btn btn-danger btn-circle" tooltip-placement="top" tooltip="Delete Document" onclick="angular.element(this).scope().deleteInitiativeDoc(this.value)" value="{{doc._id}}"><i class="glyphicon glyphicon-remove"></i> </button>
+                                            </td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

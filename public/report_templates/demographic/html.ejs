@@ -1,0 +1,25 @@
+<div id="pageHeader-first"><h2>Demographic Report</h2></div>
+<table width='100%' class='report'>
+    <tr>
+        <th>Participant </th>
+        <th>Gender </th>
+        <th>State/Federal ID Number </th>
+        <th>Race </th>
+        <th>Vetaran </th>
+        <th>Marital Status </th>
+    </tr>
+<%
+    for(var i=0; i < arr.length; i++) {
+%>
+    <tr>
+       <td><%= arr[i].firstname %> <%= arr[i].lastname %></td>
+       <td> <% if(arr[i].gender) { %> <%= arr[i].gender.genderDesc %> <% } %>  </td>
+       <td><%= arr[i].state_federal %></td>
+       <td> <% if(arr[i].race) { %> <%= arr[i].race.raceDesc %> <% } %> </td>
+       <td> <%= arr[i].veteran %> </td>
+        <td> <% if(arr[i].maritalstatus) { %> <%= arr[i].maritalstatus.mstatusDesc %> <% } %>  </td>
+    </tr>
+<% } %>
+</table>
+
+

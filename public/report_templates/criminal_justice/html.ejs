@@ -1,0 +1,27 @@
+<div id="pageHeader-first"><h2>Criminal Justice History</h2></div>
+<table width='100%' class='report'>
+    <tr>
+        <th>Participant </th>
+        <th>State/Federal ID Number </th>
+        <th>Status </th>
+        <th>Type Of Crime </th>
+        <th>Sub Type Of Crime </th>
+        <th>Date Of Offense </th>
+        <th>Date Of Conviction </th>
+    </tr>
+<%
+    for(var i=0; i < arr.length; i++) {
+%>
+    <tr>
+       <td><%= arr[i].firstname %> <%= arr[i].lastname %></td>
+       <td> <%= arr[i].state_federal %>  </td>
+         <td><%= arr[i].status %></td>
+        <td> <%= arr[i].crimetype %> </td>
+       <td> <%= arr[i].subcrimetype %> </td>
+         <td><%= arr[i].offensedate %>  </td>
+         <td> <%= arr[i].convictionordismissaldate %> </td>
+    </tr>
+<% } %>
+</table>
+
+

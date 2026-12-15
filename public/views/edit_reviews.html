@@ -1,0 +1,128 @@
+<div class="row wrapper border-bottom white-bg page-heading" xmlns="http://www.w3.org/1999/html">
+    <div class="col-lg-6">
+        <h2>Case Management</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Case Management</a>
+            </li>
+            <li class="active">
+                <strong>Edit Reviews</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Edit Reviews</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="panel-body">
+                        <form role="form" name="assignment_edit_form" ng-submit="updateAssessment(assignment_edit_form)" class="p-lg" novalidate>
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h5 class="panel-title">
+                                        Assignment Detail
+                                    </h5>
+                                </div>
+                            <div class="panel-body">
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" >
+                                            <label>Participant Name *</label>
+                                            <input id="participantname" name="participantname" ng-model="assessmentedit.participant.firstname" type="text" class="form-control" ng-disabled="true">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Program Name </label>
+                                            <input id="programname" name="programname" ng-model="assessmentedit.program.programname" type="text" class="form-control" ng-disabled="true">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Assessment Date *</label>
+                                            <div class="input-group date">
+                                                <input id="assessmentdate" name="assessmentdate" class="form-control" reentrydatepicker ng-model="assessmentedit.assessmentdate" ng-required="true" ng-pattern="regexpDate">
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                            <p class="help-block" ng-if="assignment_edit_form.assessmentdate.$error.required">Assessment Date is required</p>
+                                            <p class="help-block" ng-if="assignment_edit_form.assessmentdate.$error.pattern">Should enter valid Date</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Assessment Type</label>
+                                            <select id="assessmenttype" name="assessmenttype" ng-model="assessmentedit.assessmenttype" class="form-control" ng-options="frequency._id as frequency.assessmentfrequencyDesc for frequency in assessmentfrequency">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Risk Of Recidivism</label>
+                                            <select name="riskofrecidivism"  ng-model="assessmentedit.riskofrecidivism" class="form-control">
+                                                <option>High</option>
+                                                <option>Medium</option>
+                                                <option>Low</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Failure To Appear</label>
+                                            <input type="text" name="failuretoappear" ng-model="assessmentedit.failuretoappear" class="form-control" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Risk Of Violence</label>
+                                            <select name="riskofviolence"  ng-model="assessmentedit.riskofviolence" class="form-control">
+                                                <option>High</option>
+                                                <option>Medium</option>
+                                                <option>Low</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" >
+                                            <label>Supervision Levels</label>
+                                            <select name="supervisionlevels"  ng-model="assessmentedit.supervisionlevels" class="form-control">
+                                                <option>Current</option>
+                                                <option>Raise</option>
+                                                <option>Lower</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div class="form-group">
+                                            <label>Additional Notes</label>
+                                            <textarea id="notes" comments="notes" rows="7" ng-model="assessmentedit.notes" class="form-control" ng-maxlength="500"></textarea>
+                                            <p class="help-block" ng-if="assignment_edit_form.notes.$error.maxlength">500 characters only</p>
+                                        </div>
+                                    </div>
+                                </div>
+                               </div>
+                            </div>
+                            <button type="submit" class="btn btn-info">Update</button>
+                            <a ui-sref="assessments.view_reviews" class="btn btn-warning">Cancel</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

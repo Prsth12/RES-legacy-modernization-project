@@ -1,0 +1,104 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-xs-12 col-sm-4">
+        <h2>Lookup Settings</h2>
+    </div>
+    <div class="col-lg-6 col-xs-12 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Administration</a>
+            </li>
+            <li>
+                <a>Lookup Settings</a>
+            </li>
+            <li class="active">
+                <strong>Service Type</strong>
+            </li>
+        </ol>
+    </div>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight" ng-init="getAllProgramNames()">
+    <div class="row" access="lookup.write">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{{programnameedit ? 'Edit Service Type' : 'Add New Service Type'}}</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <form id="lookupProgramNameForm" role="form" name="lookupProgramNameForm" novalidate>
+                                <div class="row">
+                                    <!--<div class="col-lg-3">
+                                        <div class="form-group" show-errors>
+                                            <label for="programNameCode" class="sr-only">Program Name Code</label>
+                                            <input type="text" name="programNameCode" placeholder="Program Name Code" id="programNameCode" ng-model="programname.programNameCode" class="form-control" ng-required="true">
+                                        </div>
+                                    </div>-->
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label for="programNameDesc" class="sr-only">Program Name Description</label>
+                                            <input type="text" placeholder="Service Type" id="programNameDesc" name="programNameDesc" ng-model="programname.programNameDesc" class="form-control" ng-required="true" ng-pattern="regExpLookups" ng-maxlength="100">
+                                            <span class="help-block" ng-if="lookupProgramNameForm.programNameDesc.$error.required">Service type is required</span>
+                                            <span class="help-block" ng-if="lookupProgramNameForm.programNameDesc.$error.pattern">Service type should contain only [a-z,A-Z,0-9,-,&,',/,.]</span>
+                                            <span class="help-block" ng-if="lookupProgramNameForm.programNameDesc.$error.maxlength">Service type should be less than 100 characters</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="form-group" access="lookup.write">
+                                            <button class="btn btn-primary" type="submit" ng-if="!programnameedit" ng-click="addProgramName(lookupProgramNameForm)">Add</button>
+                                            <button class="btn btn-success" type="submit" ng-if="programnameedit" ng-click="updateProgramName(lookupProgramNameForm)">Update</button>
+                                            <button class="btn btn-warning" type="button" ng-if="programnameedit" ng-click="cancelProgramNameUpdate()">Cancel</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <p class=" text-danger"><i>  Editing lookup values will affect existing records</i></p>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>All Service Types</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-12 h-scroll">
+                            <table datatable="ng" dt-options="dtOptionsRst" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered" id="programme-table">
+                                <thead>
+                                <tr>
+                                    <!-- <th>Program Name Code</th>-->
+                                    <th>Service Type</th>
+                                    <th>Action</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr ng-repeat="programname in programnames">
+                                    <!--<td>{{ programname.programNameCode }}</td>-->
+                                    <td>{{ programname.programNameDesc }}</td>
+                                    <td>
+                                        <button type="button" access="lookup.write" class="btn btn-warning btn-circle" tooltip-placement="top" tooltip="Edit Service Type" ng-disabled="programnameedit" onclick="angular.element(this).scope().getProgramNameByID(this.value)" value="{{programname._id}}"><i class="glyphicon glyphicon-edit"></i></button>
+                                        <button type="button" access="lookup.write" class="btn btn-danger btn-circle" tooltip-placement="top" tooltip="Delete Service Type" ng-disabled="programnameedit" onclick="angular.element(this).scope().deleteProgramName(this.value)" value="{{programname._id}}"><i class="glyphicon glyphicon-remove"></i></button>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

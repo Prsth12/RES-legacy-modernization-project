@@ -1,0 +1,74 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6">
+        <h2>Clients</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Clients</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participant_addresses">Residential Information</a>
+            </li>
+            <li class="active">
+                <strong>View Participant Addresses</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{{participantName}}</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <div class="m-b-lg gray-bg p-sm" ng-repeat="address in addressview">
+                        <h2> Residence {{$index+1}} <sup class="label label-success" ng-if="address.isCurrent===true">Current Address</sup></h2>
+                        <div class="row m-t-lg">
+                            <div class="col-md-6">
+                                <div class="col-md-4"><label>Address</label> <span class="pull-right">:</span></div><div class="col-md-8">{{address.address1}} <br> {{address.address2}} <br> {{address.city}} <br/> {{address.state.stateDesc}} - {{address.zip}}</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="col-md-4"><label>County of Residence</label> <span class="pull-right">:</span></div><div class="col-md-8">{{address.country}}</div>
+                            </div>
+                        </div>
+                        <div class="row m-t-lg">
+                            <div class="col-md-6">
+                                <div class="col-md-4"><label>Residence Type</label> <span class="pull-right">:</span></div><div class="col-md-8">{{address.residencetype.residenceTypeDesc}}</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="col-md-4"><label>Home Phone</label> <span class="pull-right">:</span></div><div class="col-md-8">{{address.homephone}}</div>
+                            </div>
+                        </div>
+                        <div class="row m-t-lg">
+                            <div class="col-md-6">
+                                <div class="col-md-4"><label>Cell Phone</label> <span class="pull-right">:</span></div><div class="col-md-8">{{address.cellphone}}</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="col-md-4"><label>Email Address</label> <span class="pull-right">:</span></div><div class="col-md-8">{{address.email}}</div>
+                            </div>
+                        </div>
+                        <div class="row m-t-lg" ng-if="address.residencetype.residenceTypeDesc == 'Transitional Home'">
+                            <div class="col-md-6">
+                                <div class="col-md-4"><label>Current Partner?</label> <span class="pull-right">:</span></div><div class="col-md-8">{{address.currentSupplier}}</div>
+                            </div>
+                            <div class="col-md-6" ng-if="address.currentSupplier=='Yes'">
+                                <div class="col-md-4"><label>Partner</label> <span class="pull-right">:</span></div><div class="col-md-8">{{address.residenceSupplier.name}}</div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-12">
+                            <a ui-sref="participants.view_participant_addresses" class="btn btn-warning pull-right">Back</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

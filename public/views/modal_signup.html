@@ -1,0 +1,352 @@
+<div class="signup-modal" ng-init="goStep2();userAgreementFlag = true">
+    <div class="modal-header">
+        <button type="button" ng-click="closeModal()" class="close"><i class="fa fa-times"></i></button>
+        <!--<h2 class="text-center">Signup and Subscription</h2>-->
+<!--        <h2 class="text-center">For a Free Trial or to Learn More</h2>-->
+        <h2 class="text-center">To Learn More Or Schedule A Demo With Our Specialist</h2>
+    </div>
+    <div class="wrapper-content">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="f1">
+                    <div class="f1-steps">
+                        <div class="f1-progress">
+                            <div class="f1-progress-line" data-now-value="16.66" data-number-of-steps="3"
+                                 style="width:{{ signupProgress }}%;"></div>
+                        </div>
+                        <!--<div class="f1-step"
+                             ng-class="{active: signupStep=='step_one',activated:signupStep=='step_two'|| signupStep=='step_three' || signupStep=='step_four'}">
+                            <div class="f1-step-icon"><i class="fa fa-dollar"></i></div>
+                            <p>Choose Plan</p>
+                        </div>-->
+                        <div class="f1-step"
+                             ng-class="{active: signupStep=='step_two',activated:signupStep=='step_three' || signupStep=='step_four' }">
+                            <div class="f1-step-icon"><i class="fa fa-user"></i></div>
+                            <p>Create Account</p>
+                        </div>
+                        <div class="f1-step"
+                             ng-class="{active: signupStep=='step_three',activated:signupStep=='step_four'}">
+                            <div class="f1-step-icon"><i class="fa fa-info"></i></div>
+                            <!--<p>Update Profile and Security</p>-->
+                            <p>Update Profile</p>
+                        </div>
+                        <!--<div class="f1-step" ng-class="{active: signupStep=='step_four'}">
+                            <div class="f1-step-icon"><i class="fa fa-paypal"></i></div>
+                            <p>Pay and Get going!</p>
+                        </div>-->
+                    </div>
+                </div>
+                <div class="col-md-12" ng-switch on="signupStep">
+                    <!--<div class="row" ng-switch-when="step_one">
+                        <fieldset ng-form name="signup_form" novalidate>
+                            <div class="wrapper-content m-t-n">
+                                <div class="row">
+                                    <div class="col-md-10 col-xl-10 col-sm-12 col-md-offset-2 col-xl-offset-2">
+
+                                      &lt;!&ndash;  <div class="col-lg-4 pricing-box">
+                                            <div class="pricing-header">
+                                                <h1> Free </h1>
+                                            </div>
+                                            <div class="pricing-body">
+                                                <span class="pricing-price">$0</span>
+                                                <span class="pricing-period">1 Month</span>
+                                                <span class="pricing-feature">{{plans.freeplan.numbParticipants}} Clients</span>
+
+                                            </div>
+                                            <div class="pricing-footer">
+                                                <button type="button" class="btn btn-primary-big"
+                                                        ng-click="goStep2('freetrial', plans.freeplan._id)">Select
+                                                </button>
+                                            </div>
+
+                                        </div>&ndash;&gt;
+                                        <div class="col-lg-4 pricing-box">
+                                            <div class="pricing-header">
+                                                <h1>Subscription</h1>
+                                            </div>
+                                            <div class="pricing-body">
+                                                <span class="pricing-price">${{user.price}}</span>
+                                                <span class="pricing-period">/month</span>
+                                                <span class="pricing-feature">
+                                                <select name="participants" ng-model="user.planID"
+                                                        class="pricing-select" ng-change="planChange(user.planID)"
+                                                        ng-options="plan._id as plan.numbParticipants + ' Clients' for plan in plans.customplans">
+                                                    &lt;!&ndash;<option ng-repeat="plan in plans.customplans" value="{{plan._id}}" ng-selected="user.planID == plan._id">{{plan.numbParticipants}} Participants</option>&ndash;&gt;
+                                                </select>
+                                            </span>
+                                            </div>
+                                            <div class="pricing-footer">
+                                                <button type="button" class="btn btn-primary-big"
+                                                        ng-click="goStep2('custom', user.planID)">Select
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr>
+                            </div>
+                        </fieldset>
+                    </div>-->
+                    <div class="row" ng-switch-when="step_two">
+                        <div class="col-lg-12">
+                            <fieldset ng-form name="signup_form1" novalidate>
+                                <h2>Organization Details</h2>
+                                <div class="animated fadeInDown">
+                                    <div class="form-group" show-errors>
+                                        <label>Organization Name *</label>
+                                        <input type="text" ng-model="user.companyName" name="companyName"
+                                               class="form-control" placeholder="Organization Name" ng-required="true"
+                                               ng-maxlength="100" ng-pattern="regexpOrgName">
+                                        <p class="help-block" ng-if="signup_form1.companyName.$error.required">
+                                            Organization name is required</p>
+                                        <p class="help-block" ng-if="signup_form1.companyName.$error.pattern">
+                                            Organization name should contain only [a-z,A-Z,0-9,-,&,',/,.]</p>
+                                        <p class="help-block" ng-if="signup_form1.companyName.$error.maxlength">
+                                            Organization name should be less than 100 characters</p>
+                                    </div>
+                                    <div class="form-group" show-errors>
+                                        <label>Organization Email *</label>
+                                        <input type="email" ng-model="user.email" name="email" class="form-control"
+                                               placeholder="Organization Email" ng-required="true"
+                                               ng-pattern="regexpEmail">
+                                        <p class="help-block" ng-if="signup_form1.email.$error.pattern">Valid email
+                                            address is required</p>
+                                        <p class="help-block" ng-if="signup_form1.email.$error.required">Email address
+                                            is required</p>
+                                    </div>
+                                    <div class="form-group" show-errors>
+                                        <label>Address Line1 *</label>
+                                        <input type="text" ng-model="user.address.address1" name="address1"
+                                               class="form-control" ng-required="true">
+                                        <p class="help-block" ng-if="signup_form1.address1.$error.required">Address
+                                            line1 is required</p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Address Line2 </label>
+                                        <input type="text" ng-model="user.address.address2" name="address2"
+                                               class="form-control">
+                                    </div>
+                                    <div class="form-group" show-errors>
+                                        <label>City *</label>
+                                        <input type="text" ng-model="user.address.city" name="city"
+                                               class="form-control" ng-required="true">
+                                        <p class="help-block" ng-if="signup_form1.city.$error.required">City is
+                                            required</p>
+                                    </div>
+                                    <div class="form-group" show-errors>
+                                        <label>State *</label>
+                                        <select ng-model="user.address.state" name="state" class="form-control"
+                                                ng-required="true">
+                                            <option value="" ng-selected="user.address.state==''">-- Select --</option>
+                                            <option value="Alabama">Alabama</option>
+                                            <option value="Alaska">Alaska</option>
+                                            <option value="Arizona">Arizona</option>
+                                            <option value="Arkansas">Arkansas</option>
+                                            <option value="California">California</option>
+                                            <option value="Colorado">Colorado</option>
+                                            <option value="Connecticut">Connecticut</option>
+                                            <option value="Delaware">Delaware</option>
+                                            <option value="Florida">Florida</option>
+                                            <option value="Georgia">Georgia</option>
+                                            <option value="Hawaii">Hawaii</option>
+                                            <option value="Idaho">Idaho</option>
+                                            <option value="Illinois">Illinois</option>
+                                            <option value="Indiana">Indiana</option>
+                                            <option value="Iowa">Iowa</option>
+                                            <option value="Kansas">Kansas</option>
+                                            <option value="Kentucky">Kentucky</option>
+                                            <option value="Louisiana">Louisiana</option>
+                                            <option value="Maine">Maine</option>
+                                            <option value="Maryland">Maryland</option>
+                                            <option value="Massachusetts">Massachusetts</option>
+                                            <option value="Michigan">Michigan</option>
+                                            <option value="Minnesota">Minnesota</option>
+                                            <option value="Mississippi">Mississippi</option>
+                                            <option value="Missouri">Missouri</option>
+                                            <option value="Montana">Montana</option>
+                                            <option value="Nebraska">Nebraska</option>
+                                            <option value="Nevada">Nevada</option>
+                                            <option value="New Hampshire">New Hampshire</option>
+                                            <option value="New Jersey">New Jersey</option>
+                                            <option value="New Mexico">New Mexico</option>
+                                            <option value="New York">New York</option>
+                                            <option value="North Carolina">North Carolina</option>
+                                            <option value="North Dakota">North Dakota</option>
+                                            <option value="Ohio">Ohio</option>
+                                            <option value="Oklahoma">Oklahoma</option>
+                                            <option value="Oregon">Oregon</option>
+                                            <option value="Pennsylvania">Pennsylvania</option>
+                                            <option value="Rhode Island">Rhode Island</option>
+                                            <option value="South Carolina">South Carolina</option>
+                                            <option value="South Dakota">South Dakota</option>
+                                            <option value="Tennessee">Tennessee</option>
+                                            <option value="Texas">Texas</option>
+                                            <option value="Utah">Utah</option>
+                                            <option value="Vermont">Vermont</option>
+                                            <option value="Virginia">Virginia</option>
+                                            <option value="Washington">Washington</option>
+                                            <option value="West Virginia">West Virginia</option>
+                                            <option value="Wisconsin">Wisconsin</option>
+                                            <option value="Wyoming">Wyoming</option>
+                                        </select>
+                                        <p class="help-block" ng-if="signup_form1.state.$error.required">State is
+                                            required</p>
+                                    </div>
+                                    <div class="form-group" show-errors>
+                                        <label>Zip *</label>
+                                        <input name="zip" ng-model="user.address.zip" type="text"
+                                               class="form-control" placeholder="xxxxx" mask="99999" restrict="reject"
+                                               ng-pattern="/^[0-9]{5}$/" ng-required="true">
+                                        <p class="help-block" ng-if="signup_form1.zip.$error.required">Zip is
+                                            required</p>
+                                        <p class="help-block" ng-if="signup_form1.zip.$error.pattern">Zip should
+                                            be 5 digits</p>
+                                    </div>
+                                    <div class="alert-message alert-message-notice">
+                                        <p>*This will be the Administrator’s email id for your organization. If you are
+                                            a user, please contact your organization’s Administrator to setup your
+                                            account.</p>                                    
+                                    </div>
+                                </div>
+                                <hr>
+                            </fieldset>
+                            <div class="pull-right">
+                                <!--<button class="btn btn-outline btn-primary" ng-click="previous()">Back</button>-->
+                                <button class="btn btn-primary" ng-click="signupStep1(signup_form1)">Next</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" ng-switch-when="step_three">
+                        <div class="col-lg-12">
+                            <fieldset ng-form name="signup_form3" novalidate>
+                                <h2>Administrator Details</h2>
+                                <div class="animated fadeInDown">
+                                    <div class="form-group" show-errors>
+                                        <label>First Name *</label>
+                                        <input type="text" ng-model="user.name.first" name="firstname"
+                                               class="form-control" placeholder="First Name" ng-required="true"
+                                               ng-maxlength="60" ng-pattern="regexpName">
+                                        <p class="help-block" ng-if="signup_form3.firstname.$error.required">First name
+                                            is required</p>
+                                        <p class="help-block" ng-if="signup_form3.firstname.$error.pattern">First name
+                                            should contain alphabets only</p>
+                                        <p class="help-block" ng-if="signup_form3.firstname.$error.maxlength">First name
+                                            should be less than 60 characters</p>
+                                    </div>
+                                    <div class="form-group" show-errors>
+                                        <label>Last Name *</label>
+                                        <input type="text" ng-model="user.name.last" name="lastname"
+                                               class="form-control" placeholder="Last Name" ng-maxlength="60"
+                                               ng-pattern="regexpName" ng-required="true">
+                                        <p class="help-block" ng-if="signup_form3.lastname.$error.required">Last name is
+                                            required</p>
+                                        <p class="help-block" ng-if="signup_form3.lastname.$error.pattern">Last name
+                                            should contain alphabets only</p>
+                                        <p class="help-block" ng-if="signup_form3.lastname.$error.maxlength">Last name
+                                            should be less than 60 characters</p>
+                                    </div>
+                                    <div class="form-group" show-errors>
+                                        <label>Phone Number *</label>
+                                        <input type="text" ng-model="user.phone" name="phone" class="form-control"
+                                               ng-required="true" placeholder="xxx-xxx-xxxx" mask="999-999-9999"
+                                               restrict="reject" ng-pattern="/^[0-9]{3}[/-][0-9]{3}[/-][0-9]{4}$/"
+                                            ng-change="resetPhoneValidity(signup_form3)">
+                                        <p class="help-block" ng-if="signup_form3.phone.$error.pattern">Phone should be
+                                            10 digits</p>
+                                        <p class="help-block" ng-if="signup_form3.phone.$error.required">Phone is
+                                            required</p>
+                                        <p class="help-block" ng-if="signup_form3.phone.$error.hasValidPhone">Please enter a valid phone number</p>
+
+                                    </div>
+                                    <div class="form-group" show-errors>
+                                        <label>Email</label>
+                                        <input type="email" ng-model="user.email" name="email" class="form-control"
+                                               placeholder="Email" ng-disabled="true" ng-required="true">
+                                        <p class="help-block" ng-if="signup_form3.email.$error.required">Email address
+                                            is required</p>
+                                        <p class="help-block" ng-if="signup_form3.email.$error.email">Please enter a
+                                            valid email address</p>
+                                    </div>
+                                    <!--<div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Password *</label>
+                                                <input type="password" ng-model="user.password" name="password"
+                                                       class="form-control" placeholder="Password" ng-minlength="7"
+                                                       ng-maxlength="20" ng-required="true">
+                                                <p class="help-block" ng-if="signup_form3.password.$error.required">
+                                                    Password is required</p>
+                                                <p class="help-block" ng-if="signup_form3.password.$error.minlength">
+                                                    Password must be atleast 7 characters</p>
+                                                <p class="help-block" ng-if="signup_form3.password.$error.maxlength">
+                                                    Password should be less than 20 characters</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Confirm Password *</label>
+                                                <input type="password" ng-model="user.verifypassword"
+                                                       name="verifypassword" class="form-control"
+                                                       placeholder="Confirm Password" ng-required="true"
+                                                       compare-to="user.password">
+                                                <p class="help-block"
+                                                   ng-if="signup_form3.verifypassword.$error.required">Confirm password
+                                                    is required</p>
+                                                <p class="help-block"
+                                                   ng-if="signup_form3.verifypassword.$error.compareTo">Password and
+                                                    confirm password should match</p>
+                                            </div>
+                                        </div>
+                                    </div>-->
+                                    <div class="form-group">
+                                        <div class="form-group" show-errors>
+                                            <input type="checkbox" icheck ng-model="terms" name="terms" value="iagree"
+                                                   ng-required="true" ng-disabled="userAgreementFlag"> I agree to the <a ng-click="showTermsAndCond()"><b>Terms
+                                            and Conditions</b></a>
+                                            <p class="help-block" ng-if="signup_form3.terms.$error.required">You must
+                                                agree with the Terms and Conditions</p>
+                                        </div>
+                                    </div>
+                                    <div class="signup-notice alert-message-notice">
+                                        <p>*Please read the Terms & Conditions and click on the checkbox to proceed.</p>                                    
+                                    </div>
+                                </div>
+                                <hr>
+                            </fieldset>
+                            <div class="pull-right">
+                                <button class="btn btn-outline btn-primary" ng-click="previous()">Back</button>
+                                <button type="submit" class="btn btn-primary" ng-click="registerUser(signup_form3)"> Submit </button>
+                               <!-- <button type="submit" class="btn btn-primary" ng-click="goStep4(signup_form3)">
+                                    <span
+                                        ng-if="user.pricing=='freetrial'">Register</span><span
+                                        ng-if="user.pricing!='freetrial'">Next</span></button>-->
+                            </div>
+                        </div>
+                    </div>
+                    <!--<div class="row" ng-switch-when="step_four">
+                        <div class="col-lg-12">
+                            <div class="alert-message alert-message-notice">
+                                <p>Your total reflects the subscription fees from today's date to the last day of the
+                                    month. Subsequently, your full monthly subscription rate will auto-draft on the
+                                    first of each month.</p>
+                            </div>
+                            <div id="dropin-ui" ng-init="afterRender()"></div>
+                            <div class="pull-right">
+                                <button class="btn btn-outline btn-primary" ng-click="previous()">Back</button>
+                                <button type="button" id="pay-button" class="btn btn-primary">Pay Now</button>
+                            </div>
+                        </div>
+                    </div>-->
+                </div>
+            </div>
+        </div>
+        <div class="row" ng-controller="loginCtrl">
+            <div class="col-lg-12">
+                <form role="form" name="register_form" g-s novalidate>
+                    <!-- our nested state views will be injected here -->
+                    <div id="form-views" ui-view="modal"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

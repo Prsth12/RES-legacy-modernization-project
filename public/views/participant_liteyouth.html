@@ -1,0 +1,520 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-4">
+        <h2>Clients</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Clients</a>
+            </li>
+            <li class="active">
+                <strong> LINC - LITE Youth Parent and Educational Information </strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn" ng-init="getLiteYouthParent();">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Client Name : {{participantName}}</h5>
+                </div>
+                <form name="partLiteYouthForm">
+                    <div class="ibox-content wizard">
+                        <div class="wizard">
+                            <div class="ibox-title">
+                                <h5>LINC - LITE Youth Parental Support Information </h5>
+                            </div>
+                            <div class="content">
+                                <div class="p-lg">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label> Parent/Emergency Contact First Name </label>
+                                                <input name="firstname" type="text" class="form-control"
+                                                    ng-model="liteyouthparent.firstname" ng-disabled="viewCBI"
+                                                    ng-maxlength="100">
+                                                <p class="help-block"
+                                                    ng-if="partLiteYouthForm.firstname.$error.maxlength">First Name
+                                                    maximum allow 100 digits only</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label> Parent/Emergency Contact Last Name </label>
+                                                <input name="lastname" type="text" class="form-control"
+                                                    ng-model="liteyouthparent.lastname" ng-disabled="viewCBI"
+                                                    ng-maxlength="100">
+                                                <p class="help-block"
+                                                    ng-if="partLiteYouthForm.lastname.$error.maxlength">Last Name
+                                                    maximum allow 100 digits only</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Parent/Emergency Contact Phone Number</label>
+                                                <div class="row">
+                                                    <div class="col-lg-12">
+                                                        <input id="phone" name="phone" ng-model="liteyouthparent.phone"
+                                                            type="text" class="form-control" placeholder="xxx-xxx-xxxx"
+                                                            ng-required="false" mask="999-999-9999" restrict="reject"
+                                                            ng-pattern="/^[0-9]{3}[/-][0-9]{3}[/-][0-9]{4}$/"
+                                                            ng-change=resetPhoneValidity(partLiteYouthForm)>
+                                                        <p class="help-block"
+                                                            ng-if="partLiteYouthForm.phone.$error.required">Phone is
+                                                            required</p>
+                                                        <p class="help-block"
+                                                            ng-if="partLiteYouthForm.phone.$error.pattern">Phone should
+                                                            be 10 digits</p>
+                                                        <p class="help-block"
+                                                            ng-if="partLiteYouthForm.phone.$error.hasValidPhone">Please
+                                                            enter a valid phone number</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Parent/Emergency Contact Email Address</label>
+                                                <input id="email" name="email" ng-model="liteyouthparent.email"
+                                                    type="text" class="form-control" ng-pattern="regexpEmail">
+                                                <p class="help-block" ng-if="partLiteYouthForm.email.$error.pattern">
+                                                    Valid email address is required</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="wizard">
+                            <div class="ibox-title">
+                                
+                            </div>
+                            <div class="content">
+                                <div class="p-lg">                                    
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Parent Employment Status</label>
+                                                <select name="employementstatus" class="form-control"
+                                                    ng-model="liteyouthparent.employementstatus"
+                                                    ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="Employed">Employed</option>
+                                                    <option value="Not Employed">Not Employed</option>
+                                                    <option value="Receiving Benefits">Receiving Benefits</option>
+                                                    <option value="Other">Other</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label> Other (Please Specify) </label>
+                                                <input name="employementother" type="text" class="form-control"
+                                                    ng-model="liteyouthparent.employementother" ng-disabled="viewCBI"
+                                                    ng-maxlength="100">
+                                                <p class="help-block"
+                                                    ng-if="partLiteYouthForm.employementother.$error.maxlength">
+                                                    Employement Other maximum allow 100 digits only</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Parents at Home?</label>
+                                                <select name="parentathome" class="form-control"
+                                                    ng-model="liteyouthparent.parentathome"
+                                                    ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Is Family Involved in School/Activities?</label>
+                                                <select name="familyinvolved" class="form-control"
+                                                    ng-model="liteyouthparent.familyinvolved"
+                                                    ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label> Family/client Referrals </label>
+                                                <input name="familyreferrals" type="text" class="form-control"
+                                                    ng-model="liteyouthparent.familyreferrals"
+                                                    ng-disabled="viewparticipant" ng-maxlength="100">
+                                                <p class="help-block"
+                                                    ng-if="partLiteYouthForm.familyreferrals.$error.maxlength">Family
+                                                    Referrals maximum allow 100 digits only</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ibox-title">
+                            <h5>LINC - LITE Youth Education Metrics</h5>
+                        </div>
+                        <div class="wizard">
+                            <div class="content">
+                                <div class="p-lg">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>School Status</label>
+                                                <select name="schoolstatus" class="form-control"
+                                                    ng-model="liteyouthparent.schoolstatus"
+                                                    ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="Enrolled">Enrolled</option>
+                                                    <option value="Not Enrolled">Not Enrolled</option>
+                                                    <option value="Graduated">Graduated</option>
+                                                    <option value="GED">GED</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label> Current School Attending </label>
+                                                <input name="currentschool" type="text" class="form-control"
+                                                    ng-model="liteyouthparent.currentschool"
+                                                    ng-disabled="viewparticipant" ng-maxlength="100">
+                                                <p class="help-block"
+                                                    ng-if="partLiteYouthForm.currentschool.$error.maxlength">Current
+                                                    School Attending maximum allow 100 digits only</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label> Last School Attended Prior</label>
+                                                <input name="lastschool" type="text" class="form-control"
+                                                    ng-model="liteyouthparent.lastschool" ng-disabled="viewparticipant"
+                                                    ng-maxlength="100">
+                                                <p class="help-block"
+                                                    ng-if="partLiteYouthForm.lastschool.$error.maxlength">Last School
+                                                    maximum allow 100 digits only</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Current Grade Level</label>
+                                                <select name="currentgrade" class="form-control"
+                                                    ng-model="liteyouthparent.currentgrade"
+                                                    ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="K-12th Grade">K-12th Grade</option>
+                                                    <option value="GED Course">GED Course</option>
+                                                    <option value="Certification Course">Certification Course</option>
+                                                    <option value="Postsecondary School">Postsecondary School</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Attendance Rate (%)</label>
+                                                <input type="number" class="form-control" name="attendancerate"
+                                                    ng-model="liteyouthparent.attendancerate" min="0" max="100"
+                                                    ng-maxlength="3" ng-required="false"
+                                                    ng-disabled="viewparticipant" />
+                                                <p class="help-block"
+                                                    ng-if="partLiteYouthForm.attendancerate.$error.required">Attendance
+                                                    Rate is required</p>
+                                                <p class="help-block"
+                                                    ng-if="partLiteYouthForm.attendancerate.$error.min || partLiteYouthForm.attendancerate.$error.max">
+                                                    Attendance Rate should be between 0 to 100</p>
+                                                <p class="help-block"
+                                                    ng-if="partLiteYouthForm.attendancerate.$error.maxlength">Attendance Rate should be maximum 3 digits</p>
+                                                <p class="help-block" ng-if="partLiteYouthForm.attendancerate.$invalid">
+                                                    Attendance Rate should be valid</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label> Grade Average</label>
+                                                <input name="gradeavg" type="text" class="form-control"
+                                                    ng-model="liteyouthparent.gradeavg" ng-disabled="viewparticipant"
+                                                    ng-maxlength="100">
+                                                <p class="help-block"
+                                                    ng-if="partLiteYouthForm.gradeavg.$error.maxlength">Grade Average
+                                                    maximum allow 100 digits only</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Number of suspensions at school</label>
+                                                <input type="number" class="form-control" name="suspensions"
+                                                    ng-model="liteyouthparent.suspensions" min="0" max="100"
+                                                    ng-maxlength="3" ng-required="false"
+                                                    ng-disabled="viewparticipant" />
+                                                <p class="help-block"
+                                                    ng-if="partLiteYouthForm.suspensions.$error.required">Number of
+                                                    suspensions at school is required</p>
+                                                <p class="help-block"
+                                                    ng-if="partLiteYouthForm.suspensions.$error.min || partLiteYouthForm.suspensions.$error.max">
+                                                    Number of suspensions at school should be between 0 to 100</p>
+                                                <p class="help-block"
+                                                    ng-if="partLiteYouthForm.suspensions.$error.maxlength">Number of suspensions at school
+                                                    should be maximum 3 digits</p>
+                                                <p class="help-block" ng-if="partLiteYouthForm.suspensions.$invalid">
+                                                    Number of suspensions at school should be valid</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Number of infractions at school</label>
+                                                <input type="number" class="form-control" name="infractions"
+                                                    ng-model="liteyouthparent.infractions" min="0" max="100"
+                                                    ng-maxlength="3" ng-required="false"
+                                                    ng-disabled="viewparticipant" />
+                                                <p class="help-block"
+                                                    ng-if="partLiteYouthForm.infractions.$error.required">Number of
+                                                    infractions at school is required</p>
+                                                <p class="help-block"
+                                                    ng-if="partLiteYouthForm.infractions.$error.min || partLiteYouthForm.infractions.$error.max">
+                                                    Number of infractions at school should be between 0 to 100</p>
+                                                <p class="help-block"
+                                                    ng-if="partLiteYouthForm.infractions.$error.maxlength">Number of infractions at school
+                                                    should be maximum 3 digits</p>
+                                                <p class="help-block" ng-if="partLiteYouthForm.infractions.$invalid">
+                                                    Number of infractions at school should be valid</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label> Group sessions attended</label>
+                                                <input name="groupsession" type="text" class="form-control"
+                                                    ng-model="liteyouthparent.groupsession"
+                                                    ng-disabled="viewparticipant" ng-maxlength="100">
+                                                <p class="help-block"
+                                                    ng-if="partLiteYouthForm.groupsession.$error.maxlength">Group
+                                                    sessions attended maximum allow 100 digits only</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Number of lunches served</label>
+                                                <input type="number" class="form-control" name="numberoflunches"
+                                                    ng-model="liteyouthparent.numberoflunches" min="0" max="100"
+                                                    ng-maxlength="3" ng-required="false"
+                                                    ng-disabled="viewparticipant" />
+                                                <p class="help-block"
+                                                    ng-if="partLiteYouthForm.numberoflunches.$error.required">Number of
+                                                    lunches served should be required</p>
+                                                <p class="help-block"
+                                                    ng-if="partLiteYouthForm.numberoflunches.$error.min || partLiteYouthForm.numberoflunches.$error.max">
+                                                    Number of lunches served should be between 0 to 100</p>
+                                                <p class="help-block"
+                                                    ng-if="partLiteYouthForm.numberoflunches.$error.maxlength">Number of
+                                                    lunches served should be maximum 3 digits</p>
+                                                <p class="help-block"
+                                                    ng-if="partLiteYouthForm.numberoflunches.$invalid">Number of lunches served should be valid</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Academic Tutoring Needed?</label>
+                                                <select name="academictutoring" class="form-control"
+                                                    ng-model="liteyouthparent.academictutoring"
+                                                    ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div ng-if="liteyouthparent.academictutoring == 'Yes'">
+                                                <div class="form-group" show-errors>
+                                                    <label>Number of Academic Tutoring Hours</label>
+                                                    <input type="number" class="form-control" name="academichour" ng-model="liteyouthparent.academichour" min="0"
+                                                        max="100" ng-maxlength="3" ng-required="false" ng-disabled="viewparticipant" />
+                                                    <p class="help-block" ng-if="partLiteYouthForm.academichour.$error.required">Number of
+                                                        academic tutoring hours is required</p>
+                                                    <p class="help-block"
+                                                        ng-if="partLiteYouthForm.academichour.$error.min || partLiteYouthForm.academichour.$error.max">
+                                                        Number of academic tutoring hours should be between 0 to 100</p>
+                                                    <p class="help-block" ng-if="partLiteYouthForm.academichour.$error.maxlength">Number of
+                                                        academic tutoring hours should be maximum 3 digits</p>
+                                                    <p class="help-block" ng-if="partLiteYouthForm.academichour.$invalid">
+                                                        Number of academic tutoring hours should be valid</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Mental Health Check-Ins Required?</label>
+                                                <select name="mentalhealthcheckins" class="form-control"
+                                                    ng-model="liteyouthparent.mentalhealthcheckins"
+                                                    ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div ng-if="liteyouthparent.mentalhealthcheckins == 'Yes'">
+                                                <div class="form-group" show-errors>
+                                                    <label>If Yes, Frequency (in weeks)</label>
+                                                    <input type="number" class="form-control" name="mentalhealthfreq"
+                                                        ng-model="liteyouthparent.mentalhealthfreq" min="0" max="100" ng-maxlength="3" ng-required="false"
+                                                        ng-disabled="viewparticipant" />
+                                                    <p class="help-block" ng-if="partLiteYouthForm.mentalhealthfreq.$error.required">If Yes, frequency (in weeks)
+                                                        is required</p>
+                                                    <p class="help-block"
+                                                        ng-if="partLiteYouthForm.mentalhealthfreq.$error.min || partLiteYouthForm.mentalhealthfreq.$error.max">
+                                                        If Yes, frequency (in weeks) should be between 0 to 100</p>
+                                                    <p class="help-block" ng-if="partLiteYouthForm.mentalhealthfreq.$error.maxlength">If Yes, frequency (in weeks)
+                                                        should be maximum 3 digits</p>
+                                                    <p class="help-block" ng-if="partLiteYouthForm.mentalhealthfreq.$invalid">If Yes, frequency (in weeks)
+                                                        should be valid</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Financial Literacy Received?</label>
+                                                <select name="financialliteracy" class="form-control"
+                                                    ng-model="liteyouthparent.financialliteracy"
+                                                    ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Workers Permit?</label>
+                                                <select name="workerspermit" class="form-control"
+                                                    ng-model="liteyouthparent.workerspermit"
+                                                    ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Selective Service Registration?</label>
+                                                <select name="serviceregistration" class="form-control"
+                                                    ng-model="liteyouthparent.serviceregistration"
+                                                    ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Participated in Extracurricular Activities?</label>
+                                                <select name="extracurricular" class="form-control"
+                                                    ng-model="liteyouthparent.extracurricular"
+                                                    ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div ng-if="liteyouthparent.extracurricular == 'Yes'">
+                                                <div class="form-group" show-errors>
+                                                    <label> If Yes, Please describe</label>
+                                                    <input name="extracurricularother" type="text" class="form-control"
+                                                        ng-model="liteyouthparent.extracurricularother" ng-disabled="viewparticipant" ng-maxlength="100">
+                                                    <p class="help-block" ng-if="partLiteYouthForm.extracurricularother.$error.maxlength">
+                                                        Extracurricular Other maximum allow 100 digits only</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">                                            
+                                                <div class="form-group">
+                                                    <label>Postsecondary Acceptance?</label>
+                                                    <select name="postsecondary" class="form-control" ng-model="liteyouthparent.postsecondary"
+                                                        ng-disabled="viewparticipant">
+                                                        <option value="" ng-selected="true">-- Please Select --</option>
+                                                        <option value="No">No</option>
+                                                        <option value="Yes">Yes</option>
+                                                    </select>
+                                                </div>                                            
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div ng-if="liteyouthparent.postsecondary == 'Yes'">
+                                                <div class="form-group" show-errors>
+                                                    <label> If Yes, Please describe</label>
+                                                    <input name="postsecondaryother" type="text" class="form-control" ng-model="liteyouthparent.postsecondaryother"
+                                                        ng-disabled="viewparticipant" ng-maxlength="100">
+                                                    <p class="help-block" ng-if="partLiteYouthForm.postsecondaryother.$error.maxlength">Post
+                                                        Secondary Other maximum allow 100 digits only</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <button type="button" ng-click="addLiteYouthParent(partLiteYouthForm)"
+                                                class="btn btn-primary" ng-show="addCustomPage"
+                                                ng-disabled="viewparticipant"
+                                                access="part_liteyouth.write">Save</button>
+                                            <button type="button" ng-click="addLiteYouthParent(partLiteYouthForm)"
+                                                class="btn btn-primary" ng-show="editCustomPage"
+                                                access="part_liteyouth.write">Update</button>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="pull-right">
+                                            <a ng-click="savePage(['part_cbi_program.write','part_cbi_program.read','emp_edu_credentials.read','emp_edu_credentials.write','training_services.read','training_services.write','core_services.write','core_services.read','WIOA_criminal_justice.read','WIOA_criminal_justice.write','emp_edu_public_assistance.read','emp_edu_public_assistance.write','new_participant.write','new_participant.read','core_services.write','core_services.read','prerelease_contact.write','prerelease_contact.read','medical_mental_health.write','medical_mental_health.read','employment.write','employment.read','education.write','education.read','residential_info.write','residential_info.read'],partLiteYouthForm,'liteyouthparent')"
+                                                class="btn btn-outline btn-primary">Back</a>
+                                            <a ng-click="savePage(['notes.write','notes.read'],partLiteYouthForm,'liteyouthparent')"
+                                                class="btn btn-outline btn-primary">Next</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

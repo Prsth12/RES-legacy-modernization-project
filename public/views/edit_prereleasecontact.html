@@ -1,0 +1,259 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6">
+        <h2>Participants</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Participants</a>
+            </li>
+            <li class="active">
+                <strong>Edit Pre-Release Home Plan</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Edit Pre-Release Home Plan</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="panel-body">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h5 class="panel-title">
+                                    Pre-Release Home Plan Details
+                                </h5>
+                            </div>
+                            <div class="panel-body">
+                                <form name="editPrereleaseContactForm" ng-submit="updatePrereleaseContact(editPrereleaseContactForm)" class="p-lg" confirm-on-exit novalidate>
+                                    <div class="row m-b-lg">
+                                        <div class="col-lg-12">
+                                            <label>Participant : </label> {{participantName}}
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Contact Name *</label>
+                                                <input name="contactname" ng-model="prereleasecontactedit.contactname" type="text" class="form-control" ng-required="true" ng-pattern="regexpName" ng-maxlength="60">
+                                                <p class="help-block" ng-if="editPrereleaseContactForm.contactname.$error.required">Contact name is required</p>
+                                                <p class="help-block" ng-if="editPrereleaseContactForm.contactname.$error.pattern">Contact name should contain alphabets only</p>
+                                                <p class="help-block" ng-if="editPrereleaseContactForm.contactname.$error.maxlength">Contact name should be less than 60 characters</p>
+
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Address Line1 *</label>
+                                                <input  name="address1" ng-model="prereleasecontactedit.address1" type="text" class="form-control" ng-required="true" ng-maxlength="50">
+                                                <p class="help-block" ng-if="editPrereleaseContactForm.address1.$error.required">Address line1 is required</p>
+                                                <p class="help-block" ng-if="editPrereleaseContactForm.address1.$error.maxlength">Address line1 should be less than 50 characters</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Address Line2 </label>
+                                                <input  name="address2" ng-model="prereleasecontactedit.address2" type="text" class="form-control" ng-maxlength="50">
+                                                <p class="help-block" ng-if="editPrereleaseContactForm.address2.$error.maxlength">Address line2 should be less than 50 characters</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>City *</label>
+                                                <input  name="city" ng-model="prereleasecontactedit.city" type="text" class="form-control" ng-required="true" ng-pattern="regexpName" ng-maxlength="20">
+                                                <p class="help-block" ng-if="editPrereleaseContactForm.city.$error.required">City is required</p>
+                                                <p class="help-block" ng-if="editPrereleaseContactForm.city.$error.pattern">City should contain alphabets only</p>
+                                                <p class="help-block" ng-if="editPrereleaseContactForm.city.$error.maxlength">City should be less than 20 characters</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>State *</label>
+                                                <select name="state" ng-model="prereleasecontactedit.state" type="text" class="form-control"  ng-required="true" ng-options="states._id as states.stateDesc for states in state">
+                                                    <option value="" ng-selected="true">-- Select --</option>
+                                                </select>
+                                                <p class="help-block" ng-if="editPrereleaseContactForm.state.$error.required">State is required</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Zip *</label>
+                                                <input  name="zip" ng-model="prereleasecontactedit.zip" type="text" class="form-control" placeholder="xxxxx" ng-required="true" mask="99999" restrict="reject" ng-pattern="/^[0-9]{5}$/">
+                                                <p class="help-block" ng-if="editPrereleaseContactForm.zip.$error.pattern">Zip should be 5 digits</p>
+                                                <p class="help-block" ng-if="editPrereleaseContactForm.zip.$error.required">Zip is required</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Phone *</label>
+                                                <input name="homephone" ng-model="prereleasecontactedit.homephone" type="text" class="form-control" placeholder="xxx-xxx-xxxx" mask="999-999-9999" restrict="reject" ng-required="true" ng-pattern="/^[0-9]{3}[/-][0-9]{3}[/-][0-9]{4}$/">
+                                                <p class="help-block" ng-if="editPrereleaseContactForm.homephone.$error.pattern">Phone should be 10 digits</p>
+                                                <p class="help-block" ng-if="editPrereleaseContactForm.homephone.$error.required">Phone is required</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Relationship to Contact</label>
+                                                <input name="relationship" ng-model="prereleasecontactedit.relationship" type="text" class="form-control" ng-pattern="regexpName" ng-maxlength="60">
+                                                <p class="help-block" ng-if="editPrereleaseContactForm.relationship.$error.pattern">Relationship to contact should contain alphabets only</p>
+                                                <p class="help-block" ng-if="editPrereleaseContactForm.relationship.$error.maxlength">Relationship to contact should be less than 60 characters</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Release Date</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="prereleasecontactedit.releaseDate" reentrycurrentdatepicker class="form-control" name="releaseDate" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-pattern=regexpDate>
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="editPrereleaseContactForm.releaseDate.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <div class="form-group" show-errors>
+                                                <label>Transport Details (Max. 200)</label>
+                                                <!--<input name="transport" ng-model="prereleasecontactedit.transport" type="text" class="form-control" ng-maxlength="200">-->
+                                                <textarea rows="3" name="transport" ng-model="prereleasecontactedit.transport" class="form-control" ng-maxlength="200"></textarea>
+                                                <p class="help-block" ng-if="editPrereleaseContactForm.transport.$error.maxlength">Transport details should be less than 200 characters</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-info" >Update</button>
+                                    <a ui-sref="participants.view_prerelease_contact_info" class="btn btn-warning">Cancel</a>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!--<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Edit Pre-Release Home Plan</h5>
+                </div>
+                <div class="ibox-content wizard">
+                    <div class="wizard">
+                        <div class="content">
+                            <form name="editPrereleaseContactForm" ng-submit="updatePrereleaseContact(editPrereleaseContactForm)" class="p-lg" confirm-on-exit novalidate>
+                                <div class="row m-b-lg">
+                                    <div class="col-lg-12">
+                                        <label>Participant : </label> {{participantName}}
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Contact Name *</label>
+                                            <input name="contactname" ng-model="prereleasecontactedit.contactname" type="text" class="form-control" ng-required="true" ng-pattern="regexpName" ng-maxlength="60">
+                                            <p class="help-block" ng-if="editPrereleaseContactForm.contactname.$error.required">Contact name is required</p>
+                                            <p class="help-block" ng-if="editPrereleaseContactForm.contactname.$error.pattern">Contact name should contain alphabets only</p>
+                                            <p class="help-block" ng-if="editPrereleaseContactForm.contactname.$error.maxlength">Contact name should be less than 60 characters</p>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Address Line1 *</label>
+                                            <input  name="address1" ng-model="prereleasecontactedit.address1" type="text" class="form-control" ng-required="true" ng-maxlength="50">
+                                            <p class="help-block" ng-if="editPrereleaseContactForm.address1.$error.required">Address line1 is required</p>
+                                            <p class="help-block" ng-if="editPrereleaseContactForm.address1.$error.maxlength">Address line1 should be less than 50 characters</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Address Line2 </label>
+                                            <input  name="address2" ng-model="prereleasecontactedit.address2" type="text" class="form-control" ng-maxlength="50">
+                                            <p class="help-block" ng-if="editPrereleaseContactForm.address2.$error.maxlength">Address line2 should be less than 50 characters</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>City *</label>
+                                            <input  name="city" ng-model="prereleasecontactedit.city" type="text" class="form-control" ng-required="true" ng-pattern="regexpName" ng-maxlength="20">
+                                            <p class="help-block" ng-if="editPrereleaseContactForm.city.$error.required">City is required</p>
+                                            <p class="help-block" ng-if="editPrereleaseContactForm.city.$error.pattern">City should contain alphabets only</p>
+                                            <p class="help-block" ng-if="editPrereleaseContactForm.city.$error.maxlength">City should be less than 20 characters</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>State *</label>
+                                            <select name="state" ng-model="prereleasecontactedit.state" type="text" class="form-control"  ng-required="true" ng-options="states._id as states.stateDesc for states in state">
+                                                <option value="" ng-selected="true">&#45;&#45; Select &#45;&#45;</option>
+                                            </select>
+                                            <p class="help-block" ng-if="editPrereleaseContactForm.state.$error.required">State is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Zip *</label>
+                                            <input  name="zip" ng-model="prereleasecontactedit.zip" type="text" class="form-control" placeholder="xxxxx" ng-required="true" mask="99999" restrict="reject" ng-pattern="/^[0-9]{5}$/">
+                                            <p class="help-block" ng-if="editPrereleaseContactForm.zip.$error.pattern">Zip should be 5 digits</p>
+                                            <p class="help-block" ng-if="editPrereleaseContactForm.zip.$error.required">Zip is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Phone *</label>
+                                            <input name="homephone" ng-model="prereleasecontactedit.homephone" type="text" class="form-control" placeholder="xxx-xxx-xxxx" mask="999-999-9999" restrict="reject" ng-required="true" ng-pattern="/^[0-9]{3}[/-][0-9]{3}[/-][0-9]{4}$/">
+                                            <p class="help-block" ng-if="editPrereleaseContactForm.homephone.$error.pattern">Phone should be 10 digits</p>
+                                            <p class="help-block" ng-if="editPrereleaseContactForm.homephone.$error.required">Phone is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Relationship to Contact</label>
+                                            <input name="relationship" ng-model="prereleasecontactedit.relationship" type="text" class="form-control" ng-pattern="regexpName" ng-maxlength="60">
+                                            <p class="help-block" ng-if="editPrereleaseContactForm.relationship.$error.pattern">Relationship to contact should contain alphabets only</p>
+                                            <p class="help-block" ng-if="editPrereleaseContactForm.relationship.$error.maxlength">Relationship to contact should be less than 60 characters</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div class="form-group" show-errors>
+                                            <label>Transport Details (Max. 200)</label>
+                                            &lt;!&ndash;<input name="transport" ng-model="prereleasecontactedit.transport" type="text" class="form-control" ng-maxlength="200">&ndash;&gt;
+                                            <textarea rows="3" name="transport" ng-model="prereleasecontactedit.transport" class="form-control" ng-maxlength="200"></textarea>
+                                            <p class="help-block" ng-if="editPrereleaseContactForm.transport.$error.maxlength">Transport details should be less than 200 characters</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-info" >Update</button>
+                                <a ui-sref="participants.view_prerelease_contact_info" class="btn btn-warning">Cancel</a>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>-->

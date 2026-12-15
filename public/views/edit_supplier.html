@@ -1,0 +1,272 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <h2>Partners</h2>
+    </div>
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="suppliers.view_suppliers">Partners</a>
+            </li>
+            <li class="active">
+                <strong>{{supplierview ? 'View Partner' : 'Edit Partner'}}</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>{{supplierview ? 'View Partner' : 'Edit Partner'}}</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="panel-body">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h5 class="panel-title">
+                                    Partner Information
+                                </h5>
+                            </div>
+                            <div class="panel-body">
+                                <form role="form" name="supplierEditForm" ng-submit="updateSupplier(supplierEditForm)" class="p-lg" confirm-on-exit novalidate>
+                                    <fieldset ng-disabled="supplierview">
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Name *</label>
+                                                    <input id="name" name="name" ng-model="supplieredit.name" type="text" class="form-control" ng-required="true" ng-maxlength="60">
+                                                    <p class="help-block" ng-if="supplierEditForm.name.$error.required">Name is required</p>
+                                                    <!--<p class="help-block" ng-if="supplierEditForm.name.$error.pattern">Name should contain alphabets only</p>-->
+                                                    <p class="help-block" ng-if="supplierEditForm.name.$error.maxlength">Name should be less than 60 characters</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Email Address</label>
+                                                    <input id="email" name="email" ng-model="supplieredit.email" type="text" class="form-control" ng-pattern="regexpEmail">
+                                                    <p class="help-block" ng-if="supplierEditForm.email.$error.pattern">Valid email address is required</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <!--<div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Phone </label>
+                                                    <input name="phone" ng-model="supplieredit.phone" type="text" class="form-control" placeholder="xxx-xxx-xxxx" mask="999-999-9999" restrict="reject" ng-pattern="/^[0-9]{3}[/-][0-9]{3}[/-][0-9]{4}$/">
+                                                    <p class="help-block" ng-if="supplierEditForm.phone.$error.pattern">Phone should be 10 digits</p>
+                                                </div>
+                                            </div>-->
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Website</label>
+                                                    <input name="url" ng-model="supplieredit.url" type="text" class="form-control" ng-maxlength="150">
+                                                    <p class="help-block" ng-if="supplierEditForm.url.$error.maxlength">URL should be less than 150 characters</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <label>Phone</label>
+                                        <div ng-repeat="phoneNum in phoneNums">
+                                            <div ng-form="sPhoneForm" novalidate>
+                                                <div class="row">
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group" show-errors>
+                                                            <input name="phone" wi ng-model="phoneNum.phoneNum" type="text" class="form-control" placeholder="xxx-xxx-xxxx" mask="999-999-9999" restrict="reject" ng-pattern="/^[0-9]{3}[/-][0-9]{3}[/-][0-9]{4}$/">
+                                                            <p class="help-block" ng-if="sPhoneForm.phone.$error.pattern">Phone should be 10 digits</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-2">
+                                                        <div class="form-group">
+                                                            <select name="type" class="form-control" ng-model="phoneNum.phoneType" ng-change="phoneNumSetting($index)">
+                                                                <option value="">-Select-</option>
+                                                                <option value="Primary">Primary</option>
+                                                                <option value="Secondary">Secondary</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <button class="btn btn-primary glyphicon glyphicon-plus btn-sm btn-left" tooltip="Add Phone Number" ng-show="$last" type="button" ng-click="addNewPhoneNum(sPhoneForm)"></button>
+                                                    <button class="btn btn-danger glyphicon glyphicon-minus btn-sm " tooltip="Delete Phone Number" ng-show="$last" ng-click="removePhoneNum()"></button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-lg-6 res-inc-btn">
+                                                <div class="form-group" show-errors>
+                                                    <label>Tax ID </label>
+                                                    <input name="taxid" ng-model="supplieredit.taxid" type="text" class="form-control" placeholder="xx-xxxxxxx" mask="99-9999999" restrict="reject" ng-pattern="/^[0-9]{2}[/-][0-9]{7}$/">
+                                                    <p class="help-block" ng-if="supplierEditForm.taxid.$error.pattern">Tax ID should be 9 digits</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Address Line1 </label>
+                                                    <input  name="address1" ng-model="supplieredit.address1" type="text" class="form-control" ng-maxlength="50">
+                                                    <p class="help-block" ng-if="supplierEditForm.address1.$error.required">Address line1 is required</p>
+                                                    <p class="help-block" ng-if="supplierEditForm.address1.$error.maxlength">Address line1 should be less than 50 characters</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Address Line2 </label>
+                                                    <input  name="address2" ng-model="supplieredit.address2" type="text" class="form-control" ng-maxlength="50">
+                                                    <p class="help-block" ng-if="supplierEditForm.address2.$error.maxlength">Address line2 should be less than 50 characters</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>City </label>
+                                                    <input  name="city" ng-model="supplieredit.city" type="text" class="form-control" ng-pattern="regexpName" ng-maxlength="20">
+                                                    <p class="help-block" ng-if="supplierEditForm.city.$error.pattern">City should contain alphabets only</p>
+                                                    <p class="help-block" ng-if="supplierEditForm.city.$error.maxlength">City should be less than 20 characters</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>State </label>
+                                                    <select name="state" ng-model="supplieredit.state" type="text" class="form-control" ng-options="state._id as state.stateDesc for state in states">
+                                                        <option value="">-- Select --</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Zip </label>
+                                                    <input  name="zip" ng-model="supplieredit.zip" type="text" class="form-control" placeholder="xxxxx" mask="99999" restrict="reject" ng-pattern="/^[0-9]{5}$/">
+                                                    <p class="help-block" ng-if="supplierEditForm.zip.$error.pattern">Zip should be 5 digits</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <div class="form-group">
+                                                    <label>County </label>
+                                                    <input  name="county" ng-model="supplieredit.county" type="text" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Service Region(s) *</label>
+                                                    <ui-select multiple name="regions" ng-model="supplieredit.regions" ng-change="selectAllRegions('edit')" theme="bootstrap" ng-disabled="disabled" sortable="true" close-on-select="false" ui-select-required>
+                                                        <ui-select-match placeholder="">{{$item.regionDesc}} </ui-select-match>
+                                                        <ui-select-choices repeat="region._id as region in regions | propsFilter: { regionDesc: $select.search} ">
+                                                            <div ng-bind-html="region.regionDesc | highlight: $select.search"></div>
+                                                        </ui-select-choices>
+                                                    </ui-select>
+                                                    <p class="help-block" ng-if="supplierEditForm.regions.$invalid">Service Regions is required</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Company Structure </label>
+                                                    <select name="structure" ng-model="supplieredit.structure" type="text" class="form-control">
+                                                        <option value="">-- Select --</option>
+                                                        <option value="Sole Proprietorship">Sole Proprietorship</option>
+                                                        <option value="Limited Liability Corporation (LLC)">Limited Liability Corporation (LLC)</option>
+                                                        <option value="Corporation">Corporation</option>
+                                                        <option value="S Corp">S Corp</option>
+                                                        <option value="Partnership">Partnership</option>
+                                                        <option value="Not for Profit Organization">Not for Profit Organization</option>
+                                                        <option value="International Business Company">International Business Company</option>
+                                                        <option value="Limited Liability Partnership (LLP)">Limited Liability Partnership (LLP)</option>
+                                                        <option value="Volunteer-Based">Volunteer-Based</option>
+                                                        <option value="Other">Other</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Services *</label>
+                                                    <ui-select multiple name="services" ng-model="supplieredit.services" theme="bootstrap" ng-disabled="disabled" sortable="true" close-on-select="false" ui-select-required>
+                                                        <ui-select-match placeholder="">{{$item.programNameDesc}} </ui-select-match>
+                                                        <ui-select-choices repeat="service in services | propsFilter: { programNameDesc: $select.search} ">
+                                                            <div ng-bind-html="service.programNameDesc | highlight: $select.search"></div>
+                                                        </ui-select-choices>
+                                                    </ui-select>
+                                                    <p class="help-block" ng-if="supplierEditForm.services.$invalid">Services is required</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Description (Max. 500)</label>
+                                                    <textarea name="description" class="form-control" ng-model="supplieredit.description" ng-maxlength="500"></textarea>
+                                                    <p class="help-block" ng-if="supplierEditForm.description.$error.maxlength">Description should be less than 500 characters</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <div class="row">
+                                                        <div class="col-md-12 col-lg-12">
+                                                            <label>Classification </label>
+                                                        </div>
+                                                        <div class="col-lg-3">
+                                                            <div class="form-group">
+                                                                <input type="checkbox" name="classification[]" icheck ng-model="supplieredit.disabled" ng-disabled="supplierview" ng-change="addOrRemoveClassificationEdit('Disabled')">&nbsp;Disabled
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4">
+                                                            <div class="form-group">
+                                                                <input type="checkbox" name="classification[]" icheck ng-model="supplieredit.disadvantaged" ng-disabled="supplierview"  ng-change="addOrRemoveClassificationEdit('Disadvantaged')">&nbsp;Disadvantaged
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3">
+                                                            <div class="form-group">
+                                                                <input type="checkbox" name="classification[]" icheck ng-model="supplieredit.lgbt" ng-disabled="supplierview"  ng-change="addOrRemoveClassificationEdit('LGBT')">&nbsp;LGBT
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3">
+                                                            <div class="form-group">
+                                                                <input type="checkbox" name="classification[]" icheck ng-model="supplieredit.minority" ng-disabled="supplierview"  ng-change="addOrRemoveClassificationEdit('Minority')">&nbsp;Minority
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4">
+                                                            <div class="form-group">
+                                                                <input type="checkbox" name="classification[]" icheck ng-model="supplieredit.veteran" ng-disabled="supplierview"  ng-change="addOrRemoveClassificationEdit('Veteran')"> Veteran
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3">
+                                                            <div class="form-group">
+                                                                <input type="checkbox" name="classification[]" icheck ng-model="supplieredit.woman" ng-disabled="supplierview" ng-change="addOrRemoveClassificationEdit('Woman')"> Woman
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3">
+                                                            <div class="form-group">
+                                                                <input type="checkbox" name="classification[]" icheck ng-model="supplieredit.tribal" ng-disabled="supplierview" ng-change="addOrRemoveClassificationEdit('Tribal')"> Tribal
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4">
+                                                            <div class="form-group">
+                                                                <input type="checkbox" name="classification[]" icheck ng-model="supplieredit.faithBased" ng-disabled="supplierview" ng-change="addOrRemoveClassificationEdit('Faith-based')"> Faith-based
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div ng-if="!supplierview">
+                                            <button type="submit" access="supplier.write" class="btn btn-info">Update</button>
+                                            <a ui-sref="suppliers.view_suppliers" class="btn btn-warning">Cancel</a>
+                                        </div>
+                                   </fieldset>
+                                    <button class="btn btn-warning" ng-if="supplierview" ng-click="cancelSupplierView()">Cancel</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+       </div>
+   </div>
+</div>

@@ -1,0 +1,134 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>Participants</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Participants</a>
+            </li>
+            <li class="active">
+                <strong>Add New Support Person</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Add New Support Person</h5>
+                </div>
+                <div class="ibox-content wizard">
+                    <div class="wizard">
+                        <div class="content">
+                            <form role="form" name="addSupportPersonForm" ng-submit="addSupportPerson(addSupportPersonForm)" class="p-lg" novalidate>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Select Participant *</label>
+                                            <select id="participantid" name="participantid" ng-model="supporter.participantID" class="form-control" ng-required="true">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                                <option ng-repeat="participant1 in participants" value="{{participant1.participantID}}">{{participant1.lastname}},{{participant1.firstname}}</option>
+                                            </select>
+                                            <p class="help-block" ng-if="addSupportPersonForm.participantid.$error.required">Participant is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>First Name *</label>
+                                            <input id="firstname" name="firstname" ng-model="supporter.firstname" type="text" class="form-control" ng-required="true">
+                                            <p class="help-block" ng-if="addSupportPersonForm.firstname.$error.required">First Name  is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Last Name *</label>
+                                            <input id="lastname" name="lastname" ng-model="supporter.lastname" type="text" class="form-control" ng-required="true">
+                                            <p class="help-block" ng-if="addSupportPersonForm.lastname.$error.required">Last Name is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Home Phone</label>
+                                            <input id="homephone" placeholder="xxx-xxx-xxxx" name="homephone" ng-model="supporter.homephone" type="text" class="form-control" mask="999-999-9999" restrict="reject" ng-pattern="/^[0-9]{3}[/-][0-9]{3}[/-][0-9]{4}$/">
+                                            <p class="help-block" ng-if="addSupportPersonForm.homephone.$error.pattern">Length of digits should be 10</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Cell Phone *</label>
+                                            <input id="cellphone" placeholder="xxx-xxx-xxxx" name="cellphone" ng-model="supporter.cellphone" type="text" class="form-control" mask="999-999-9999" restrict="reject" ng-required="true" ng-pattern="/^[0-9]{3}[/-][0-9]{3}[/-][0-9]{4}$/">
+                                            <p class="help-block" ng-if="addSupportPersonForm.cellphone.$error.pattern">Length of digits should be 10</p>
+                                            <p class="help-block" ng-if="addSupportPersonForm.cellphone.$error.required">Cell Phone is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Address Line1 *</label>
+                                            <input id="address1" name="address1" ng-model="supporter.address1" type="text" class="form-control" ng-required="true">
+                                            <p class="help-block" ng-if="addSupportPersonForm.address1.$error.required">Address Line1 is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Address Line2</label>
+                                            <input id="address2" name="address2" ng-model="supporter.address2" type="text" class="form-control">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>City *</label>
+                                            <input id="city" name="city" ng-model="supporter.city" type="text" class="form-control" ng-required="true">
+                                            <p class="help-block" ng-if="addSupportPersonForm.city.$error.required">City is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>State *</label>
+                                            <select name="state" ng-model="supporter.state" type="text" class="form-control"  ng-required="true" ng-options="states._id as states.stateDesc for states in state">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                            </select>
+                                            <p class="help-block" ng-if="addSupportPersonForm.state.$error.required">State is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Zip *</label>
+                                            <input id="zip" name="zip" ng-model="supporter.zip" type="text" class="form-control" placeholder="xxxxx-xxxx" ng-required="true"  mask="99999-9999" restrict="reject" ng-pattern="/^[0-9]{5}[/-][0-9]{4}$/">
+                                            <p class="help-block" ng-if="addSupportPersonForm.zip.$error.pattern">Length of digits should be 9</p>
+                                            <p class="help-block" ng-if="addSupportPersonForm.zip.$error.required">Zip is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Relationship *</label>
+                                            <input id="relationship" name="relationship" ng-model="supporter.relationship" type="text" class="form-control" ng-required="true">
+                                            <p class="help-block" ng-if="addSupportPersonForm.relationship.$error.required">Relationship is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Submit</button>
+                                <a ui-sref="participants.view_support_persons" class="btn btn-warning">Cancel</a>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,158 @@
+<fieldset ng-form name="criminalJusticeHistoryForm2" novalidate >
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="form-group" show-errors>
+                <label>Sentence *</label>
+                <select name="sentence" class="form-control" ng-model="criminaljustice.sentence" ng-change="clearSentenceDetails()" ng-required="true">
+                    <option value="" ng-selected="!criminaljustice.sentence">-- Select --</option>
+                    <option value="Active Sentence">Active Sentence</option>
+                    <option value="Inactive Sentence">Inactive Sentence</option>
+                    <option value="Deferment Program">Deferment Program</option>
+                </select>
+                <p class="help-block" ng-if="criminalJusticeHistoryForm2.sentence.$error.required">Sentence is required</p>
+            </div>
+        </div>
+    </div>
+    <div ng-switch="criminaljustice.sentence">
+        <div ng-switch-when="Active Sentence">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-group" show-errors>
+                        <label>Assigned Facility *</label>
+                        <input name="assignedFacility" ng-model="criminaljustice.assignedFacility" type="text" class="form-control" ng-required="true" ng-pattern="regexpName" ng-maxlength="30">
+                        <p class="help-block" ng-if="criminalJusticeHistoryForm2.assignedFacility.$error.required">Assigned facility is required</p>
+                        <p class="help-block" ng-if="criminalJusticeHistoryForm2.assignedFacility.$error.pattern">Assigned facility should contain alphabets only</p>
+                        <p class="help-block" ng-if="criminalJusticeHistoryForm2.assignedFacility.$error.maxlength">Assigned facility should be less than 30 characters</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-group" show-errors>
+                        <label>Duration *</label>
+                        <input name="facilityduration" ng-model="criminaljustice.facilityduration" type="text" class="form-control" ng-required="true" ng-maxlength="30">
+                        <p class="help-block" ng-if="criminalJusticeHistoryForm2.facilityduration.$error.required">Duration is required</p>
+                        <p class="help-block" ng-if="criminalJusticeHistoryForm2.facilityduration.$error.maxlength">Duration should be less than 30 characters</p>
+                        <!--<p class="help-block" ng-if="criminalJusticeHistoryForm2.facilityduration.$error.pattern">Duration should contain only [a-z,A-Z,0-9,-]</p>-->
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-group" show-errors>
+                        <label>Date of Incarceration</label>
+                        <div class="input-group date">
+                            <input type="text" ng-model="criminaljustice.incarcerationdate" reentrydatepicker class="form-control" name="incarcerationdate" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-pattern="regexpDate">
+                            <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                        </div>
+                        <p class="help-block" ng-if="criminalJusticeHistoryForm2.incarcerationdate.$error.pattern">Please enter valid date</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div ng-switch-when="Inactive Sentence">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="row">
+                        <div class="form-group">
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <input type="radio" name="supervision" icheck ng-model="criminaljustice.supervision" value="Probation" ng-change="clearSupervisionLevel()">&nbsp;Probation
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <input type="radio" name="supervision" icheck ng-model="criminaljustice.supervision" value="Parole" ng-change="clearSupervisionLevel()">&nbsp;Parole
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" ng-if="criminaljustice.supervision == 'Probation'">
+                    <div class="row">
+                        <div class="form-group">
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <input type="radio" name="supervisionlevel" icheck ng-model="criminaljustice.supervisionlevel" value="Supervised">&nbsp;Supervised
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <input type="radio" name="supervisionlevel" icheck ng-model="criminaljustice.supervisionlevel" value="Unsupervised">&nbsp;Unsupervised
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-group" show-errors>
+                        <label>Assigned Probation Officer/Case Manager *</label>
+                        <select id="officer" name="officer" ng-model="criminaljustice.probationOfficer" class="form-control" ng-options="user._id as user.firstName + ' ' + user.lastName for user in users" ng-required="true">
+                            <option value="" ng-selected="true">-- Select --</option>
+                        </select>
+                        <p class="help-block" ng-if="criminalJusticeHistoryForm2.officer.$error.required">Assigned Probation Officer/Case Manager is required</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-group" show-errors>
+                        <label>Duration *</label>
+                        <input name="probationduration" ng-model="criminaljustice.probationduration" type="text" class="form-control" ng-required="true" ng-maxlength="30">
+                        <p class="help-block" ng-if="criminalJusticeHistoryForm2.probationduration.$error.required">Duration is required</p>
+                        <p class="help-block" ng-if="criminalJusticeHistoryForm2.probationduration.$error.maxlength">Duration should be less than 30 characters</p>
+                        <!--<p class="help-block" ng-if="criminalJusticeHistoryForm2.probationduration.$error.pattern">Duration should contain only [a-z,A-Z,0-9,-]</p>-->
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-group" show-errors>
+                        <label>Date of Probation</label>
+                        <div class="input-group date">
+                            <input type="text" ng-model="criminaljustice.probationdate" reentrydatepicker class="form-control" name="probationdate" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-pattern="regexpDate">
+                            <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                        </div>
+                        <p class="help-block" ng-if="criminalJusticeHistoryForm2.probationdate.$error.pattern">Please enter valid date</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="form-group" show-errors>
+                        <label>Specific Conditions (Max. 300) *</label>
+                        <!--<input name="specificConditions" ng-model="criminaljustice.specificConditions" type="text" class="form-control" ng-required="true" ng-maxlength="300">-->
+                        <textarea rows="5"  name="specificConditions" ng-model="criminaljustice.specificConditions" class="form-control" ng-required="true" ng-maxlength="300"></textarea>
+                        <p class="help-block" ng-if="criminalJusticeHistoryForm2.specificConditions.$error.required">Specific conditions is required</p>
+                        <p class="help-block" ng-if="criminalJusticeHistoryForm2.specificConditions.$error.maxlength">Specific conditions should be less than 300 characters</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div ng-switch-when="Deferment Program">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-group" show-errors>
+                        <label>Deferment Period *</label>
+                        <input name="defermentPeriod" ng-model="criminaljustice.defermentPeriod" type="text" class="form-control" ng-required="true" ng-maxlength="50">
+                        <p class="help-block" ng-if="criminalJusticeHistoryForm2.defermentPeriod.$error.required">Deferment period is required</p>
+                        <p class="help-block" ng-if="criminalJusticeHistoryForm2.defermentPeriod.$error.maxlength">Deferment period should be less than 50 characters</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="form-group" show-errors>
+                        <label>Program Details (Max.300) *</label>
+                        <!--<input name="programDetails" ng-model="criminaljustice.programDetails" type="text" class="form-control" ng-required="true" ng-maxlength="300">-->
+                        <textarea rows="5" name="programDetails" ng-model="criminaljustice.programDetails" class="form-control" ng-required="true" ng-maxlength="300"></textarea>
+                        <p class="help-block" ng-if="criminalJusticeHistoryForm2.programDetails.$error.required">Program details is required</p>
+                        <p class="help-block" ng-if="criminalJusticeHistoryForm2.programDetails.$error.maxlength">Program details should be less than 300 characters</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <a ui-sref="participants.add_criminal_justice_history.step_one" class="btn btn-warning">Back</a>
+    <div class="pull-right">
+        <button class="btn btn-primary" ng-click="addcriminalJusticeHistory(criminalJusticeHistoryForm2)" access="criminal_justice.write">Finish</button>
+    </div>
+</fieldset>

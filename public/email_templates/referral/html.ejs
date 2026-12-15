@@ -1,0 +1,59 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <body>
+        <div class="header">
+            <%= notes %>
+        </div>
+        <div class="content">
+            <div class="row">
+                <b>Referred Services :</b>
+                <%= services %>
+            </div>
+            <div class="row">
+                <b>Referred Initiatives :</b>
+                <%= initiatives %>
+            </div>
+            <div class="row">
+                <table width="90%">
+                    <caption>Referred Client Details</caption>
+                    <thead>
+                    <th>#</th>
+                    <th>Client</th>
+                    <th>Address</th>
+                    </thead>
+                    <% for(var i=0; i<participants.length; i++) { %>
+                    <tr>
+                        <td> <%= i+1 %></td>
+                        <td> <%= participants[i].firstname %> <%= participants[i].lastname %></td>
+                        <td>
+                            <% for(var j = 0; j < participants[i].addresses.length; j++) { %>
+
+                                <%= participants[i].addresses[j].address1 %> <br/>
+                                <%= participants[i].addresses[j].city %> <br/>
+                                <% if(participants[i].addresses[j].state != null) { %>
+                                    <%= participants[i].addresses[j].state.stateDesc %> <br/>
+                                <% } %>
+                                <%= participants[i].addresses[j].zip %> <br/>
+                                phone:<% for(var k = 0; k < participants[i].addresses[j].phone.length; k++) { %>
+                                    <% if(k < participants[i].addresses[j].phone.length-1) { %>
+                                    <%= participants[i].addresses[j].phone[k].phoneNum%>
+                                    <%=participants[i].addresses[j].phone[k].phoneType ?'('+participants[i].addresses[j].phone[k].phoneType+'),':','; %>
+                                    <br/>
+                                 <% } else{ %>
+                                    <%= participants[i].addresses[j].phone[k].phoneNum%>
+                                    <%=participants[i].addresses[j].phone[k].phoneType   ?'('+participants[i].addresses[j].phone[k].phoneType+')':''; %>
+                             <% } %>
+                                <% } %>
+                                <a href="mailto:<%= participants[i].addresses[j].email %>"
+                                   target="_top"><%= participants[i].addresses[j].email %></a><br/>
+                            <% } %>
+                        </td>
+                    </tr>
+                    <% } %>
+                </table>
+            </div>
+        </div>
+        <!--<div class="footer">
+            <p> This email is sent from <a href="http://reentrysoftware.com" target="_blank"> Reentry Software</a>. Please <a href="mailto:info@reentrysoftware.com">contact us </a> if you do not wish to receive email. </p>
+        </div>-->
+    </body>
+</html>

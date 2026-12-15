@@ -1,0 +1,22 @@
+<div class="signup-modal">
+    <div class="modal-header">
+        <button type="button" ng-click="closeModal()" class="close"><i class="fa fa-times"></i></button>
+        <h2 class="text-center">Confirmation</h2>
+    </div>
+    <div class="wrapper-content">
+        <div class="row">
+            <div class="col-lg-12">
+                <fieldset ng-form name="subscription_form" novalidate>
+                    <div class="animated fadeInDown">
+                        <h3 text-align="center">You will be redirected to the subscription tab to process your payment.</h3>
+                        <br>
+                    </div>
+                    <hr>
+                </fieldset>
+                <div class="pull-right">
+                    <a ui-sref="administration.manage_subscription" ng-click="closeModal()" class="btn btn-primary">OK</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

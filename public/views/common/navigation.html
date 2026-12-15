@@ -1,0 +1,382 @@
+<nav class="navbar-default navbar-static-side" role="navigation">
+    <div class="sidebar-collapse">
+        <ul side-navigation class="nav metismenu" id="side-menu">
+            <li class="nav-header">
+                <div class="dropdown profile-element" dropdown>
+                    <div>
+                        <div class="image-info">
+                            <img ng-src="data:image/png;base64,{{clientlogo}}" class="img-responsive" >
+                        </div>
+                        <br>
+                        <!--<div ng-controller="userLogoCtrl">-->
+                        <div class="text-center">
+                            <img ng-if="!currentUser.user.fireMan" alt="display picture" class="img-circle" ng-src="data:image/png;base64,{{currentUser.pic}}"
+                                 height="48px" width="48px"/>
+                            <a class="dropdown-toggle" dropdown-toggle href>
+                            <span class="clear">
+                                <span class="block m-t-xs">
+                                    <strong class="font-bold">{{currentUser.user.fireMan ?  "Munission Fireman" : currentUser.user.displayName}}</strong>
+                             </span>
+                                <span class="text-muted text-xs block">{{currentUser.role.roleName}} <b
+                                        class="caret"></b></span>
+                            </span>
+                            </a>
+                        </div>
+                    </div>
+                    <ul class="dropdown-menu animated fadeInRight m-t-xs">
+                        <li><a ui-sref="users.profile">Profile</a></li>
+                        <li class="divider"></li>
+                        <li ng-controller="loginCtrl"><a ng-click="signout()">Logout</a></li>
+                    </ul>
+                </div>
+                <!--<div class="logo-element">
+                    RSaaS+
+                </div>-->
+            </li>
+            <li ng-class="{active: $state.includes('dashboards')}" access="dashboard">
+                <a  ui-sref="dashboards.dashboard_1"><i class="fa fa-th-large"></i> <span class="nav-label">Dashboard</span></span></a>
+            </li>
+            <li ng-class="{active: $state.includes('administration')}" access="administration">
+                <a href=""><i class="fa fa-gears"></i> <span class="nav-label">Administration</span> <span class="play"></span></a>
+                <ul class="nav nav-second-level collapse" ng-class="{in: $state.includes('administration')}">
+                    <!--<li><a ng-click="lookupModal()">Load Lookups</a></li>-->
+                    <!--<li ui-sref-active="active"><a ui-sref="administration.lookup_config">Lookup Settings</a></li>-->
+<!--                    <li ui-sref-active="active" access="billing"><a ui-sref="administration.billing">Billing</a></li>-->
+                    <li ng-class="{active: $state.includes('administration')}" access="lookup">
+                        <a href="">Lookup Settings <span class="play"></span></a>
+                        <ul class="nav  mobile-nav-second-level collapse" ng-class="{in: $state.includes('administration')}">
+                            <li ui-sref-active="active">
+                                <a ui-sref="administration.adhoc_services">Adhoc Services</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="administration.assignment_status">Assignment Status</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="administration.crime_of_conviction">Crime Of Conviction</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="administration.employment_type">Employment Type</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="administration.gender">Gender</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="administration.goals">Goals</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="administration.grant_donation_sources">Grant and Donations Sources</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="administration.immediate_direct_service">Immediate Direct Services Requirements</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="administration.initiativelookup">Initiative</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="administration.insurancecarrier">Insurance Carrier</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="administration.jobcode">Job Code</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="administration.marital_status">Marital Status</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="administration.native_language">Native Language</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="administration.internalprogramname">Pre-Admit Service Type</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="administration.race">Race</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="administration.reason_for_placement">Reason for Placement with your Organization</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="administration.referral_source">Referral Source</a>
+                            </li>
+                            <!--<li ui-sref-active="active">
+                                <a ui-sref="administration.employer">Employer</a>
+                            </li>-->
+                            <li ui-sref-active="active">
+                                <a ui-sref="administration.region">Region</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="administration.religion">Religion</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="administration.residence_type">Residence Type</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="administration.assessment_frequency">Review Frequency</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="administration.programname">Service Type</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="administration.skills_set">Skill Set</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="administration.states">State</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="administration.supervisor">Supervisor</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li ui-sref-active="active"><a ui-sref="administration.add_nonpaying_users"  access="non_user">Non Account User</a></li>
+                    <li ui-sref-active="active"><a ui-sref="administration.view_roles" access="role_mgnt">Role Management</a></li>
+                    <li ui-sref-active="active"><a ui-sref="administration.view_user" access="user_mgnt">User Management</a></li>
+                    <li ui-sref-active="active"><a ui-sref="administration.view_reports_userauditlog" access="user_auditlog">User Audit Log</a></li>
+                    <li ui-sref-active="active"><a ui-sref="administration.view_reports_userworklog" access="user_worklog">User Work Log</a></li>
+                    <li ui-sref-active="active"><a ui-sref="administration.settings" access="csettings">Settings</a></li>
+                </ul>
+            </li>
+
+            <li ng-class="{active: $state.includes('participants')}" access="participants">
+                <a ui-sref="participants.view_participants"  access="demographic_info"><i class="fa fa-users"></i> <span class="nav-label">Clients</span></a>
+                <!--<ul class="nav nav-second-level collapse" ng-class="{in: $state.includes('participants')}">
+
+                    <li ui-sref-active="active"><a ui-sref="participants.participant_addresses" access="residential_info">Residential Information</a></li>
+                    &lt;!&ndash;<li ui-sref-active="active"><a ui-sref="participants.view_participant_education" access="education">Education History</a></li>
+                    <li ui-sref-active="active"><a ui-sref="participants.view_employment_history" access="employment">Employment History</a></li>
+                    <li ui-sref-active="active"><a ui-sref="participants.view_chronic_illnesses" access="medical_mental_health">Medical and Mental Health History</a></li>
+                    <li ui-sref-active="active"><a ui-sref="participants.view_criminal_justice_history" access="criminal_justice" >Criminal Justice History</a></li>
+                    <li ui-sref-active="active"><a ui-sref="participants.view_prerelease_contact_info" access="prerelease_contact">Pre-Release Home Plan</a></li>&ndash;&gt;
+                </ul>-->
+            </li>
+            <ul class="nav nav-second-level" ng-class="{in: $state.includes('participants')}">
+                <li ui-sref-active="active" ng-show="participantID"><a ui-sref="participants.participant_addresses({participantID : participantID})" access="residential_info">Residential Information</a></li>
+                <li ui-sref-active="active" ng-show="participantID"><a ui-sref="participants.participant_education({participantID : participantID})" access="education">Education History</a></li>
+                <li ui-sref-active="active" ng-show="participantID"><a ui-sref="participants.participant_employment({participantID : participantID})" access="employment">Employment History</a></li>
+                <li ui-sref-active="active" ng-show="participantID"><a ui-sref="participants.participant_health({participantID : participantID})" access="medical_mental_health">Medical and Mental Health History</a></li>
+                <li ui-sref-active="active" ng-show="participantID"><a ui-sref="participants.participant_criminaljustice({participantID : participantID})" access="criminal_justice">Criminal Justice History</a></li>
+                <li ui-sref-active="active" ng-show="participantID"><a ui-sref="participants.participant_prerelease({participantID : participantID})" access="prerelease_contact">Pre-Release Home Plan</a></li>
+                <li ui-sref-active="active" ng-show="participantID"><a ui-sref="participants.new_participant_demographics({participantID : participantID})" access="new_participant">LINC - Demographics Information</a></li>
+                <li ui-sref-active="active" ng-show="participantID"><a ui-sref="participants.participant_emp_edu_public_assistance({participantID : participantID})" access="emp_edu_public_assistance">LINC - Education and Employment and Public Assistance</a></li>
+                <li ui-sref-active="active" ng-show="participantID"><a ui-sref="participants.participant_wioa_criminaljustice({participantID : participantID})" access="WIOA_criminal_justice">LINC - WIOA Criminal Justice History</a></li>
+                <li ui-sref-active="active" ng-show="participantID"><a ui-sref="participants.participant_core_services({participantID : participantID})" access="core_services">LINC - Core Services</a></li>
+                <li ui-sref-active="active" ng-show="participantID"><a ui-sref="participants.participant_training_services({participantID : participantID})" access="training_services">LINC - Training Services</a></li>
+                <li ui-sref-active="active" ng-show="participantID"><a ui-sref="participants.participant_emp_edu_credentials({participantID : participantID})" access="emp_edu_credentials">LINC - Employee Education Credentials </a></li>
+                <li ui-sref-active="active" ng-show="participantID"><a ui-sref="participants.participant_outcomexit({participantID : participantID})" access="outcome_exit">LINC - Outcome Exit</a></li>
+                <li ui-sref-active="active" ng-show="participantID"><a ui-sref="participants.partcipant_followup({participantID : participantID})" access="followup">LINC - Follow-Up</a></li>
+                <li ui-sref-active="active" ng-show="participantID"><a ui-sref="participants.participant_customassessment({participantID : participantID})" access="part_assessments">LINC - Assessments</a></li>
+                <li ui-sref-active="active" ng-show="participantID"><a ui-sref="participants.participant_cbiprogram({participantID : participantID})" access="part_cbi_program">LINC - CBI Program Participant</a></li>
+                <li ui-sref-active="active" ng-show="participantID"><a ui-sref="participants.participant_liteyouth({participantID : participantID})" access="part_liteyouth">LINC - LITE Youth Parent and Educational Information</a></li>
+                <li ui-sref-active="active" ng-show="participantID"><a ui-sref="participants.participant_notes({participantID : participantID})" access="notes">LINC - Notes</a></li>
+            </ul>
+            <li ng-class="{active: $state.includes('cjparticipants')}" access="cj_form">
+                <a ui-sref="cjparticipants.microsoft_form"><i class="fa fa-link"></i> <span class="nav-label">CJ Forms</span></a>
+            </li>
+            <li ng-class="{active: $state.includes('programming')}" access="programs">
+                <a href=""><i class="fa fa-edit"></i> <span class="nav-label">Programming</span><span class="play"></span></a>
+                <ul class="nav nav-second-level collapse" ng-class="{in: $state.includes('programming')}">
+                    <li ui-sref-active="active">
+                        <a ui-sref="programming.view_attendances" access="attendances">Attendance</a>
+                    </li>
+                    <li ui-sref-active="active">
+                        <a ui-sref="programming.view_one_time_event" access="one_time_event.write">One Time Event</a>
+                    </li>
+                    <li ui-sref-active="active">
+                        <a ui-sref="programming.view_adhoc_services" access="adhoc_services">Adhoc-Services</a>
+                    </li>
+                    <li ui-sref-active="active">
+                        <a ui-sref="programming.view_inmate_program" access="inmate_program">Pre-Admit Programming</a>
+                    </li>
+                    <li ui-sref-active="active">
+                        <a ui-sref="programming.view_assignments" access="assignments">Munission SSP Assignments</a>
+                    </li>
+                    <li ui-sref-active="active">
+                        <a ui-sref="programming.view_initiatives" access="initiatives">Munission SSP Initiatives</a>
+                    </li>
+                    <li ui-sref-active="active">
+                        <a ui-sref="programming.add_new_tasks" access="task_allocate">Task Allocation</a>
+                    </li>
+                </ul>
+            </li>
+            <li ng-class="{active: $state.includes('assessments')}" access="casemanagement">
+                <a href=""><i class="fa fa-child"></i><span class="nav-label">Case Management</span><span class="play"></span></a>
+                <ul class="nav nav-second-level collapse" ng-class="{in: $state.includes('assessments')}">
+                    <li ui-sref-active="active">
+                        <a ui-sref="assessments.view_assessments" access="assessments">Assessments</a>
+                    </li>
+                    <li ui-sref-active="active">
+                        <a ui-sref="assessments.view_caseplan" access="case_plan">Case Plan</a>
+                    </li>
+                    <li ui-sref-active="active">
+                        <a ui-sref="assessments.participant_summary" access="participant_profile">Client Profile</a>
+                    </li>
+                    <li ui-sref-active="active">
+                        <a ui-sref="assessments.view_reviews" access="reviews">Contacts and Reviews</a>
+                    </li>
+                    <li ui-sref-active="active">
+                        <a ui-sref="assessments.forms_templates" access="formstemplates">Forms and Templates</a>
+                    </li>
+                    <li ui-sref-active="active">
+                        <a ui-sref="assessments.view_referrals" access="referral">Referrals</a>
+                    </li>
+                    <li ui-sref-active="active">
+                        <a ui-sref="assessments.rnr_toolkit" access="rnrtools">RNR Toolkit</a>
+                    </li>
+                </ul>
+            </li>
+            <li ng-class="{active: $state.includes('supplier')}" access="suppliers">
+                <a  ui-sref="suppliers.view_suppliers"><i class="fa fa-ship"></i> <span class="nav-label">Partners</span></span></a>
+            </li>
+            <li ng-class="{active: $state.includes('reports')}" access="reports">
+                <a  href=""><i class="fa fa-binoculars"></i> <span class="nav-label">Reports</span><span class="play"></span></a>
+                <ul class="nav nav-second-level collapse" ng-class="{in: $state.includes('reports')}">
+                    <li ng-class="{active: $state.includes('view_reports_administrative')}" access="administrative_report">
+                        <a href=""> Administrative <span class="play"></span></a>
+                        <ul class="nav nav-second-level mobile-nav-second-level collapse" ng-class="{in: $state.includes('administrative')}">
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.participant_activity_report">Client Activity Report</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.client_status_tracking">Client Status Tracking </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li ui-sref-active="active" access="reprot_chart">
+                        <a ui-sref="reports.view_reports"> Analytics and Graphs</a>
+                    </li>
+                    <li ng-class="{active: $state.includes('case')}" access="case_mgnt_report">
+                        <a href=""> Case Management <span class="play"></span></a>
+                        <ul class="nav nav-second-level mobile-nav-second-level collapse" ng-class="{in: $state.includes('supplier_report')}">
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.view_reports_assessments_export" >Assessments Export Report</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.view_reports_assessments" >CPPA Assessments Report</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.view_reports_attendance" >Attendance</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.view_reports_attendance_initiative" >Attendance By Initiative</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.view_reports_caseload" >Case Load</a>
+                            </li>
+                            <!-- <li ui-sref-active="active">
+                                 <a ui-sref="reports.view_reports_calendaring" >Calendaring</a>
+                             </li>
+                             <li ui-sref-active="active">
+                                 <a ui-sref="reports.view_reports_notes" >Notes</a>
+                             </li>
+                             <li ui-sref-active="active">
+                                 <a ui-sref="reports.view_reports_review" >Review</a>
+                             </li>-->
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.view_reports_casenotes" >Case Notes</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.view_reports_caseplan_goal">Case Plan Goals Report</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.view_reports_incidentmanagement">Incident Management</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.view_reports_supplier">Partner Report</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li ui-sref-active="active" access="custom_report">
+                        <a ui-sref="reports.custom"> Custom Report</a>
+                    </li>
+                    <li ng-class="{active: $state.includes('view_reports_general')}" access="general_report">
+                        <a href=""> General <span class="play"></span></a>
+                        <ul class="nav nav-second-level collapse mobile-nav-second-level" ng-class="{in: $state.includes('view_reports_general')}">
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.view_reports_general" access="general_report">Client Contact Listing</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.view_reports_demographics">Demographics</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.view_reports_homeplan">Home Plan</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.client_job_report">Job Report </a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.view_reports_criminaljusticehistory">Justice History</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li ui-sref-active="active">
+                        <a ui-sref="reports.view_reports_productivity">Productivity Report</a>
+                    </li>
+                    <li ng-class="{active: $state.includes('programming')}" access="programming_report">
+                        <a href=""> Programming <span class="play"></span></a>
+                        <ul class="nav nav-second-level collapse mobile-nav-second-level" ng-class="{in: $state.includes('programming')}">
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.view_reports_adhoc_services" access="adhoc_services">Adhoc-Services Report</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.view_reports_completion" >Completion</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.view_reports_need" >Need</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.view_reports_participation" >Participation</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.view_reports_programbudget" > Program Budget Report </a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.view_reports_utilization" >Utilization</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li ng-class="{active: $state.includes('view_reports_basicrecidivism')}" access="recidivism_report">
+                        <a href=""> Recidivism <span class="play"></span></a>
+                        <ul class="nav nav-second-level mobile-nav-second-level collapse" ng-class="{in: $state.includes('basic_recidivism')}">
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.view_reports_basicrecidivism">Recidivized Client Listing - All Crimes</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.view_reports_recidivismbyoffense">Recidivized Client Listing - Like-Crime</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li ng-class="{active: $state.includes('view_reports_uploaddochistory')}" access="recidivism_report">
+                        <a href=""> Demography Document History<span class="play"></span></a>
+                        <ul class="nav nav-second-level mobile-nav-second-level collapse" ng-class="{in: $state.includes('basic_recidivism')}">
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.view_reports_uploaddochistory">Document Uploaded History</a>
+                            </li>
+                            <li ui-sref-active="active">
+                                <a ui-sref="reports.view_reports_deletedDochistory">Document Deleted History</a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li ng-class="{active: $state.includes('appadmin')}" access="appadmin">
+                <a  ui-sref="appadmin.clientssummary"><i class="fa fa-list"></i> <span class="nav-label">Clients Summary</span></span></a>
+            </li>
+            <li access="client">
+                <a  ui-sref="clients.info"><i class="fa fa-ship"></i> <span class="nav-label">Clients</span></span></a>
+            </li>
+            <li access="client">
+                <a  ui-sref="clients.iuactivity"><i class="fa fa-pencil-square"></i> <span class="nav-label">Internal User Activities</span></span></a>
+            </li>
+            <li access="fireman">
+                <a  ui-sref="clients.fireman"><i class="fa fa-fire-extinguisher "></i> <span class="nav-label">Fireman</span></span></a>
+            </li>
+            <!--<li access="client">
+               <a  ui-sref="clients.support_ticket"><i class="fa fa-ticket"></i> <span class="nav-label">Support Tickets</span></span></a>
+           </li>
+          <li ng-if="currentUser.user.roles.indexOf('client') >= 0 ? false : true">
+               <a  ui-sref="supportstickets.support_ticket"><i class="fa fa-ticket"></i> <span class="nav-label">Support Tickets</span></span></a>
+           </li>-->
+            <li access="client">
+                <a ui-sref="clients.add_feature"><i class="fa fa-shield"></i> <span class="nav-label">Release Features</span></span></a>
+            </li>
+        </ul>
+    </div>
+</nav>

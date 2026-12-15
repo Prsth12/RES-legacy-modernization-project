@@ -1,0 +1,25 @@
+<div id="pageHeader-first"><h2>Attendance Report</h2></div>
+<table width='100%' class='report'>
+    <tr>
+        <th>Participant Name </th>
+        <th>State/Federal ID </th>
+        <th>Initiative </th>
+        <th>Supplier </th>
+        <th>Track </th>
+        <th>Days Attended </th>
+        <th>Days Absent </th>
+    </tr>
+<%
+    for(var i=0; i < arr.length; i++) {
+%>
+    <tr>
+       <td><%= arr[i].firstname %>  <%= arr[i].lastname %></td>
+        <td><%= arr[i].state_federal %></td>
+       <td><%= arr[i].initiative %></td>
+       <td><%= arr[i].supplier %></td>
+        <td><%= arr[i].track %></td>
+         <td><%= arr[i].present %></td>
+         <td><%= arr[i].absent %></td>
+    </tr>
+<% } %>
+</table>

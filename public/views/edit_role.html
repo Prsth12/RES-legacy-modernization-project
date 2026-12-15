@@ -1,0 +1,855 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <h2>Administration</h2>
+    </div>
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="administration.view_roles">Role Management</a>
+            </li>
+            <li class="active">
+                <strong>{{viewRoleDetails ? 'View Role' : 'Edit Role'}}</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>{{viewRoleDetails ? 'View Role' : 'Edit Role'}}</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="panel-body">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h5 class="panel-title">
+                                    Role Details
+                                </h5>
+                            </div>
+                            <div class="panel-body">
+                                <form role="form" name="role_form" ng-submit="updateRole(role_form)" confirm-on-exit class="p-lg" novalidate>
+                                    <div class="row">
+                                        <div class="col-lg-4">
+                                            <div class="form-group" show-errors>
+                                                <label>Role Name *</label>
+                                                <input id="rolename" name="rolename" ng-model="roleedit.roleName" type="text" class="form-control" ng-pattern="regexpName" ng-required="true" ng-disabled="viewRoleDetails">
+                                                <p class="help-block" ng-if="role_form.rolename.$error.required">Role name is required</p>
+                                                <p class="help-block" ng-if="role_form.rolename.$error.pattern">Role name should contain alphabets only</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="form-group">
+                                                <label>Role Description </label>
+                                                <input id="roledesc" name="roledesc" ng-model="roleedit.roleDesc" type="text" class="form-control" ng-disabled="viewRoleDetails">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <p class=" text-danger"><i>  Editing role name, role description and access will affect existing records</i></p>
+                                        </div>
+                                    </div>
+                                    <ul class="list-group clear-list m-t">
+                                        <li class="list-group-item fist-item pointer" >
+                                            <span ng-click="accordion = 1"> <span ><i ng-class="accordion == 1 ? 'glyphicon glyphicon-chevron-down' : 'glyphicon glyphicon-chevron-right'"></i> </span> &nbsp;<label class="control-label pointer">Administration</label></span>
+                                        </li>
+                                        <div >
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">Billing </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.billing_read" ng-change="addOrRemoveAccessEdit('billing.read', 'administration', roleedit.billing_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.billing_write" ng-change="addOrRemoveAccessEdit('billing.write', 'administration', roleedit.billing_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">Lookup Settings </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.lookup_read" ng-change="addOrRemoveAccessEdit('lookup.read', 'administration', roleedit.lookup_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.lookup_write" ng-change="addOrRemoveAccessEdit('lookup.write', 'administration', roleedit.lookup_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">Non Account User </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.non_user_read" ng-change="addOrRemoveAccessEdit('non_user.read', 'administration', roleedit.non_user_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.non_user_write" ng-change="addOrRemoveAccessEdit('non_user.write', 'administration', roleedit.non_user_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">User Management </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.user_mgnt_read" ng-change="addOrRemoveAccessEdit('user_mgnt.read', 'administration', roleedit.user_mgnt_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.user_mgnt_write" ng-change="addOrRemoveAccessEdit('user_mgnt.write', 'administration', roleedit.user_mgnt_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">Role Management </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.role_mgnt_read" ng-change="addOrRemoveAccessEdit('role_mgnt.read', 'administration', roleedit.role_mgnt_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.role_mgnt_write" ng-change="addOrRemoveAccessEdit('role_mgnt.write', 'administration', roleedit.role_mgnt_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">User Audit Log </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.user_auditl_read" ng-change="addOrRemoveAccessEdit('user_auditlog.read', 'administration', roleedit.user_auditl_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <li class="list-group-item" >
+                                            <span ng-click="accordion = 2"><span ><i ng-class="accordion == 2 ? 'glyphicon glyphicon-chevron-down' : 'glyphicon glyphicon-chevron-right'"></i></span> &nbsp;<label class="control-label pointer">Clients</label></span>
+                                        </li>
+                                        <div >
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">Demographical Information </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.demographic_info_read" ng-change="addOrRemoveAccessEdit('demographic_info.read', 'participants', roleedit.demographic_info_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.demographic_info_write" ng-change="addOrRemoveAccessEdit('demographic_info.write', 'participants', roleedit.demographic_info_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">Residential Information </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.residential_info_read" ng-change="addOrRemoveAccessEdit('residential_info.read', 'participants', roleedit.residential_info_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.residential_info_write" ng-change="addOrRemoveAccessEdit('residential_info.write', 'participants', roleedit.residential_info_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">Education History </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.education_read" ng-change="addOrRemoveAccessEdit('education.read', 'participants', roleedit.education_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.education_write" ng-change="addOrRemoveAccessEdit('education.write', 'participants', roleedit.education_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">Employment History </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.employment_read" ng-change="addOrRemoveAccessEdit('employment.read', 'participants', roleedit.employment_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.employment_write" ng-change="addOrRemoveAccessEdit('employment.write', 'participants', roleedit.employment_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">Medical And Mental Health </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.medical_mental_health_read" ng-change="addOrRemoveAccessEdit('medical_mental_health.read', 'participants', roleedit.medical_mental_health_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.medical_mental_health_write" ng-change="addOrRemoveAccessEdit('medical_mental_health.write', 'participants', roleedit.medical_mental_health_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">Criminal Justice History </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.criminal_justice_read" ng-change="addOrRemoveAccessEdit('criminal_justice.read', 'participants', roleedit.criminal_justice_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.criminal_justice_write" ng-change="addOrRemoveAccessEdit('criminal_justice.write', 'participants', roleedit.criminal_justice_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">Pre-release Home Plan </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.prerelease_contact_read" ng-change="addOrRemoveAccessEdit('prerelease_contact.read', 'participants', roleedit.prerelease_contact_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.prerelease_contact_write" ng-change="addOrRemoveAccessEdit('prerelease_contact.write', 'participants', roleedit.prerelease_contact_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row" access="new_participant">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">LINC - New Demographic </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.new_participant_read" ng-change="addOrRemoveAccessEdit('new_participant.read', 'participants', roleedit.new_participant_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.new_participant_write" ng-change="addOrRemoveAccessEdit('new_participant.write', 'participants', roleedit.new_participant_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row" access="emp_edu_public_assistance">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">LINC - Employee Education <br>Public Assitance</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.emp_edu_public_assistance_read" ng-change="addOrRemoveAccessEdit('emp_edu_public_assistance.read', 'participants', roleedit.emp_edu_public_assistance_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.emp_edu_public_assistance_write" ng-change="addOrRemoveAccessEdit('emp_edu_public_assistance.write', 'participants', roleedit.emp_edu_public_assistance_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row" access="WIOA_criminal_justice">
+                                            <div class="col-lg-3 col-md-offset-1">
+                                                <div class="form-group" >
+                                                    <label class="control-label">LINC - WIOA Criminal Justice History</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2">
+                                                <div class="form-group" >
+                                                    <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.WIOA_criminal_justice_read" ng-change="addOrRemoveAccessEdit('WIOA_criminal_justice.read', 'participants', roleedit.WIOA_criminal_justice_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2">
+                                                <div class="form-group" >
+                                                    <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.WIOA_criminal_justice_write" ng-change="addOrRemoveAccessEdit('WIOA_criminal_justice.write', 'participants', roleedit.WIOA_criminal_justice_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                            <div class="row" access="core_services">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">LINC - Core Services</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.core_services_read" ng-change="addOrRemoveAccessEdit('core_services.read', 'participants', roleedit.core_services_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.core_services_write" ng-change="addOrRemoveAccessEdit('core_services.write', 'participants', roleedit.core_services_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row" access="training_services">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">LINC - Training Services</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.training_services_read" ng-change="addOrRemoveAccessEdit('training_services.read', 'participants', roleedit.training_services_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.training_services_write" ng-change="addOrRemoveAccessEdit('training_services.write', 'participants', roleedit.training_services_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row" access="emp_edu_credentials">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">LINC - Employment Credentials Education</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.emp_edu_credentials_read" ng-change="addOrRemoveAccessEdit('emp_edu_credentials.read', 'participants', roleedit.emp_edu_credentials_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.emp_edu_credentials_write" ng-change="addOrRemoveAccessEdit('emp_edu_credentials.write', 'participants', roleedit.emp_edu_credentials_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row" access="outcome_exit">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">LINC - Outcome Exit</label>
+                                                </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.outcome_exit_read" ng-change="addOrRemoveAccessEdit('outcome_exit.read', 'participants', roleedit.outcome_exit_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.outcome_exit_write" ng-change="addOrRemoveAccessEdit('outcome_exit.write', 'participants', roleedit.outcome_exit_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                           <div class="row" access="followup">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">LINC - Followup</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.followup_read" ng-change="addOrRemoveAccessEdit('followup.read', 'participants', roleedit.followup_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.followup_write" ng-change="addOrRemoveAccessEdit('followup.write', 'participants', roleedit.followup_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row" access="part_assessments">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">LINC - Assessments</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.part_assessments_read" ng-change="addOrRemoveAccessEdit('part_assessments.read', 'participants', roleedit.part_assessments_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.part_assessments_write" ng-change="addOrRemoveAccessEdit('part_assessments.write', 'participants', roleedit.part_assessments_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="row" access="part_cbi_program">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">LINC - CBI Program Participant</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.part_cbi_program_read" ng-change="addOrRemoveAccessEdit('part_cbi_program.read', 'participants', roleedit.part_cbi_program_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.part_cbi_program_write" ng-change="addOrRemoveAccessEdit('part_cbi_program.write', 'participants', roleedit.part_cbi_program_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row" access="part_liteyouth">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">LINC - LITE Youth Parent and Educational Information</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.part_liteyouth_read" ng-change="addOrRemoveAccessEdit('part_liteyouth.read', 'participants', roleedit.part_liteyouth_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.part_liteyouth_write" ng-change="addOrRemoveAccessEdit('part_liteyouth.write', 'participants', roleedit.part_liteyouth_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>                                            
+                                            <div class="row" access="notes">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">LINC - Notes</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.notes_read" ng-change="addOrRemoveAccessEdit('notes.read', 'participants', roleedit.notes_read)" ng-disabled="viewRoleDetails">Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.notes_write" ng-change="addOrRemoveAccessEdit('notes.write', 'participants', roleedit.notes_write)" ng-disabled="viewRoleDetails">Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <li class="list-group-item" >
+                                            <span ng-click="accordion = 3"><span ><i ng-class="accordion == 3 ? 'glyphicon glyphicon-chevron-down' : 'glyphicon glyphicon-chevron-right'"></i></span> &nbsp;<label class="control-label pointer">Programming</label></span>
+                                        </li>
+                                        <div >
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">Pre-Admit Programming </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.inmate_program_read" ng-change="addOrRemoveAccessEdit('inmate_program.read', 'programs', roleedit.inmate_program_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.inmate_program_write" ng-change="addOrRemoveAccessEdit('inmate_program.write', 'programs', roleedit.inmate_program_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">Munission SSP Initiatives </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.initiatives_read" ng-change="addOrRemoveAccessEdit('initiatives.read', 'programs', roleedit.initiatives_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.initiatives_write" ng-change="addOrRemoveAccessEdit('initiatives.write', 'programs', roleedit.initiatives_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">Munission SSP Assignments </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.assignments_read" ng-change="addOrRemoveAccessEdit('assignments.read', 'programs', roleedit.assignments_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.assignments_write" ng-change="addOrRemoveAccessEdit('assignments.write', 'programs', roleedit.assignments_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">Task Allocation </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.task_allocate_read" ng-change="addOrRemoveAccessEdit('task_allocate.read', 'programs', roleedit.task_allocate_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.task_allocate_write" ng-change="addOrRemoveAccessEdit('task_allocate.write', 'programs', roleedit.task_allocate_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">Attendance </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.attendances_read" ng-change="addOrRemoveAccessEdit('attendances.read', 'programs', roleedit.attendances_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.attendances_write" ng-change="addOrRemoveAccessEdit('attendances.write', 'programs', roleedit.attendances_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">Adhoc Service </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.adhoc_services_read" ng-change="addOrRemoveAccessEdit('adhoc_services.read', 'programs', roleedit.adhoc_services_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.adhoc_services_write" ng-change="addOrRemoveAccessEdit('adhoc_services.write', 'programs', roleedit.adhoc_services_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <li class="list-group-item" >
+                                            <span ng-click="accordion = 4"><span ><i ng-class="accordion == 4 ? 'glyphicon glyphicon-chevron-down' : 'glyphicon glyphicon-chevron-right'"></i></span> &nbsp;<label class="control-label pointer">Case Management</label></span>
+                                        </li>
+                                        <div >
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">Contacts and Reviews </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.reviews_read" ng-change="addOrRemoveAccessEdit('reviews.read', 'casemanagement', roleedit.reviews_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.reviews_write" ng-change="addOrRemoveAccessEdit('reviews.write', 'casemanagement', roleedit.reviews_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+<!--                                            <div class="row" ng-show="currentUser.plan=='custom'">-->
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">Assessments </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.assessments_read" ng-change="addOrRemoveAccessEdit('assessments.read', 'casemanagement', roleedit.assessments_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.assessments_write" ng-change="addOrRemoveAccessEdit('assessments.write', 'casemanagement', roleedit.assessments_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+<!--                                            <div class="row" ng-show="currentUser.plan=='custom'">-->
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">RNR Toolkit </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.rnrtools_read" ng-change="addOrRemoveAccessEdit('rnrtools.read', 'casemanagement', roleedit.rnrtools_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.rnrtools_write" ng-change="addOrRemoveAccessEdit('rnrtools.write', 'casemanagement', roleedit.rnrtools_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">Referrals </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.referral_read" ng-change="addOrRemoveAccessEdit('referral.read', 'casemanagement', roleedit.referral_read)" ng-disabled="viewRoleDetails" > Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.referral_write" ng-change="addOrRemoveAccessEdit('referral.write', 'casemanagement', roleedit.referral_write)" ng-disabled="viewRoleDetails" > Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">Forms and Templates </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.formstemplates_read" ng-change="addOrRemoveAccessEdit('formstemplates.read', 'casemanagement', roleedit.formstemplates_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.formstemplates_write" ng-change="addOrRemoveAccessEdit('formstemplates.write', 'casemanagement', roleedit.formstemplates_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">Client Profile </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group">
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.prcntprofile_read" ng-change="addOrRemoveAccessEdit('participant_profile.read', 'casemanagement', roleedit.prcntprofile_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">Case Plan </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.caseplan_read" ng-change="addOrRemoveAccessEdit('case_plan.read', 'casemanagement', roleedit.caseplan_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.caseplan_write" ng-change="addOrRemoveAccessEdit('case_plan.write', 'casemanagement', roleedit.caseplan_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <li class="list-group-item" >
+                                            <span ng-click="accordion = 5"><span ><i ng-class="accordion == 5 ? 'glyphicon glyphicon-chevron-down' : 'glyphicon glyphicon-chevron-right'"></i></span> &nbsp;<label class="control-label pointer">Partners</label></span>
+                                        </li>
+                                        <div >
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">Partners </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.supplier_read" ng-change="addOrRemoveAccessEdit('supplier.read', 'suppliers', roleedit.supplier_read)" ng-disabled="viewRoleDetails"> Read Only</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.supplier_write" ng-change="addOrRemoveAccessEdit('supplier.write', 'suppliers', roleedit.supplier_write)" ng-disabled="viewRoleDetails"> Read & Write </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <li class="list-group-item" >
+                                            <span ng-click="accordion = 7"><span ><i ng-class="accordion == 7 ? 'glyphicon glyphicon-chevron-down' : 'glyphicon glyphicon-chevron-right'"></i></span> &nbsp;<label class="control-label pointer">Reports</label></span>
+                                        </li>
+                                        <div >
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">General</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.general_report_read" ng-change="addOrRemoveAccessEdit('general_report.read', 'reports', roleedit.general_report_read)" ng-disabled="viewRoleDetails"> View</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label">Programming</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.programming_report_read" ng-change="addOrRemoveAccessEdit('programming_report.read', 'reports', roleedit.programming_report_read)" ng-disabled="viewRoleDetails"> View</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> Case Management </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.case_mgnt_report_read" ng-change="addOrRemoveAccessEdit('case_mgnt_report.read', 'reports', roleedit.case_mgnt_report_read)" ng-disabled="viewRoleDetails"> View</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> Recidivism</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.recidivism_report_read" ng-change="addOrRemoveAccessEdit('recidivism_report.read', 'reports', roleedit.recidivism_report_read)" ng-disabled="viewRoleDetails"> View</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> Custom Report </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.custom_report_read" ng-change="addOrRemoveAccessEdit('custom_report.read', 'reports', roleedit.custom_report_read)" ng-disabled="viewRoleDetails"> View</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> Analytics and Graphs </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.reprot_chart_read" ng-change="addOrRemoveAccessEdit('reprot_chart.read', 'reports', roleedit.reprot_chart_read)" ng-disabled="viewRoleDetails"> View</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-offset-1">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> Administrative </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <div class="form-group" >
+                                                        <label class="control-label"> <input icheck type="checkbox" ng-model="roleedit.admsrtive_report_read" ng-change="addOrRemoveAccessEdit('administrative_report.read', 'reports', roleedit.admsrtive_report_read)" ng-disabled="viewRoleDetails"> View</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </ul>
+                                    <br>
+                                    <div class="form-group">
+                                        <p class="text-danger" ng-if="role_form.$submitted && checkboxValidatationErrEdit">Please select atleast one module</p>
+                                    </div>
+                                    <div ng-if="!viewRoleDetails">
+                                        <button type="submit" class="btn btn-info" access="role_mgnt.write">Update</button>
+                                        <a ui-sref="administration.view_roles" class="btn btn-warning">Cancel</a>
+                                    </div>
+                                    <button class="btn btn-warning" ng-if="viewRoleDetails" ng-click="setRoleView()">Cancel</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+

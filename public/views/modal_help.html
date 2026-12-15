@@ -1,0 +1,113 @@
+<div class="modal-header">
+    <button type="button" ng-click="closeModal()" class="close"><i class="fa fa-times"></i> </button>
+    <h2 class="text-center">Help</h2>
+</div>
+<div class="wrapper-content" ng-init="isThreeCollapsed = !isThreeCollapsed;isFourCollapsed = !isFourCollapsed;">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h4 class="panel-title">
+                <a data-toggle="collapse" data-parent="#accordion1" ng-click="isOneCollapsed = !isOneCollapsed"><i class="fa fa-envelope-o fa-fw"></i>&nbsp;Contact</label></a>
+            </h4>
+        </div>
+        <div id="collapse1" collapse="isOneCollapsed" class="panel-collapse collapse">
+            <div class="panel-body">
+                <ul>
+                    <li>
+                        Need some help? Reach out to us at <a href="mailto:support@munission.co" target="_top">support@munission.co</a> and a representative will be in contact with you within 24 hours.
+                    </li>
+                    <li>
+                        <a ng-click="supportticketModal()">Report an Issue</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h4 class="panel-title">
+                <a ng-click="showHipaaComp()" data-toggle="collapse" data-parent="#accordion2"> <i class="fa fa-download fa-fw"></i>&nbsp;<span style="color: #2a62bc">View HIPAA Compliance Information</span></a>
+            </h4>
+        </div>
+    </div>
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h4 class="panel-title">
+                <a data-toggle="collapse" data-parent="#accordion3" ng-click="isThreeCollapsed = !isThreeCollapsed"> <i class="fa fa-edit fa-fw"></i>&nbsp;View Privacy and Security Information</a>
+            </h4>
+        </div>
+        <div id="collapse3" collapse="isThreeCollapsed" class="panel-collapse collapse">
+            <div class="panel-body">
+                <ul>
+                    <li>
+                        <b>Information Collection, Use, and Sharing</b><br>
+                        We are the sole owners of the information collected on this site. We only have access to/collect information that you voluntarily give us via
+                        email or other direct contact from you. We will not sell or rent this information to anyone.<br>
+
+                        We will use your information to respond to you, regarding the reason you contacted us. We will not share your information with any third party
+                        outside of our organization, other than as necessary to fulfill your request, e.g. to ship an order.<br>
+
+                        Unless you ask us not to, we may contact you via email in the future to tell you about specials, new products or services, or changes to this
+                        privacy policy.<br><br>
+                    </li>
+                    <li>
+                        <b>Your Access to and Control Over Information</b><br>
+                        You may opt out of any future contacts from us at any time. You can do the following at any time by contacting us via the email address or
+                        phone number given on our website:<br><br>
+                    </li>
+                    <li>
+                        <b>See what data we have about you, if any.</b><br>
+                        Change/correct any data we have about you.
+                        Have us delete any data we have about you.
+                        Express any concern you have about our use of your data.
+                        <br><br>
+                    </li>
+                    <li>
+                        <b>Security of Financial Information</b><br>
+                        All financial information (e.g. credit cards, Paypal accounts, etc.) is stored externally by our contracted merchant services provider Braintree.
+                        You can review their security information by logging in to your account at
+                        <a href="https://www.braintreegateway.com/login?_ga=2.134411443.397701524.1512504308-1890312845.1512504308" target="_blank">https://www.braintreegateway.com/login?_ga=2.134411443.397701524.1512504308-1890312845.1512504308</a>.
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h4 class="panel-title">
+                <a data-toggle="collapse" data-parent="#accordion4" ng-click="isFourCollapsed = !isFourCollapsed"> <i class="fa fa-edit fa-fw"></i>&nbsp;View Refund and Cancellation Policy</a>
+            </h4>
+        </div>
+        <div id="collapse4" collapse="isFourCollapsed" class="panel-collapse collapse">
+            <div class="panel-body">
+                <ul>
+                    <li>
+                        Our goal is to keep our customers happy. If for any reason you would like to terminate or cancel your contract with us, you can review
+                        sections 16 and 17 of your user agreement regarding Termination and Effects of Termination.
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h4 class="panel-title">
+                <a ng-click="showUserManual()" data-toggle="collapse" data-parent="#accordion5"> <i class="fa fa-download fa-fw"></i>&nbsp;<span style="color: #2a62bc">Access User Manual</span></a>
+            </h4>
+        </div>
+    </div>
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h4 class="panel-title">
+                <a ng-click="createUserAgreementPDF()" data-toggle="collapse" data-parent="#accordion6"> <i class="fa fa-download fa-fw"></i>&nbsp;<span style="color: #2a62bc">Access User Agreement</span> </a>
+            </h4>
+        </div>
+    </div>
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h4 class="panel-title">
+                <a ng-click="viewReleaseNote();closeModal()" data-toggle="collapse" data-parent="#accordion7">
+                    <i class="fa fa-edit fa-fw"></i>&nbsp;<span style="color: #2a62bc">Release Notes</span>&nbsp;<span class="badge badge-warning" style="background-color: #f8ac59" ng-if="currentUser.user.releaseCounter">{{currentUser.user.releaseCounter}}</span></a>
+            </h4>
+        </div>
+    </div>
+</div>

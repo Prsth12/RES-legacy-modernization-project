@@ -1,0 +1,108 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <h2>Partners</h2>
+    </div>
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="suppliers.view_suppliers">Partners</a>
+            </li>
+            <li class="active">
+                <strong>View Partner</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>View Partner</h5>
+                </div>
+                <div class="ibox-content res-m-t-lg">
+                    <div class="row">
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"><label>Name </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{supplierview.name}} </div>
+                        </div>
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"><label>Email Address</label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> <a href="mailto:{{supplierview.email}}" target="_top">{{supplierview.email}}</a> </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <!--<div class="col-lg-6">
+                            <div class="col-md-4"><label>Phone </label><span class="pull-right">:</span></div><div class="col-md-8"> {{supplierview.phone}} </div>
+                        </div>-->
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"> <label>Website </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{supplierview.url}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg" ng-if="supplierview.phone.length > 0">
+                        <div class="col-lg-6">
+                            <table class="table table-striped table-bordered">
+                                <thead>
+                                <tr>
+                                    <th>Phone</th>
+                                    <th>Type</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr ng-repeat="phone in supplierview.phone">
+                                    <td>
+                                        {{phone.phoneNum}}
+                                    </td>
+                                    <td>
+                                        {{phone.phoneType}}
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"><label>Tax ID </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{supplierview.taxid}} </div>
+                        </div>
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"><label>Address </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"><div ng-if="supplierview.address1">{{supplierview.address1}}<br></div><div ng-if="supplierview.address2"> {{supplierview.address2}}<br> </div><div ng-if="supplierview.city"> {{supplierview.city}}<br/> </div> {{supplierview.state}} - {{supplierview.zip}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"><label>County </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{ supplierview.city }} </div>
+                        </div>
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"><label>Service Regions </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{ supplierview.regions.toString() }} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"><label>Company Structure </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{ supplierview.structure }} </div>
+                        </div>
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"> <label>Services </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{supplierview.services.toString()}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"><label>Classification </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{supplierview.classification.toString()}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-12">
+                            <div class="col-md-2"> <label>Description  </label></div><div class="col-md-10"> {{supplierview.description}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-12">
+                            <a ui-sref="suppliers.view_suppliers" class="btn btn-warning pull-right">Back</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

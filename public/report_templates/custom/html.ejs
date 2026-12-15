@@ -1,0 +1,148 @@
+<div id="pageHeader-first"><h2>Custom Report</h2></div>
+
+
+<table width='100%' class='report'>
+    <tr>
+        <% for(var i=0; i < fields.length; i++) {  %>
+            <th> <%= fields[i].name %> </th>
+        <% } %>
+    </tr>
+    <% for(var j=0; j< data.length ; j++) { %>
+        <tr>
+                <% for(var i=0; i < fields.length; i++) {  %>
+
+
+                        <td>
+                        <% if(fields[i].field.split(".")[1]) { %>
+
+                                <% for(var k=0; k<data[j][fields[i].field.split(".")[0]].length;k++) { %>
+                                    <span>
+                                        <% if(fields[i].field.split(".")[1]=='state') { %>
+                                            <%= data[j][fields[i].field.split(".")[0]][k]['state'].stateDesc %>
+                                        <% } else if(fields[i].field.split(".")[1] == 'releaseDate') { %>
+                                            <%= moment(data[j][fields[i].field.split(".")[0]][k].releaseDate).isValid() ? moment(data[j][fields[i].field.split(".")[0]][k].releaseDate).format('MM-DD-YYYY') : ""  %>
+                                        <% } else if(fields[i].field.split(".")[1] == 'residencetype') { %>
+                                            <%= data[j][fields[i].field.split(".")[0]][k]['residencetype'].residenceTypeDesc %>
+                                        <% } else if(fields[i].field.split(".")[1] == 'emptype') { %>
+                                            <%= data[j][fields[i].field.split(".")[0]][k]['emptype'].employmenttypeDesc %>
+                                        <% } else if(fields[i].field.split(".")[1] == 'initiative') { %>
+                                            <%= data[j][fields[i].field.split(".")[0]][k]['initiative'].initiative %>
+                                        <% } else if(fields[i].field.split(".")[0] == 'assignments' && fields[i].field.split(".")[1] == 'status') { %>
+                                            <%= data[j][fields[i].field.split(".")[0]][k]['status'].assignmentstatusDesc %>
+                                        <% } else if(fields[i].field.split(".")[1] == 'enddate') { %>
+                                            <%= moment(data[j][fields[i].field.split(".")[0]][k].enddate).isValid() ? moment(data[j][fields[i].field.split(".")[0]][k].enddate).format('MM-DD-YYYY') : ""  %>
+                                        <% } else if(fields[i].field.split(".")[1] == 'program') { %>
+                                            <%= data[j][fields[i].field.split(".")[0]][k]['program'].internalProgramNameDesc %>
+                                        <% }  else if(fields[i].field.split(".")[1] == 'previousDependence') { %>
+                                            <%= data[j][fields[i].field.split(".")[0]][k]['previousDependence'].toString() %>
+                                        <% }  else if(fields[i].field.split(".")[1] == 'userID') { %>
+                                            <%= data[j][fields[i].field.split(".")[0]][k]['userID'].firstName+" "+data[j][fields[i].field.split(".")[0]][k]['userID'].lastName%>
+                                        <% } else if(fields[i].field.split(".")[1] == 'moveIn') { %>
+                                            <%= moment(data[j][fields[i].field.split(".")[0]][k].moveIn).isValid() ? moment(data[j][fields[i].field.split(".")[0]][k].moveIn).format('MM-DD-YYYY') : ""  %>
+                                        <% } else if(fields[i].field.split(".")[1] == 'moveOut') { %>
+                                            <%= moment(data[j][fields[i].field.split(".")[0]][k].moveOut).isValid() ? moment(data[j][fields[i].field.split(".")[0]][k].moveOut).format('MM-DD-YYYY') : ""  %>
+                                        <% }  else if(fields[i].field.split(".")[1] == 'addstatus') { %>
+                                            <%= data[j][fields[i].field.split(".")[0]][k]['addstatus'].toString() %>
+                                        <% }  else if(fields[i].field.split(".")[1] == 'jobcode') { %>
+                                            <%= data[j][fields[i].field.split(".")[0]][k]['jobcode'].jobDesc %>
+                                        <% } else if(fields[i].field.split(".")[1] == 'enrolldate') { %>
+                                            <%= moment(data[j][fields[i].field.split(".")[0]][k].enrolldate).isValid() ? moment(data[j][fields[i].field.split(".")[0]][k].enrolldate).format('MM-DD-YYYY') : "" %>
+                                        <% } else if(fields[i].field.split(".")[1] == 'disenrolldate') { %>
+                                            <%= moment(data[j][fields[i].field.split(".")[0]][k].disenrolldate).isValid() ? moment(data[j][fields[i].field.split(".")[0]][k].disenrolldate).format('MM-DD-YYYY') : ""  %>
+                                        <% } else if(fields[i].field.split(".")[0] == 'employments' && fields[i].field.split(".")[1] == 'address1') { %>
+                                            <%= data[j][fields[i].field.split(".")[0]][k]['address2'] ? data[j][fields[i].field.split(".")[0]][k]['address1']+', '+data[j][fields[i].field.split(".")[0]][k]['address2'] : data[j][fields[i].field.split(".")[0]][k]['address1'] %>
+                                        <% } else if(fields[i].field.split(".")[1] == 'startdate') { %>
+                                            <%= moment(data[j][fields[i].field.split(".")[0]][k].startdate).format('MM-DD-YYYY')%>
+                                        <% } else if(fields[i].field.split(".")[1] == 'startDate') { %>
+                                           <%= data[j][fields[i].field.split(".")[0]][k].startDate ? moment(data[j][fields[i].field.split(".")[0]][k].startDate).format('MM-DD-YYYY') : ""  %>
+                                        <% } else if(fields[i].field.split(".")[1] == 'endDate') { %>
+                                           <%= data[j][fields[i].field.split(".")[0]][k].endDate ? moment(data[j][fields[i].field.split(".")[0]][k].endDate).format('MM-DD-YYYY') : ""  %>
+                                        <% } else if(fields[i].field.split(".")[1] =='medicalEquipmentNeed'){ %>
+                                            <%= data[j][fields[i].field.split(".")[0]][k].medicalEquipments && data[j][fields[i].field.split(".")[0]][k].medicalEquipmentsOther ?
+                                                data[j][fields[i].field.split(".")[0]][k].medicalEquipmentNeed+', '+data[j][fields[i].field.split(".")[0]][k].medicalEquipments.toString()+', '+data[j][fields[i].field.split(".")[0]][k].medicalEquipmentsOther :
+                                                data[j][fields[i].field.split(".")[0]][k].medicalEquipments ? data[j][fields[i].field.split(".")[0]][k].medicalEquipmentNeed+', '+data[j][fields[i].field.split(".")[0]][k].medicalEquipments.toString() :
+                                                data[j][fields[i].field.split(".")[0]][k].medicalEquipmentNeed
+                                            %>
+                                        <% } else if(fields[i].field.split(".")[1] == 'isDsmvDepdnce') { %>
+                                            <%= data[j][fields[i].field.split(".")[0]][k].isDsmvDepdnce ? 'Yes': 'No'%>
+                                        <% } else { %>
+                                            <%= data[j][fields[i].field.split(".")[0]][k][fields[i].field.split(".")[1]] %>
+                                        <% } %>
+                                    </span><br/>
+                                <% } %>
+                        <% } else { %>
+                            <% if(fields[i].field =='services') { %>
+                                <% for(var s=0; s<data[j][fields[i].field].length;s++) { %>
+                                    <%= data[j][fields[i].field][s].programNameDesc %> <br/>
+                                <% } %>
+                            <% } else if(fields[i].field =='birthdate'){ %>
+                                <%= moment(data[j][fields[i].field]).isValid() ? moment(data[j][fields[i].field]).format('MM-DD-YYYY') : ""%>
+                            <% } else if(fields[i].field =='firstname'){ %>
+                                    <%= data[j][fields[i].field] %> <%= data[j]['lastname'] %>
+                            <% } else if(fields[i].field =='race'){ %>
+                                    <%= data[j][fields[i].field].raceDesc %>
+                            <% } else if(fields[i].field =='gender'){ %>
+                                    <%= data[j][fields[i].field].genderDesc %>
+                            <% } else if(fields[i].field =='maritalstatus'){ %>
+                                    <%= data[j][fields[i].field].mstatusDesc %>
+                            <% } else if(fields[i].field =='nativeLang'){ %>
+                                    <%= data[j][fields[i].field].nativeLangDesc %>
+                            <% } else if(fields[i].field =='nativeLang'){ %>
+                                    <%= data[j][fields[i].field].nativeLangDesc %>
+                            <% } else if(fields[i].field =='programname'){ %>
+                                    <%= data[j][fields[i].field].programNameDesc %>
+                            <% } else if(fields[i].field =='initiativename'){ %>
+                                    <%= data[j][fields[i].field].initiative %>
+                            <% } else if(fields[i].field =='isActive'){ %>
+                                    <%= (data[j][fields[i].field]==true)?'Active':'Inactive' %>
+                            <% } else if(fields[i].field =='hasActiveMedicalInsurance'){ %>
+                                     <%= (data[j][fields[i].field]==true)?'Yes':'No' %>
+                            <% } else if(fields[i].field =='startDate'){ %>
+                                 <% if(data[j][fields[i].field]) { %>
+                                    <%= moment(data[j][fields[i].field]).format('MM-DD-YYYY') %>
+                                 <% } else { %>
+                                    <%=  '' %>
+                                 <% } %>
+                            <% } else if(fields[i].field =='endDate'){ %>
+                                 <% if(data[j][fields[i].field]) { %>
+                                    <%= moment(data[j][fields[i].field]).format('MM-DD-YYYY') %>
+                                 <% } else { %>
+                                    <%=  '' %>
+                                 <% } %>
+                            <% } else if(fields[i].field =='roles'){ %>
+                                    <%= data[j][fields[i].field].toString() %>
+                            <% } else if(fields[i].field =='occurrence'){ %>
+                                    <%= data[j][fields[i].field].toString() %>
+                            <% } else if(fields[i].field =='cost'){ %>
+                                    <%= '$'+data[j][fields[i].field] %>
+                            <% } else if(fields[i].field =='underSupervision'){ %>
+                                    <%= (data[j][fields[i].field]) ? 'Yes': 'No' %><%= (data[j]['participantOn']) ? ', '+ data[j]['participantOn']: '' %>
+                            <% } else if(fields[i].field =='insuranceCarrier'){ %>
+                                    <%= (data[j][fields[i].field]) ?  data[j][fields[i].field].insuranceCarrier : ''%>
+                            <% } else { %>
+                                <%= data[j][fields[i].field] %>
+                            <% } %>
+                        <% } %>
+                        </td>
+
+
+                <% } %>
+            </tr>
+        <% } %>
+
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

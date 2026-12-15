@@ -1,0 +1,60 @@
+<div class="inmodal">
+    <div class="modal-header">
+        <button type="button" ng-click="closeModal()" class="close"><i class="fa fa-times"></i> </button>
+        <h4 class="modal-title">{{result.title}}<!--Sign-Up Successful--></h4>
+    </div>
+    <div class="modal-body">
+        <div class="row" ng-if="(result.payment) && (result.paymentStatus === 'success')">
+            <div class="col-md-1">
+                <p>
+                    <span class="btn btn-primary btn-circle"><i class="fa fa-check"></i></span>
+                </p>
+            </div>
+            <div class="col-md-11">
+                <p>
+                    <span class="inline">The pro-rated amount of <b>${{result.amount}}</b>  has been charged successfully.</i></span>
+                </p>
+            </div>
+        </div>
+        <div class="row" ng-if="(result.payment) && (result.paymentStatus === 'failed')">
+            <div class="col-lg-12">
+                <p>
+                    <span class="btn btn-danger btn-circle"><i class="fa fa-times"></i></span>
+                    <span class="inline">Failed to charge the pro-rated amount of <b>${{result.amount}}</b></span>
+                    <span><ul style="margin-left:10px"><li ng-if="result.paymentMessage != ''">{{result.paymentMessage}}</li><li>Please login to your account and try again.</li></ul></span>
+                </p>
+            </div>
+        </div>
+        <div class="row" ng-if="result.emailVerify">
+            <div class="col-md-1">
+                <p>
+                    <span class="btn btn-primary btn-circle"><i class="fa fa-check"></i></span>
+                </p>
+            </div>
+            <div class="col-md-11">
+                <p>
+                    <span class="inline">An account verification email has been sent to your registered email. Please follow the attached link to complete account setup.</span>
+                </p>
+            </div>
+
+        </div>
+        <div class="row" ng-if="result.message">
+            <div class="col-md-1">
+                <p>
+                    <span ng-if="result.messageSuccess" class="btn btn-primary btn-circle"><i class="fa fa-check"></i></span>
+                    <span ng-if="result.messageFailed" class="btn btn-danger btn-circle"><i class="fa fa-times"></i></span>
+                </p>
+            </div>
+            <div class="col-md-11">
+                <p>
+                    <span class="inline m-t-xs">{{result.message}}</span>
+                </p>
+            </div>
+
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-white" ng-click="result.emailVerify?closeModal():closeModal('reload')">Close</button>
+    </div>
+</div>
+

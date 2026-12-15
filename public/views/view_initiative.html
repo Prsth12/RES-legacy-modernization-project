@@ -1,0 +1,187 @@
+<div class="row wrapper border-bottom white-bg page-heading" xmlns="http://www.w3.org/1999/html">
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <h2>Munission SSP Initiatives</h2>
+    </div>
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="programming.view_initiatives">Munission SSP Initiatives</a>
+            </li>
+            <li class="active">
+                <strong>View Initiative</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>View Initiative</h5>
+                </div>
+                <div class="ibox-content res-m-t-lg">
+                    <div class="row">
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"><label>Service </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{initiativeview.service}} </div>
+                        </div>
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"><label>Initiative </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{initiativeview.initiativename}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"><label>Partner </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{initiativeview.supplier}} </div>
+                        </div>
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"><label>Track </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{initiativeview.track}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"><label>Grant and Donations Sources </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{initiativeview.gdSource.toString()}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"><label>Continuous Program </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{(initiativeview.isContinuous === true)?'Yes': (initiativeview.isContinuous === false)? 'No' : ''}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"><label>ASAM designated service </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{(initiativeview.isASAM === true)?'Yes': (initiativeview.isASAM === false)? 'No' : ''}} ({{initiativeview.ASAMLevels.toString()}})</div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"><label>Dates </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{initiativeview.startDate}} to {{initiativeview.endDate}}  </div>
+                            <!-- <div class="col-md-4 col-xs-12"><label>Dates </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{initiativeview.startDate}} to {{initiativeview.endDate}}  </div>
+                            <div class="col-md-4 col-xs-12"><label>Dates </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{initiativeview.startDate}} to {{initiativeview.endDate}}  </div> -->
+                        </div>
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"><label>Service Contact Name </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{initiativeview.programContactName}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <!--<div class="col-lg-6">
+                            <div class="col-md-4"><label>Service Contact Phone </label><span class="pull-right">:</span></div><div class="col-md-8"> {{initiativeview.phone}}  </div>
+                        </div>-->
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"><label>Service Contact Email Address </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> <a href="mailto:{{initiativeview.email}}" target="_top">{{initiativeview.email}}</a> </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg" ng-if="initiativeview.phone.length > 0">
+                        <div class="col-lg-6">
+                            <table class="table table-striped table-bordered">
+                                <thead>
+                                <tr>
+                                    <th>Phone</th>
+                                    <th>Type</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr ng-repeat="phone in initiativeview.phone">
+                                    <td>
+                                        {{phone.phoneNum}}
+                                    </td>
+                                    <td>
+                                        {{phone.phoneType}}
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"><label>Location </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{initiativeview.location}} </div>
+                        </div>
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"><label>Service Regions </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{initiativeview.regions.toString()}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"><label>Enrollment Cost per Client </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{initiativeview.cost}}  </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"> <label>Additional Program Costs </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{initiativeview.hasAdditionalCost}}</div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"> <label>Total Cost</label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{initiativeview.totalCost}}</div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg" ng-if="initiativeview.hasAdditionalCost=='Yes'">
+                            <div class="col-lg-6 col-xs-12">
+                                <div class="col-md-4 col-xs-6"> <label>Need </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{initiativeview.need}}</div>
+                            </div>
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"> <label>Amount </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{initiativeview.amount}}</div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-4 col-xs-6"><label>Capacity </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{initiativeview.capacity}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg" ng-if="initiativeview.occurance.length > 0">
+                        <div class="col-lg-6">
+                            <table class="table table-striped table-bordered">
+                                <thead>
+                                <tr>
+                                    <th colspan="2">Days Available</th>
+                                    <th colspan="3">Time Available</th>
+                                </tr>
+                                <tr>
+
+                                    <th>Day</th>
+                                    <th>Day in list</th>
+                                    <th>Start </th>
+                                    <th>End </th>
+                                    <th>Duration </th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr ng-repeat="remaind in initiativeview.occurance">
+                                    <td>
+                                        {{remaind.day}}
+                                    </td>
+                                    <td>
+                                        {{remaind.isActive}}
+                                    </td>
+                                    <td>
+                                        {{remaind.start}}
+                                    </td>
+                                    <td>
+                                        {{remaind.end}}
+                                    </td>
+                                    <td>
+                                        {{remaind.duration}}
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-12 col-xs-12">
+                            <div class="col-md-2 col-xs-6"><label>Description </label></div><div class="col-md-10 col-xs-6"> {{initiativeview.desc}}  </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-12">
+                            <div class="col-md-2 pull-right"><a ui-sref="programming.view_initiatives" class="btn btn-warning">Back</a> </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

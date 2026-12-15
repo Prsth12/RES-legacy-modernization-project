@@ -1,0 +1,495 @@
+<style>
+    .remove{
+        background: #C76868;
+        color: #FFF;
+        font-weight: bold;
+        font-size: 21px;
+        border: 0;
+        cursor: pointer;
+        display: inline-block;
+        padding: 4px 9px;
+        vertical-align: top;
+        line-height: 100%;
+    }
+    .mentoring input[type="text"] {
+        padding:5px;
+        margin-bottom: 10px;
+        width: 270px;
+    }
+</style>
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-4">
+        <h2>Clients</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Clients</a>
+            </li>
+            <li class="active">
+                <strong>Core Services</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn" ng-init="getCoreService();" >
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Client Name : {{participantName}}</h5>
+                </div>
+
+                <form name="partCoreServicesForm">
+<!--                    <div ng-form="coreServicesForm">-->
+                    <div class="ibox-content wizard">
+                        <div class="wizard">
+                            <div class="ibox-title">
+                                <h5>LINC - Core Services</h5>
+                            </div>
+                            <div class="content">
+                                <div class="p-lg">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Most Recent Date Received Basic Career Services (Staff-Assisted)</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custCoreService.coreDateOfStaffAssist" ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control" name="coreDateOfStaffAssist"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partCoreServicesForm.coreDateOfStaffAssist.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Date of First Basic Career Service  (Self-Service/Information-only)</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custCoreService.coreDateOfSelfService" ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control" name="coreDateOfSelfService"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partCoreServicesForm.coreDateOfSelfService.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Date of First Basic Career Service (Staff-Assisted)</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custCoreService.coreDateOfFirstStaffAssist" ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control" name="coreDateOfFirstStaffAssist"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partCoreServicesForm.coreDateOfFirstStaffAssist.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label> Date of Most Recent Career Service</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custCoreService.coreDateOfRecentCareerService" ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control" name="coreDateOfRecentCareerService"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partCoreServicesForm.coreDateOfRecentCareerService.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Most Recent Date Received Staff-Assisted Career Guidance Services</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custCoreService.coreDateOfGuidanceService" ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control" name="coreDateOfGuidanceService"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partCoreServicesForm.coreDateOfGuidanceService.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                   <div class="row">
+                                     <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Most Recent Date Received Staff-Assisted Job Search Activities</label>
+                                            <div class="input-group date">
+                                                <input type="text" ng-model="custCoreService.coreDateOfJobSearchActivities" ng-disabled="viewparticipant"
+                                                       reentrydatepicker class="form-control" name="coreDateOfJobSearchActivities"
+                                                       mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                       ng-pattern=regexpDate >
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                            <p class="help-block" ng-if="partCoreServicesForm.coreDateOfJobSearchActivities.$error.pattern">Please enter valid date</p>
+                                        </div>
+                                    </div>
+                                     <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Most Recent Date Referred to Employment</label>
+                                            <div class="input-group date">
+                                                <input type="text" ng-model="custCoreService.coreDateOfReferedEmployment" ng-disabled="viewparticipant"
+                                                       reentrydatepicker class="form-control" name="coreDateOfReferedEmployment"
+                                                       mask="99-99-9999" placeholder="mm-dd-yyyy" ng-pattern=regexpDate >
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                            <p class="help-block" ng-if="partCoreServicesForm.coreDateOfReferedEmployment.$error.pattern">Please enter valid date</p>
+                                        </div>
+                                        </div>
+                                        </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Most Recent Date Received Staff-Assisted Basic Career Services (Other)</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custCoreService.coreDateOfReceivedCareerService" ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control" name="coreDateOfReceivedCareerService"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partCoreServicesForm.coreDateOfReceivedCareerService.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Date of First Individualized Career Service</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custCoreService.coreDateOfIndividualizedCareerService" ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control" name="coreDateOfIndividualizedCareerService"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partCoreServicesForm.coreDateOfIndividualizedCareerService.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Most Recent Date Received Individualized Career Service</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custCoreService.coreDsteOfReceivedIndividualizedCareerService" ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control" name="coreDsteOfReceivedIndividualizedCareerService"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partCoreServicesForm.coreDsteOfReceivedIndividualizedCareerService.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Received Pre-Vocational Activities</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custCoreService.coreDateOfPreVocationalActivities" ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control" name="coreDateOfPreVocationalActivities"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partCoreServicesForm.coreDateOfPreVocationalActivities.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Participated in PSE leading to a credential or degree from an accredited PSE institution</label>
+                                                <select name="corePSEInstitution" class="form-control"  ng-model="custCoreService.corePSEInstitution" ng-disabled="viewparticipant" ng-change="changePSEDegree()">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Date Enrolled in ed. or training program leading to: PSE Credential, Secondary Degree or Employment</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custCoreService.coreDateOfSecondaryDegree"
+                                                           reentrydatepicker class="form-control" name="coreDateOfSecondaryDegree"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy" ng-disabled="dateEnrolled||viewparticipant"
+                                                           ng-pattern=regexpDate  ng-required="custCoreService.corePSEInstitution =='Yes'">
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partCoreServicesForm.coreDateOfSecondaryDegree.$error.required">Date Enrolled in ed. or training program is required</p>
+                                                <p class="help-block" ng-if="partCoreServicesForm.coreDateOfSecondaryDegree.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Enrolled in Secondary Education Program at Program Entry</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custCoreService.coreDateOfProgramEntry" ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control" name="coreDateOfProgramEntry"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partCoreServicesForm.coreDateOfProgramEntry.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Most Recent Date Received Educational Achievement Services</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custCoreService.coreDateOfAchievementServices" ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control" name="coreDateOfAchievementServices"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partCoreServicesForm.coreDateOfAchievementServices.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Most Recent Date Received Supportive Services</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custCoreService.coreDateOfSupportiveServices" ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control" name="coreDateOfSupportiveServices"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partCoreServicesForm.coreDateOfSupportiveServices.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Most Recent Date Rec. Comprehensive Guidance/Counseling Services</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custCoreService.coreDateOfCounselingServices" ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control" name="coreDateOfCounselingServices"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partCoreServicesForm.coreDateOfCounselingServices.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Date of Postsecondary Education or Training Placement</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custCoreService.dateOfPostsecondary" ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control" name="dateOfPostsecondary"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partCoreServicesForm.dateOfPostsecondary.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Most Recent Date Participating in Community Service/Restorative Justice</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custCoreService.coreDateOfCommunityServices" ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control" name="coreDateOfCommunityServices"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partCoreServicesForm.coreDateOfCommunityServices.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Related Assistance: Transportation</label>
+                                                <select name="relatedAssistanceTransportation" class="form-control" ng-model="custCoreService.relatedAssistanceTransportation" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Related Assistance: Health Care</label>
+                                                <select name="relatedAssistanceHealthCare" class="form-control" ng-model="custCoreService.relatedAssistanceHealthCare" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <label>Family Care (including child care)</label>
+                                            <div class="form-group">
+                                                <select name="custFamilyCare" class="form-control" ng-model="custCoreService.custFamilyCare" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Received Legal Services</label>
+                                                <select name="receivedLegalServices" class="form-control" ng-model="custCoreService.receivedLegalServices" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="Child Support">Child Support</option>
+                                                    <option value="Obtaining Restraining Order">Obtaining Restraining Order</option>
+                                                    <option value="Other Legal Services">Other Legal Services</option>
+                                                    <option value="Outstanding Warrants">Outstanding Warrants</option>
+                                                    <option value="Seal or Expunge Records">Seal or Expunge Records</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <label>Housing Services</label>
+                                            <div class="form-group">
+                                                <select name="custHousingServices" class="form-control" ng-model="custCoreService.custHousingServices" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="None">None</option>
+                                                    <option value="Both">Both</option>
+                                                    <option value="Permanent">Permanent</option>
+                                                    <option value="Temporary">Temporary</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Received Housing Assistance, Substance Abuse Treatment, or Mental Health Treatment</label>
+                                                <select name="receivedMentalHealthTreatment" class="form-control" ng-model="custCoreService.receivedMentalHealthTreatment" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="Housing Assistance">Housing Assistance</option>
+                                                    <option value="Substance Abuse Treatment">Substance Abuse Treatment</option>
+                                                    <option value="Mental Health Treatment">Mental Health Treatment</option>
+                                                    <option value="Emergency Housing Assistance">Emergency Housing Assistance</option>
+                                                    <option value="Emergency Substance Abuse Treatment">Emergency Substance Abuse Treatment</option>
+                                                    <option value="Emergency Mental Health Treatment">Emergency Mental Health Treatment</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ibox-title">
+                            <h5>LINC - Additional Mentoring</h5>
+                        </div>
+                            <div class="wizard">
+                                <div class="content">
+                                    <div class="p-lg">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Most Recent Date Received Adult Mentoring Services </label>
+                                                <div class="input-group date">
+                                                    <input type="text"
+                                                           ng-model="custCoreService.mentoringReceivedAdultMentoring"
+                                                           ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control"
+                                                           name="mentoringReceivedAdultMentoring"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate>
+                                                    <span class="input-group-addon"><i
+                                                            class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block"
+                                                   ng-if="partCoreServicesForm.mentoringReceivedAdultMentoring.$error.pattern">
+                                                    Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                        <div class="row">
+                                            <label style="padding-left: 16px">Additional Dates Received Adult Mentoring Services</label>
+                                            <div ng-repeat="num in additionalMentoringServices track by $index">
+                                                <div ng-form name="innerForm1">
+                                                    <div class="row">
+                                                        <div class="col-lg-6">
+                                                            <div class="col-lg-6">
+                                                                <div class="form-group" show-errors>
+                                                                    <input type="text" name="additionalMentoringServices"
+                                                                           ng-model="additionalMentoringServices[$index]"
+                                                                           reentrycurrentdatepicker  class="form-control"
+                                                                           mask="99-99-9999"  placeholder="mm-dd-yyyy"
+                                                                           ng-pattern=regexpDate>
+                                                                    <p class="help-block"
+                                                                       ng-if="innerForm1.additionalMentoringServices.$error.pattern">Please
+                                                                        enter valid date</p>
+                                                                </div>
+                                                            </div>
+
+                                                            <button class="btn btn-primary glyphicon glyphicon-plus btn-sm"
+                                                                    tooltip="Add Additional Mentoring" ng-show="$last"
+                                                                    type="button"
+                                                                    ng-click="addadditionalMentoringDate()"></button>
+                                                            <button class="btn btn-danger glyphicon glyphicon-minus btn-sm"
+                                                                    tooltip="Delete Additional Mentoring Dates"
+                                                                    ng-show="$last" type="button" ng-click="removeadditionalMentoringDate()"></button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                       <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Received Needs-Related Payments</label>
+                                                <select name="RelatedPayments" class="form-control" ng-model="custCoreService.mentoringRelatedPayments" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <button type="button"  ng-click="addCoreService(partCoreServicesForm)" class="btn btn-primary" ng-disabled="viewparticipant" access="core_services.write" ng-show="addCustomPage">Save</button>
+                                                <button type="button"  ng-click="addCoreService(partCoreServicesForm)" class="btn btn-primary" access="core_services.write" ng-show="editCustomPage">Update</button>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="pull-right">
+                                                <a ng-click="savePage(['WIOA_criminal_justice.read','WIOA_criminal_justice.write','emp_edu_public_assistance.read','emp_edu_public_assistance.write','new_participant.write','new_participant.read','core_services.write','core_services.read','prerelease_contact.write','prerelease_contact.read','medical_mental_health.write','medical_mental_health.read','employment.write','employment.read','education.write','education.read','residential_info.write','residential_info.read'],partCoreServicesForm,'custCoreService')" class="btn btn-outline btn-primary">Back</a>
+                                                <a  ng-click="savePage(['training_services.read','training_services.write','emp_edu_credentials.read','emp_edu_credentials.write','outcome_exit.read','outcome_exit.write','followup.read','followup.write','part_assessments.write','part_assessments.read','notes.write','notes.read'],partCoreServicesForm,'custCoreService')" class="btn btn-outline btn-primary">Next</a>
+                                            </div>
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+<!--                    </div>-->
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+

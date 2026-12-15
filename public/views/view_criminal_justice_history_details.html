@@ -1,0 +1,159 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6">
+        <h2>Clients</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Clients</a>
+            </li>
+            <li class="active">
+                <strong>View Criminal Justice History</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>{{participantName}}</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6">
+                            <div class="col-md-6"><label>Crime of conviction </label><span class="pull-right">:</span></div><div class="col-md-6"> {{criminaljusticeedit.crime}} </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="col-md-6"><label>Status </label><span class="pull-right">:</span></div><div class="col-md-6"> {{criminaljusticeedit.status}} - {{arrayToString(criminaljusticeedit.addstatus)}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6">
+                            <div class="col-md-6"><label>Type of Crime </label><span class="pull-right">:</span></div><div class="col-md-6"> {{criminaljusticeedit.crimetype}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg" ng-if="criminaljusticeedit.crimetype == 'Crime Against Persons'">
+                        <div class="col-lg-6">
+                            <div class="col-md-6"><label>Crime Against Persons </label><span class="pull-right">:</span></div><div class="col-md-6"> {{criminaljusticeedit.againstPersons}}, {{criminaljusticeedit.violent}} {{criminaljusticeedit.nonviolent}}  </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg" ng-if="criminaljusticeedit.crimetype == 'Crime Against Property'">
+                        <div class="col-lg-6">
+                            <div class="col-md-6"><label>Crime Against Property </label><span class="pull-right">:</span></div><div class="col-md-6"> {{criminaljusticeedit.againstProperty}}</div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg" ng-if="criminaljusticeedit.crimetype == 'Inchoate Crime'">
+                        <div class="col-lg-6">
+                            <div class="col-md-6"><label>Inchoate Crime </label><span class="pull-right">:</span></div><div class="col-md-6"> {{criminaljusticeedit.inchoateCrime}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg" ng-if="criminaljusticeedit.crimetype == 'Statutory Crime'">
+                        <div class="col-lg-6">
+                            <div class="col-md-6"><label>Statutory Crime </label><span class="pull-right">:</span></div><div class="col-md-6"> {{criminaljusticeedit.statutoryCrime}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6">
+                            <div class="col-md-6"><label>Date of Offense </label><span class="pull-right">:</span></div><div class="col-md-6"> {{criminaljusticeedit.offensedate}} </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="col-md-6"><label>Conviction/Dismissal date </label><span class="pull-right">:</span></div><div class="col-md-6"> {{criminaljusticeedit.cddate}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg" ng-if="criminaljusticeedit.status == 'Pending'">
+                        <div class="col-lg-6">
+                            <div class="col-md-6"><label>Upcoming Court Dates </label><span class="pull-right">:</span></div><div class="col-md-6">
+                            <table class="table table-striped table-bordered">
+                                <thead>
+                                <tr>
+                                    <th> Date</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr ng-repeat="upcoming in courtDates track by $index">
+                                    <td>
+                                        {{upcoming}}
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        </div>
+                    </div>
+
+                    <div class="row m-t-lg">
+                        <div class="col-lg-12">
+                            <div class="col-md-3"><label>Additional Notes </label></div><div class="col-md-3"> {{criminaljusticeedit.notes}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-12">
+                            <h2>Verdict Information</h2>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6">
+                            <div class="col-md-6"><label>Sentence </label><span class="pull-right">:</span></div><div class="col-md-6"> {{criminaljusticeedit.sentence}} </div>
+                        </div>
+                        <div class="col-lg-6" ng-if="criminaljusticeedit.sentence == 'Inactive Sentence'">
+                            <div class="col-md-12">({{criminaljusticeedit.supervision}} {{criminaljusticeedit.supervisionlevel}})</div>
+                        </div>
+                    </div>
+                    <div  ng-if="criminaljusticeedit.sentence == 'Active Sentence'">
+                        <div class="row m-t-lg">
+                             <div class="col-lg-6">
+                                 <div class="col-md-6"><label>Assigned Facility </label> <span class="pull-right">:</span></div><div class="col-md-6"> {{criminaljusticeedit.assignedFacility}} </div>
+                             </div>
+                            <div class="col-lg-6">
+                                <div class="col-md-6"><label>Duration </label> <span class="pull-right">:</span></div><div class="col-md-6"> {{criminaljusticeedit.facilityduration}} </div>
+                            </div>
+                        </div>
+                        <div class="row m-t-lg">
+                            <div class="col-lg-6">
+                                <div class="col-md-6"><label>Date of Incarceration </label><span class="pull-right">:</span> </div><div class="col-md-6"> {{criminaljusticeedit.incarcerationdate}} </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div  ng-if="criminaljusticeedit.sentence == 'Inactive Sentence'">
+                        <div class="row m-t-lg">
+                            <div class="col-lg-6">
+                                <div class="col-md-6"><label>Assigned Probation Officer/Case Manager </label> <span class="pull-right">:</span> </div><div class="col-md-6"> {{criminaljusticeedit.probationOfficer.firstName}} {{criminaljusticeedit.probationOfficer.lastName}} </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="col-md-6"><label>Duration </label><span class="pull-right">:</span> </div><div class="col-md-6"> {{criminaljusticeedit.probationduration}} </div>
+                            </div>
+                        </div>
+                        <div class="row m-t-lg">
+                            <div class="col-lg-6">
+                                <div class="col-md-6"><label>Date of Probation </label><span class="pull-right">:</span> </div><div class="col-md-6"> {{criminaljusticeedit.probationdate}} </div>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <div class="col-md-6"><label>Specific Conditions </label><span class="pull-right">:</span> </div><div class="col-md-6"> {{criminaljusticeedit.specificConditions}} </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div  ng-if="criminaljusticeedit.sentence == 'Deferment Program'">
+                        <div class="row m-t-lg">
+                            <div class="col-lg-6">
+                                <div class="col-md-6"><label>Deferment Period </label><span class="pull-right">:</span> </div><div class="col-md-6"> {{criminaljusticeedit.defermentPeriod}} </div>
+                            </div>
+                        </div>
+                        <div class="row m-t-lg">
+                            <div class="col-lg-6">
+                                <div class="col-md-6"><label>Program Details </label><span class="pull-right">:</span> </div><div class="col-md-6"> {{criminaljusticeedit.programDetails}} </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <span class="pull-right"><a ui-sref="participants.view_criminal_justice_history" class="btn btn-warning">Back</a></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

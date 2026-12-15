@@ -1,0 +1,109 @@
+<div style="overflow-x: scroll">
+    <table datatable="ng" dt-options="dtOptionsCR" dt-instance="dtInstanceCallback" class="table table-striped table-bordered">
+        <thead>
+        <tr>
+            <th ng-repeat="field in fieldsObjCopy"> {{field.displayText}} </th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr ng-repeat="customData in customReportData">
+            <td ng-repeat="field in fieldsObjCopy">
+                    <span ng-if="field.field.split('.')[1]?isSubData=true:isSubData=false;">
+                            <span ng-repeat="ardata in customData[field.field.split('.')[0]]">
+                                <p>{{field.field.split('.')[1] == 'state' ? ardata[field.field.split('.')[1]].stateDesc: field.field.split('.')[1] == 'residencetype'?ardata[field.field.split('.')[1]].residenceTypeDesc :
+                                    field.field.split('.')[1] == 'emptype'?ardata[field.field.split('.')[1]].employmenttypeDesc : field.field.split('.')[1] == 'initiative'?ardata.initiativeID.initiativename.initiative :
+                                    (field.field.split('.')[0] == 'assignments' && field.field.split('.')[1] == 'status')?ardata[field.field.split('.')[1]].assignmentstatusDesc :
+                                    field.field.split('.')[1] == 'enddate'? (ardata[field.field.split('.')[1]] | dateFormat) :
+                                    field.field.split('.')[1] == 'program'? (ardata[field.field.split('.')[1]].internalProgramNameDesc) : field.field.split('.')[1] == 'previousDependence'? (ardata[field.field.split('.')[1]].join(', ')) :
+                                    field.field.split('.')[1] == 'drugOfChoice'? (ardata[field.field.split('.')[1]].join(', ')) :
+                                    field.field.split('.')[1] == 'releaseDate'? (ardata[field.field.split('.')[1]] |  dateFormat) :
+                                    field.field.split('.')[1] == 'userID'? (ardata[field.field.split('.')[1]].firstName+" "+ardata[field.field.split('.')[1]].lastName) :
+                                    field.field.split('.')[1] == 'moveIn'? (ardata[field.field.split('.')[1]] |  dateFormat) :  field.field.split('.')[1] == 'moveOut'? (ardata[field.field.split('.')[1]] |  dateFormat) :
+                                    field.field.split('.')[1] == 'addstatus'? (ardata[field.field.split('.')[1]].join(', ') ) :  field.field.split('.')[1] == 'jobcode'? (ardata[field.field.split('.')[1]].jobDesc)  :
+                                    field.field.split('.')[1] == 'enrolldate'? (ardata[field.field.split('.')[1]] |  dateFormat) :   field.field.split('.')[1] == 'disenrolldate'? (ardata[field.field.split('.')[1]] |  dateFormat) :
+                                    (field.field.split('.')[0] == 'employments' && field.field.split('.')[1] == 'address1')? ardata["address2"]? ardata["address1"] +', '+ ardata["address2"] : ardata["address1"]:
+                                    field.field.split('.')[1] == 'startdate'? (ardata[field.field.split('.')[1]] |  dateFormat) :
+                                    field.field.split('.')[1] == 'startDate'? (ardata[field.field.split('.')[1]] |  dateFormat) :
+                                    field.field.split('.')[1] == 'endDate'? (ardata[field.field.split('.')[1]] |  dateFormat) :
+                                    (field.field.split('.')[1] == 'medicalEquipmentNeed')? (ardata["medicalEquipments"])? (ardata["medicalEquipmentsOther"])?
+                                    ardata["medicalEquipmentNeed"]+', '+ardata["medicalEquipments"]+', '+ardata["medicalEquipmentsOther"]: ardata["medicalEquipmentNeed"]+', '+ardata["medicalEquipments"] : ardata["medicalEquipmentNeed"] :
+                                    field.field.split('.')[1] == 'isDsmvDepdnce'? ardata[field.field.split('.')[1]] ? 'Yes' : 'No' :
+                                    field.field.split('.')[1] == 'hasPromotionOrWage'? ardata[field.field.split('.')[1]] ? 'Yes' : 'No' :
+                                    (field.field.split('.')[0] == 'contributions' && field.field.split('.')[1]=='amount') ? ardata["amount"] ? ('$'+ardata[field.field.split('.')[1]]):('$'+0):
+                                    (field.field.split('.')[0] == 'contributions' && field.field.split('.')[1]=='expense') ? ardata["expense"] ? ardata[field.field.split('.')[1]] :'':
+                                    field.field.split('.')[1] == 'ssetDesc'? ardata[field.field.split('.')[1]] :
+                                    field.field.split('.')[1] == 'region' ? ardata[field.field.split('.')[1]].regionDesc:
+                                    field.field.split('.')[1] == 'frequency' ? ardata[field.field.split('.')[1]].assessmentfrequencyDesc:
+                                    field.field.split('.')[1] == 'currentDrugChoice'? ardata[field.field.split('.')[1]].join(', ') :
+                                    field.field.split('.')[1] == 'recentReturnDate'? (ardata[field.field.split('.')[1]] | dateFormat) :
+                                    field.field.split('.')[1] == 'dateCompleted'? (ardata[field.field.split('.')[1]] | dateFormat) :
+                                    field.field.split('.')[1] == 'lastSelfInflictedInjuryDate'? (ardata[field.field.split('.')[1]] | dateFormat) :
+                                    field.field.split('.')[1] == 'probationOfficer'? (ardata[field.field.split('.')[1]]["userID"]["firstName"]+" "+ardata[field.field.split('.')[1]]["userID"]["lastName"]) :
+                                   field.field.split('.')[1] == 'context'? (ardata["crimetype"] === 'Crime Against Persons'? ardata["crimetype"]+' ('+ardata["againstPersons"]+((ardata["againstPersons"] === 'Violent') ?+', '+ardata["violent"] +')':(ardata["againstPersons"] === 'Non-Violent') ? +', '+ ardata["nonviolent"]+')':""):
+                                    (ardata["crimetype"] === 'Crime Against Property')? ardata["crimetype"]+' ('+ardata["againstProperty"]+')':
+                                    (ardata["crimetype"] === 'Inchoate Crime')? ardata["crimetype"]+' ('+ardata["inchoateCrime"]+')':
+                                    (ardata["crimetype"] === 'Statutory Crime')? ardata["crimetype"]+' ('+ardata["statutoryCrime"]+')':""):
+                                    field.field.split('.')[1] == 'offensedate'? (ardata[field.field.split('.')[1]] |  dateFormat) :
+                                    field.field.split('.')[1] == 'cddate'? (ardata[field.field.split('.')[1]] |  dateFormat) :
+                                    field.field.split('.')[1] == 'incarcerationdate'? (ardata[field.field.split('.')[1]] |  dateFormat) :
+                                    field.field.split('.')[1] == 'esmtReleaseDate'? (ardata[field.field.split('.')[1]] |  dateFormat) :
+                                    field.field.split('.')[1] == 'probationdate'? (ardata[field.field.split('.')[1]] |  dateFormat) :
+                                    field.field.split('.')[1] == 'endOfPrbOrPrlDate'? (ardata[field.field.split('.')[1]] |  dateFormat) :
+                                    field.field.split('.')[1] == 'recentReturnDate'? (ardata[field.field.split('.')[1]] |  dateFormat) :
+                                    field.field.split('.')[1] == 'lastSuicideAttemptDate'? (ardata[field.field.split('.')[1]] |  dateFormat) :
+                                    field.displayText == 'Primary Phone' ? (ardata[field.field.split('.')[1]] |   phoneFilter: 'Primary') :
+                                    field.displayText == 'Secondary Phone' ? (ardata[field.field.split('.')[1]] |   phoneFilter: 'Secondary') :
+                                    (field.field.split('.')[0] == 'address' && field.field.split('.')[1] == 'address1')? ardata["address2"]? ardata["address1"] +', '+ ardata["address2"] : ardata["address1"]:
+                                    field.field.split('.')[0] == 'rnrAnalyses'? field.field.split('.')[1] == 'recidivism'? (ardata["recidivism"]["recidivismRate"]+'% ('+ardata["recidivism"]["recidivisamPeriod"]+')') : ardata[field.field.split('.')[1]].join(', '):
+                                    field.field.split('.')[1] == 'hasPromotionOrWage'? ardata[field.field.split('.')[1]] ? 'Yes' : 'No' :
+                                    ardata[field.field.split('.')[1]]
+                                    }}</p>
+                            </span>
+                    </span>
+                    <span ng-if="!isSubData" >
+                        {{field.field=='birthdate'?(customData[field.field] | dateFormat) : field.field=='firstname'?(customData[field.field] + ' '+customData["middlename"]+' '+customData["lastname"]) :
+                        field.field=='race'?(customData[field.field].raceDesc):field.field=='gender'?(customData[field.field].genderDesc):field.field=='maritalstatus'?(customData[field.field].mstatusDesc):
+                        field.field=='nativeLang'?(customData[field.field].nativeLangDesc): field.field == 'programname'? customData[field.field].programNameDesc :
+                        field.field == 'gdSource'? customData[field.field].gdSourceDesc :
+                        field.field == 'supplier'? customData[field.field].name :
+                        field.field == 'state'? customData[field.field].stateDesc :
+                        field.field == 'placementReason'? customData[field.field].rfPlacementDesc :
+                        field.field == 'initiativename'? customData[field.field].initiative : field.field == 'services'? (customData[field.field] | parseService) :
+                        field.field == 'classification'? customData[field.field].join(', ')  : field.field == 'isActive'? ((customData[field.field]==true)?'Active':'Inactive') :
+                        field.field == 'hasActiveMedicalInsurance'? ((customData[field.field]===true)?'Yes': (customData[field.field]===false) ? 'No' : ''): field.field=='startDate'?(customData[field.field] |  dateFormat) :
+                        field.field=='endDate'?(customData[field.field] |  dateFormat)  : field.field=='roles'?(customData[field.field].join(', ')) :
+                        field.field=='occurrence'?(customData[field.field].join(', ')) : field.field=='cost' ?('$'+customData[field.field]) : field.field=='additionalCostAmount' ?((customData[field.field]) ? ('$'+customData[field.field]):('$'+0)) :
+                        field.field=='programCost' ? (customData[field.field]|currency : '$' : 2) :
+                        field.field == 'underSupervision'?((customData[field.field] ? 'Yes': 'No') + (customData["participantOn"]? (',  ' +customData["participantOn"]) : '')) :
+                        field.field == 'insuranceCarrier'?(customData[field.field].insuranceCarrier) : field.field=='admitDate'?(customData[field.field] | dateFormat) :field.field=='dischargeDate'?(customData[field.field] |  dateFormat) :
+                        field.field =='region'? customData[field.field].regionDesc:
+                        field.field == 'hasContributions'? ((customData[field.field]===true)?'Yes': (customData[field.field]===false) ? 'No' : ''):
+                        field.field== 'netInvestment' ? (customData[field.field] | currencyFormat) :
+                        field.field== 'totalExpenses' ? (customData[field.field]|currency : '$' : 2) :
+                        field.field== 'totalInvestments' ? (customData[field.field]|currency : '$' : 2) :
+                        field.field== 'investmentByprgAsmnt' ? (customData[field.field]|currency : '$' : 2) :
+                        field.field== 'investmentBycaseMgmt' ? (customData[field.field]|currency : '$' : 2) :
+                        field.displayText == 'Primary Phone' ? (customData[field.field] |  phoneFilter: 'Primary') :
+                        field.displayText == 'Secondary Phone' ? (customData[field.field] |  phoneFilter: 'Secondary') : 
+                        field.field == 'haveFinancialOb'? ((customData[field.field]===true)?'Yes': (customData[field.field]===false) ? 'No' : ''):
+                        field.field == 'eligibleFS'? ((customData[field.field]===true)?'Yes': (customData[field.field]===false) ? 'No' : ''):
+                        field.field == 'receiveFS'? ((customData[field.field]===true)?'Yes': (customData[field.field]===false) ? 'No' : ''):
+                        field.field == 'promotionOrWage'? ((customData[field.field]===true)?'Yes': (customData[field.field]===false) ? 'No' : ''):
+                        field.field == 'hasLitigation'? ((customData[field.field]===true)?'Yes': (customData[field.field]===false) ? 'No' : ''):
+                        field.field == 'hasPromotionOrWage'? ((customData[field.field]===true)?'Yes': (customData[field.field]===false) ? 'No' : ''):
+                        field.field == 'haveLCDisability'? ((customData[field.field]===true)?'Yes': (customData[field.field]===false) ? 'No' : ''):
+                        field.field == 'isQualifyDC'? ((customData[field.field]===true)?'Yes': (customData[field.field]===false) ? 'No' : ''):
+                        field.field=='referralSource'?(customData[field.field].referralSourceName): field.field == 'programname'? customData[field.field].programNameDesc :
+                        field.field=='monthlyIncome' ? (customData[field.field]|currency : '$' : 2) :
+                        field.field=='childSupport' && customData["childSupport"] ?  customData["childSupport"] + ' (' +(customData["childSupportAmount"] ? (customData["childSupportAmount"]|currency : '$' : 2): '') +')'  :
+                        field.field=='financialObAmount' && customData["financialOb"] ?  customData["financialOb"] + ' (' +(customData["financialObAmount"] ? (customData["financialObAmount"]|currency : '$' : 2): '') +')'  :
+                        field.field == 'isASAM' ? ((customData[field.field]===true)?'Yes': (customData[field.field]===false) ? 'No' : ''):
+                        field.field == 'requiredDirectService'? customData[field.field].join(', '):
+                        field.field == 'requiredAssistance'? customData[field.field].join(', '):
+                        customData[field.field]}}
+                    </span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>

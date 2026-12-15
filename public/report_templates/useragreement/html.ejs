@@ -1,0 +1,906 @@
+<html>
+<head>
+    <style>
+             .bullet {
+                counter-reset: bullet;
+                counter-increment: ordem;
+                list-style-type: none;
+                }
+
+             .bullet li:before {
+               counter-increment: bullet;
+               content: counter(ordem)"." counter(bullet)" ";
+                 position: absolute;
+                     left: -50px;
+                     top: 0;
+                }
+
+             .bullet li  {
+                 position:relative;
+                 padding-bottom: 15px;
+                }
+
+             li {
+                padding-bottom: 15px;
+                }
+
+             li.stagesub::before {
+               counter-increment: none!important;
+               content: none!important;
+             }
+
+             li.stagesub {
+               list-style: lower-alpha;
+             }
+             li.roman::before {
+                counter-increment: none!important;
+                content: none!important;
+              }
+             li.roman {
+                list-style: lower-roman;
+              }
+             .alignleft {
+             	float: left;
+             }
+             .alignright {
+             	float: right;
+             }
+             body {text-align:justify;}
+    </style>
+
+</head>
+
+<body style='margin-top:10;margin-left:60;margin-right:60;margin-bottom:10;'>
+
+    <div id="pageHeader">
+        <img src="data:image/png;base64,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"
+        hspace=40>
+    </div>
+                        <center>
+                                  <h4>
+                                        <b>
+                                            Software as a Service Agreement
+                                        </b>
+                                  </h4>
+                        </center>
+
+            <b>Parties </b>
+                        <ol>
+                             <br>
+                            <li>ReEntry Software LLC, a company incorporated in North Carolina having its registered office at 560 E Chatham Street, Cary, NC 27511 USA (the <b> "Provider"</b>); and </li>
+
+                               <li><u><%= uAgData.organizationName%></u>, a company incorporated in  <u><%= uAgData.state%></u> having its registered office at
+                               <u><%= uAgData.address%><%= uAgData.zip%></u> (the<b> "Customer"</b>).
+                               </li>
+                        </ol>
+            <b>Agreement </b>
+            <ol><br>
+                <b><li> Definitions </li></b>
+
+                        <ol class="bullet">
+                            <li> Except to the extent expressly provided otherwise, in this Agreement: </li>
+                                <p>
+                                    "<b>Account</b>" means an account enabling a person to access and use the Hosted Services, to include both administrator and user accounts;
+                                </p>
+
+                                <p>
+                                    "<b>Agreement</b>" means this agreement including any Schedules, and any amendments to this Agreement from time to time;
+                                </p>
+
+                                <p>
+                                    "<b>Business Day</b>" means any weekday other than a public holiday in the State of Northern Carolina, USA;
+                                </p>
+                                <p>
+                                    "<b>Business Hours</b>" means the hours of 09:00 to 17:00 EST on a Business Day;
+                                </p>
+                                <p>
+                                 "<b>Charges</b>" means the following amounts:
+                                </p>
+                                        <ol>
+                                                       <li class="stagesub"> the amounts specified in Part 2 of Schedule 1; </li>
+                                                       <li class="stagesub"> such amounts as may be agreed in writing by the parties from time to time; and </li>
+                                                       <li class="stagesub"> amounts calculated by multiplying the Provider's (standard time-based charging rates as notified by the Provider to the Customer before the date of this Agreement) by the time spent by the Provider's personnel performing [the Support Services] rounded down by the Provider to the nearest 15 minutes; </li>
+                                        </ol>
+                                <p>
+                                    "<b>Customer Confidential Information</b>" means:
+                                </p>
+
+                                       <ol>
+                                                <li class="stagesub">all information disclosed by or on behalf of the Customer to the Provider at any time before the termination of this Agreement, whether disclosed in writing, orally or otherwise at the time of disclosure; </li>
+                                                <ol>
+                                                <li class="roman"> was marked as "confidential"; or </li>
+                                                <li class="roman"> should have been reasonably understood by the Provider to be confidential; </li>
+                                                </ol>
+                                                <li class="stagesub"> customer data </li>
+                                       </ol>
+
+                                <p>
+                                    "<b>Customer Data</b>" means all data, works and materials: uploaded to or stored on the Platform by the Customer; transmitted by the Platform at the instigation of the Customer; supplied by the Customer to the Provider for uploading to, transmission by or storage on the Platform; or generated by the Platform as a result of the use of the Hosted Services by the Customer;
+                                </p>
+                                <p>
+                                    "<b>Documentation</b>" means the documentation for the Hosted Services produced by the Provider and delivered or made available by the Provider to the Customer;
+                                </p>
+                                <p>
+                                    "<b>Effective Date</b>" means the date of execution of this Agreement;
+                                </p>
+                                <p>
+                                    "<b>Force Majeure Event</b>" means an event, or a series of related events, that is outside the reasonable control of the party affected including failures of the internet or any public telecommunications network, hacker attacks, denial of service attacks, virus or other malicious software attacks or infections, power failures, industrial disputes affecting any third party, changes to the law, disasters, explosions, fires, floods, riots, terrorist attacks and wars;
+                                </p>
+                                <p>
+                                    "<b>Hosted Services</b>" means Reentry Case Management Software as specified in the Hosted Services Specification, which will be made available by the Provider to the Customer as a service via the internet in accordance with this Agreement;
+                                </p>
+                                <p>
+                                    "<b>Hosted Services Defect</b>" means a defect, error or bug in the Platform having a material adverse effect on the appearance, operation, functionality or performance of the Hosted Services, but excluding any defect, error or bug caused by or arising as a result of:
+                                </p>
+                                        <ol>
+                                            <li class="stagesub">
+                                                all acts or omission of the Customer or any person authorized by the Customer to use the
+                                                Platform or Hosted Services;
+                                            </li>
+                                            <li class="stagesub">
+                                                any use of the Platform or Hosted Services contrary to the Documentation, whether by the
+                                                Customer or by any person authorized by the Customer;
+                                            </li>
+                                            <li class="stagesub">
+                                                a failure of the Customer to perform or observe any of its obligations in this Agreement;
+                                                and/or
+                                            </li>
+                                            <li class="stagesub">
+                                                any incompatibility between the Platform or Hosted Services and any other system, network, application, program, hardware or software not specified as compatible in the Hosted Services Specification;
+                                            </li>
+                                        </ol>
+                                <p>
+                                    "<b>Hosted Services Specification</b>" means the specification for the Platform and Hosted Services set out in Part 1 of Schedule 1 (Hosted Services particulars) and in the Documentation;
+                                </p>
+                                <p>
+                                    "<b>Intellectual Property Rights</b>" means all intellectual property rights wherever in the world, whether registered or unregistered, including any application or right of application for such rights (and these "intellectual property rights" include copyright and related rights, database rights, confidential information, trade secrets, know-how, business names, trade names, trademarks, service marks, passing off rights, unfair competition rights, patents, petty patents, utility models, semi-conductor topography rights and rights in designs);
+                                </p>
+                                <p>
+                                    "<b>Maintenance Services</b>" means the general maintenance of the Platform and Hosted Services, and the application of Updates and Upgrades;
+                                </p>
+
+                                <p>
+                                    "<b>Permitted Purpose</b>" means the use of confidential information as required for discussion and development purposes for the software application.
+                                </p>
+                                <p>
+                                    "<b>Platform</b>" means the platform managed by the Provider and used by the Provider to provide the Hosted Services, including the application and database software for the Hosted Services, the system and server software used to provide the Hosted Services, and the computer hardware on which that application, database, system and server software is installed;
+                                </p>
+                                <p>
+                                    "<b>Schedule</b>" means any schedule attached to the main body of this Agreement;
+                                </p>
+                                <p>
+                                    "<b>Services</b>" means any services that the Provider provides to the Customer, or has an obligation to provide to the Customer, under this Agreement;
+                                </p>
+                                <p>
+                                    "<b>Support Services</b>" means support in relation to the use of, and the identification and resolution of errors in, the Hosted Services, but shall not include the provision of training services;
+                                </p>
+                                <p>
+                                    "<b>Supported Web Browser</b>" means the current release from time to time of Microsoft Internet Explorer, Mozilla Firefox, Google Chrome or Apple Safari, or any other web browser that the Provider agrees in writing shall be supported;
+                                </p>
+                                <p>
+                                    "<b>Term</b>" means the term of this Agreement, commencing in accordance with Clause 2.1 and ending in accordance with Clause 2.2;
+                                </p>
+                                <p>
+                                    "<b>Update</b>" means a hotfix, patch or minor version update to any problematic Platform software;
+                                </p>
+                                <p>
+                                    "<b>Upgrade</b>" means a major version upgrade of any Platform software that adds significant or completely new changes to the program.
+                                </p>
+                         </ol>
+
+                <b><li>
+                    Term
+                </li></b>
+
+                          <ol class="bullet">
+                            <li>
+                            This Agreement shall come into force upon the date the Customer enrolls in the service or authorizes the Provider to do so on their behalf.
+                            </li>
+                            <li>
+                            This Agreement shall continue in force until terminated by either the Provider or Customer, at the beginning of which this Agreement shall terminate automatically, and subject to termination in accordance with Clause 17.
+                            </li>
+                          </ol>
+                <b><li>
+                    Hosted Services
+                </li></b>
+                           <ol class="bullet">
+                                <li>
+                                    The Provider shall create an Account for the Customer and shall provide to the Customer login details for that Account on or promptly following the Effective Date.
+                                </li>
+                                <li>
+                                    The Provider hereby grants to the Customer access to the Hosted Services by means of a
+                                    Supported Web Browser for the internal business purposes of the Customer during the Term.
+                                </li>
+                                <li>
+                                     The access granted by the Provider to the Customer under Clause 3.2 may only be used by officers, employees, agents and subcontractors of the Customer.
+                                </li>
+                                <li>
+                                     Except to the extent expressly permitted in this Agreement or required by law on a non-excludable basis, the access granted by the Provider to the Customer under Clause 3.2 is subject to the following prohibitions:
+                                </li>
+                                <ol>
+                                        <li class="stagesub">
+                                             the Customer must not permit any unauthorized person to access or use the Hosted
+                                             Services;
+                                        </li>
+                                        <li class="stagesub">
+                                             the Customer must not use the Hosted Services to provide services to third parties;
+                                        </li>
+                                        <li class="stagesub">
+                                            the Customer must not republish or redistribute any content or material from the Hosted
+                                            Services;
+                                        </li>
+                                </ol>
+                                <li>
+                                      The Customer shall use reasonable endeavors, including reasonable security measures relating to Account access details, to ensure that no unauthorized person may gain access to the Hosted Services using the Account.
+                                </li>
+                                <li>
+                                      The Provider shall use reasonable endeavors to maintain the availability of the Hosted Services to the Customer at the gateway between the public internet and the network of the hosting services provider for the Hosted Services, but does not guarantee 100% availability.
+                                </li>
+                                <li>
+                                       For the avoidance of doubt, downtime caused directly or indirectly by any of the following shall not be considered a breach of this Agreement:
+                                </li>
+                                        <ol>
+                                            <li class="stagesub">
+                                                a Force Majeure Event;
+                                            </li>
+                                            <li class="stagesub">
+                                                a fault or failure of the internet or any public telecommunications network;
+                                            </li>
+                                            <li class="stagesub">
+                                                a fault or failure of the Customer's computer systems or networks;
+                                             </li>
+                                              <li class="stagesub">
+                                                any breach by the Customer of this Agreement; or
+                                              </li>
+                                              <li class="stagesub">
+                                                scheduled maintenance carried out in accordance with this Agreement.
+                                              </li>
+                                        </ol>
+                                <li>
+                                    The Customer must not use the Hosted Services in any way that causes, or may cause, damage to the Hosted Services or Platform or impairment of the availability or accessibility of the Hosted Services.
+                                </li>
+                                <li>
+                                    The Customer must not use the Hosted Services:
+                                </li>
+                                        <ol>
+                                            <li class="stagesub">in any way that is unlawful, illegal, fraudulent or harmful; or </li>
+                                            <li class="stagesub">in connection with any unlawful, illegal, fraudulent or harmful purpose or activity.</li>
+                                        </ol>
+                                <li> For the avoidance of doubt, the Customer has no right to access the software code (including object code, intermediate code and source code) of the Platform, either during or after the Term.
+                                </li>
+                           </ol>
+
+                <b>
+                <li>
+                   Maintenance Services
+                </li>
+                </b>
+
+                           <ol class="bullet">
+                               <li>
+                                    The Provider shall provide the Maintenance Services to the Customer during the Term.
+                               </li>
+                               <li>
+                                    The Provider shall where practicable give to the Customer at least 5 Business Days' prior written notice of scheduled Maintenance Services that are likely to affect the availability of the Hosted Services or are likely to have a material negative impact upon the Hosted Services, without prejudice to the Provider's other notice obligations under this main body of this Agreement.
+                               </li>
+                               <li>
+                               The Provider shall give to the Customer at least 5 Business Days' prior written notice of the application of an Upgrade to the Platform.
+                               </li>
+                               <li>
+                               The Provider shall give to the Customer written notice of the application of any security Update to the Platform and at least 5 Business Days' prior written notice of the application of any non-security Update to the Platform.
+                               </li>
+                               <li>
+                               The Provider shall provide the Maintenance Services in accordance with the standards of skill and care reasonably expected from a leading service provider in the Provider's industry.
+                               </li>
+                           </ol>
+
+                <b><li>
+                  Support Services
+                </li>
+                </b>
+
+                            <ol class="bullet">
+                                <li>
+                                    The Provider shall provide Support Services to the Customer during the Term.
+                                </li>
+                                <li>
+                                   The Provider shall make available to the Customer a helpdesk in accordance with the provisions of the main body of this Agreement.
+                                </li>
+                                <li>
+                                   The Provider shall provide the Support Services in accordance with the standards of skill and care reasonably expected from a leading service provider in the Provider's industry.
+                                </li>
+                                <li>
+                                    The Customer may use the helpdesk for the purposes of requesting and, where applicable, receiving the Support Services; and the Customer must not use the helpdesk for any other purpose.
+                                </li>
+                                <li>
+                                The Provider shall respond promptly to all requests for Support Services made by the Customer through the helpdesk.
+                                </li>
+
+                            </ol>
+                <b><li>
+                    Customer Data
+                </li></b>
+                            <ol class="bullet">
+                                <li>
+                                    The Customer hereby grants to the Provider a non-exclusive license to copy, reproduce, store, distribute, publish, export, adapt, edit and translate the Customer Data to the extent reasonably required for the performance of the Provider's obligations and the exercise of the Provider's rights under this Agreement, together with the right to sub-license these rights to its hosting, connectivity and telecommunications service providers to the extent reasonably required for the performance of the Provider's obligations and the exercise of the Provider's rights under this Agreement.
+                                </li>
+                                <li>
+                                    The Customer warrants to the Provider that the Customer Data when used by the Provider in accordance with this Agreement will not infringe the Intellectual Property Rights or other legal rights of any person, and will not breach the provisions of any law, statute or regulation, in any jurisdiction and under any applicable law.
+                                </li>
+                                <li>
+                                    The Provider shall create a back-up copy of the Customer Data at least daily and shall ensure that each such copy is sufficient to enable the Provider to restore the Hosted Services to the state they were in at the time the back-up was taken, and shall retain and securely store each such copy for a minimum period of 30 days.
+                                </li>
+
+                                <li>
+                                    Within the period of 2 Business Days following receipt of a written request from the Customer, the Provider shall use all reasonable endeavors to restore to the Platform the Customer Data stored in any back-up copy created and stored by the Provider in accordance with Clause 6.3. The Customer acknowledges that this process will overwrite the Customer Data stored on the Platform prior to the restoration.
+                                </li>
+                            </ol>
+
+                <b><li>
+                    No assignment of Intellectual Property Rights
+                </li></b>
+                            <ol class="bullet">
+                                <li>
+                                    Nothing in this Agreement shall operate to assign or transfer any Intellectual Property Rights from the Provider to the Customer or from the Customer to the Provider.
+                                </li>
+                            </ol>
+                <b><li>
+                    Charges
+                </li></b>
+                            <ol class="bullet">
+                               <li>
+                                    The Customer shall pay the Charges to the Provider in accordance with this Agreement.
+                               </li>
+                               <li>
+                                    If the Charges are based in whole or part upon the time spent by the Provider performing the Services, the Provider must obtain the Customer's written consent before performing Services that result in any estimate of time-based Charges given to the Customer being exceeded or any budget for time-based Charges agreed by the parties being exceeded; and unless the Customer agrees otherwise in writing, the Customer shall not be liable to pay to the Provider any Charges in respect of Services performed in breach of this Clause 8.2.
+                               </li>
+                               <li>
+                                    All amounts stated in or in relation to this Agreement are, unless the context requires otherwise, exclusive of any applicable value added taxes, which will be added to those amounts and payable by the Customer to the Provider.
+                               </li>
+
+                               <li>
+                                    The Provider may elect to vary any element of the Charges by giving to the Customer not less than
+                                    30 days' written notice of the variation expiring on any anniversary of the date of execution of this Agreement, providing that no such variation shall result in an aggregate percentage increase in the relevant element of the Charges during the Term that exceeds 5%.
+                               </li>
+                            </ol>
+                <b><li>
+                    Payments, Termination and Suspension
+                </li></b>
+                            <ol class="bullet">
+                                <li>
+                                    The Provider shall issue invoices for all Charges including subscription fees, from time to time during the Term.
+                                </li>
+                                <li>
+                                    The Customer must keep a credit card on file with the Provider during the Term of this agreement, in order that all payments will be processed through the card. All payment details are notified by the Provider to the Customer from time to time.
+                                </li>
+                                <li>
+                                    If the Customer does not pay any amount properly due to the Provider under this Agreement, the
+                                    Provider shall issue a late payment reminder to the Customer;
+                                </li>
+                                <li>
+                                    If non-payment of the overdue account continues for a period of 10 days the account may be suspended until payment is received;
+                                </li>
+                                <li>
+                                    If nonpayment of outstanding Charges continues under the suspension for over 60 days, the account will be terminated.
+                                </li>
+                                <li>
+                                    If termination occurs, and the Client does not apply for a new service, all data will be lost.
+                                </li>
+                            </ol>
+
+                <b><li>
+                     Provider's confidentiality obligations
+                </li></b>
+
+                             <ol class="bullet">
+                                <li>
+                                    The Provider must:
+                                </li>
+
+                                <ol>
+                                         <li class="stagesub">
+                                                keep the Customer Confidential Information strictly confidential;
+                                         </li>
+                                         <li class="stagesub">
+                                                not disclose the Customer Confidential Information to any person without the Customer's prior written consent, and then only under conditions of confidentiality approved in writing by the Customer;
+                                         </li>
+                                         <li class="stagesub">
+                                                use the same degree of care to protect the confidentiality of the Customer Confidential Information as the Provider uses to protect the Provider's own confidential information of a similar nature, being at least a reasonable degree of care;
+                                         </li>
+                                         <li class="stagesub">
+                                                act in good faith at all times in relation to the Customer Confidential Information; and
+                                         </li>
+                                         <li class="stagesub">
+                                                not use any of the Customer Confidential Information for any purpose other than the
+                                                Permitted Purpose.
+                                         </li>
+                                </ol>
+                                         <li>
+                                                 Notwithstanding Clause 10.1, the Provider may disclose the Customer Confidential Information to the Provider's officers, employees, professional advisers, insurers, agents and subcontractors who have a need to access the Customer Confidential Information for the performance of their work
+                                                 with respect to the Permitted Purpose and who are bound by a written agreement or professional obligation to protect the confidentiality of the Customer Confidential Information.
+                                         </li>
+
+                                         <li>
+                                                This Clause 10 imposes no obligations upon the Provider with respect to Customer Confidential
+                                                Information that:
+                                         </li>
+                                <ol>
+                                      <li class="stagesub">
+                                            is known to the Provider before disclosure under this Agreement and is not subject to any other obligation of confidentiality;
+                                      </li>
+                                      <li class="stagesub">
+                                            is or becomes publicly known through no act or default of the Provider; or
+                                      </li>
+                                      <li class="stagesub">
+                                            is obtained by the Provider from a third party in circumstances where the Provider has no reason to believe that there has been a breach of an obligation of confidentiality.
+                                      </li>
+                                </ol>
+                                        <li>
+                                            The restrictions in this Clause 10 do not apply to the extent that any Customer Confidential Information is required to be disclosed by any law or regulation, by any judicial or governmental order or request, or pursuant to disclosure requirements relating to the listing of the stock of the Provider on any recognized stock exchange.
+                                        </li>
+
+                                        <li>
+                                            The provisions of this Clause 10 shall continue in force for a period of 5 years following the termination of this Agreement, at the end of which period they will cease to have effect.
+                                        </li>
+                             </ol>
+
+                <b><li>
+                       Data protection
+                </li></b>
+                             <ol class="bullet">
+                                   <li>
+                                     The Customer warrants to the Provider that it has the legal right to disclose all Personal Data that it does in fact disclose to the Provider under or in connection with this Agreement, and that the processing of that Personal Data by the Provider for the Permitted Purpose in accordance with this Agreement will not breach any applicable data protection or data privacy laws
+                                   </li>
+                                    <li>
+                                    To the extent that the Provider processes Personal Data disclosed by the Customer, the Provider warrants that:
+                                   </li>
+                                   <ol>
+
+                                        <li class="stagesub">
+                                           it will act only on instructions from the Customer in relation to the processing of that
+                                           Personal Data;
+                                        </li>
+                                        <li class="stagesub">
+                                            it has in place appropriate security measures (both technical and organizational) against unlawful or unauthorized processing of that Personal Data and against loss or corruption of that Personal Data; and
+                                        </li>
+                                        <li class="stagesub">
+                                            it will not transfer or permit the transfer of that Personal Data outside the United States of
+                                            America without the prior written consent of the Customer.
+                                        </li>
+                                   </ol>
+                             </ol>
+
+                    <b><li>
+                        Warranties
+                    </li></b>
+                             <ol class="bullet">
+                                    <li>
+                                    The Provider warrants to the Customer that:
+                                    </li>
+                                <ol>
+                                    <li class="stagesub">
+                                    the Provider has the legal right and authority to enter into this Agreement and to perform its obligations under this Agreement;
+                                    </li>
+                                    <li class="stagesub">
+                                    the Provider will comply with all applicable legal and regulatory requirements applying to the exercise of the Provider's rights and the fulfilment of the Provider's obligations under this Agreement; and
+                                    </li>
+                                    <li class="stagesub">
+                                    the Provider has access to all necessary know-how, expertise and experience to perform its obligations under this Agreement.
+                                    </li>
+                                </ol>
+
+                                    <li>
+                                        The Provider warrants to the Customer that:
+                                    </li>
+                                <ol>
+                                        <li class="stagesub">
+                                            the Platform and Hosted Services will conform in all material respects with the Hosted
+                                            Services Specification.
+                                        </li>
+                                        <li class="stagesub">
+                                            the Platform will be free from viruses, worms, Trojan horses, ransomware, spyware, adware and other malicious software programs; and
+                                        </li>
+                                        <li class="stagesub">
+                                            the Platform will incorporate security features reflecting the requirements of good industry practice.
+                                        </li>
+                                </ol>
+                                        <li>
+                                            The Provider warrants to the Customer that the Hosted Services, when used by the Customer in accordance with this Agreement, will not breach laws, statutes or regulations applicable under Federal law.
+                                        </li>
+                                        <li>
+                                            The Provider warrants to the Customer that the Hosted Services, when used by the Customer in accordance with this Agreement, will not infringe the Intellectual Property Rights of any person in any jurisdiction and under any applicable law.
+                                        </li>
+                                        <li>
+                                            If the Provider reasonably determines, or any third party alleges, that the use of the Hosted Services by the Customer in accordance with this Agreement infringes any person's Intellectual Property Rights, the Provider may at its own cost and expense:
+                                        </li>
+
+
+                                <ol>
+                                            <li class="stagesub">
+                                                modify the Hosted Services in such a way that they no longer infringe the relevant
+                                                Intellectual Property Rights; or
+                                            </li>
+                                            <li class="stagesub">
+                                                procure for the Customer the right to use the Hosted Services in accordance with this
+                                                Agreement.
+                                            </li>
+                                </ol>
+
+                                        <li>
+                                            The Customer warrants to the Provider that it has the legal right and authority to enter into this
+                                            Agreement and to perform its obligations under this Agreement.
+                                        </li>
+                                        <li>
+                                            All of the parties' warranties and representations in respect of the subject matter of this Agreement are expressly set out in this Agreement. To the maximum extent permitted by applicable law, no other warranties or representations concerning the subject matter of this Agreement will be implied into this Agreement or any related contract.
+                                        </li>
+                             </ol>
+                   <b>  <li>
+                        Acknowledgements and warranty limitations
+                        </li>
+                   </b>
+                    <ol class="bullet">
+                        <li>
+                            The Customer acknowledges that complex software is never wholly free from defects, errors and bugs; and subject to the other provisions of this Agreement, the Provider gives no warranty or representation that the Hosted Services will be wholly free from defects, errors and bugs.
+                        </li>
+                        <li>
+                            The Customer acknowledges that complex software is never entirely free from security vulnerabilities; and subject to the other provisions of this Agreement, the Provider gives no warranty or representation that the Hosted Services will be entirely secure.
+                        </li>
+                        <li>
+                            The Customer acknowledges that the Hosted Services are designed to be compatible only with that software and those systems specified as compatible in the Hosted Services Specification; and the Provider does not warrant or represent that the Hosted Services will be compatible with any other software or systems.
+                        </li>
+                        <li>
+                            The Customer acknowledges that the Provider will not provide any legal, financial, accountancy or taxation advice under this Agreement or in relation to the Hosted Services; and, except to the extent expressly provided otherwise in this Agreement, the Provider does not warrant or represent that the Hosted Services or the use of the Hosted Services by the Customer will not give rise to any legal liability on the part of the Customer or any other person.
+                        </li>
+                    </ol>
+
+                   <b>  <li>
+                            Limitations and exclusions of liability
+                         </li>
+                   </b>
+                    <ol class="bullet">
+                        <li>
+                        Nothing in this Agreement will:
+                        </li>
+                            <ol>
+                                <li class="stagesub">
+                                    limit or exclude any liability for death or personal injury resulting from negligence;
+                                </li>
+                                 <li class="stagesub">
+                                    limit or exclude any liability for fraud or fraudulent misrepresentation;
+                                 </li>
+                                 <li class="stagesub">
+                                    limit any liabilities in any way that is not permitted under applicable law; or
+                                 </li>
+                                 <li class="stagesub">
+                                    exclude any liabilities that may not be excluded under applicable law.
+                                 </li>
+                            </ol>
+                            <li>
+                                The limitations and exclusions of liability set out in this Clause 14 and elsewhere in this
+                                Agreement:
+                            </li>
+                            <ol>
+                                <li class="stagesub">
+                                    are subject to Clause 14.1; and
+                                </li>
+                                <li class="stagesub">
+                                    govern all liabilities arising under this Agreement or relating to the subject matter of this Agreement, including liabilities arising in contract, in tort (including negligence) and for breach of statutory duty, except to the extent expressly provided otherwise in this Agreement.
+                                </li>
+                            </ol>
+
+                                <li>
+                                    Neither party shall be liable to the other party in respect of any losses arising out of a Force
+                                    Majeure Event.
+                                </li>
+                                <li>
+                                    Neither party shall be liable to the other party in respect of any loss of profits or anticipated savings.
+                                </li>
+                                <li>
+                                    Neither party shall be liable to the other party in respect of any loss of revenue or income.
+                                </li>
+                                <li>
+                                    Neither party shall be liable to the other party in respect of any loss of use or production.
+                                </li>
+                                <li>
+                                    Neither party shall be liable to the other party in respect of any loss of business, contracts or opportunities.
+                                </li>
+                                <li>
+                                    Neither party shall be liable to the other party in respect of any loss or corruption of any data, database or software; providing that this Clause 14.8 shall not protect the Provider unless the Provider has fully complied with its obligations under Clause 6.3 and Clause 6.4.
+                                </li>
+                                <li>
+                                    Neither party shall be liable to the other party in respect of any special, indirect or consequential loss or damage.
+                                </li>
+                                <li>
+                                    The liability of each party to the other party under this Agreement in respect of any event or series of related events shall not exceed the greater of:
+                                </li>
+                            <ol>
+                                <li class="stagesub">
+                                    $15,000; and
+                                </li>
+                                <li class="stagesub">
+                                    the total amount paid and payable by the Customer to the Provider under this Agreement in the 12 month period preceding the commencement of the event or events.
+                                </li>
+                            </ol>
+                                <li>
+                                    The aggregate liability of each party to the other party under this Agreement shall not exceed the greater of:
+                                </li>
+                            <ol>
+                               <li class="stagesub">
+                                      $15,000; and
+                               </li>
+                               <li class="stagesub">
+                                  the total amount paid and payable by the Customer to the Provider under this Agreement.
+                               </li>
+                            </ol>
+                    </ol>
+
+                     <b>  <li>
+                            Force Majeure Event
+                          </li>
+                     </b>
+
+                      <ol class="bullet">
+                                    <li>
+                                        If a Force Majeure Event gives rise to a failure or delay in either party performing any obligation under this Agreement (other than any obligation to make a payment), that obligation will be suspended for the duration of the Force Majeure Event.
+                                    </li>
+                                    <li>
+                                        A party that becomes aware of a Force Majeure Event which gives rise to, or which is likely to give rise to, any failure or delay in that party performing any obligation under this Agreement, must:
+                                    </li>
+                            <ol>
+                               <li class="stagesub">
+                                        promptly notify the other; and
+                               </li>
+                               <li class="stagesub">
+                                        inform the other of the period for which it is estimated that such failure or delay will continue.
+                               </li>
+                            </ol>
+                                    <li>
+                                    A party whose performance of its obligations under this Agreement is affected by a Force  Majeure
+                                    Event must take reasonable steps to mitigate the effects of the Force Majeure Event.
+                                    </li>
+                                    <li>
+                                    The Customer has no entitlement and the Provider has no liability for:
+                                    </li>
+                            <ol>
+                               <li class="stagesub">
+                                       any costs, losses, expenses, damages or the payment of any part of the contract price during an event of force majeure;
+                               </li>
+                               <li class="stagesub">
+                                        any delay costs in any way incurred by the Customer due to an event of force majeure.
+                               </li>
+                            </ol>
+                      </ol>
+                      <b>  <li>
+                            Termination
+                          </li>
+                     </b>
+                     <ol class="bullet">
+                            <li>
+                                Either party may terminate this Agreement by giving to the other party at least 30 days' written notice of termination.
+                            </li>
+                            <li>
+                                Either party may terminate this Agreement immediately by giving written notice of termination to the other party if the other party commits a material breach of this Agreement.
+                            </li>
+                            <li>
+                                Either party may terminate this Agreement immediately by giving written notice of termination to the other party if:
+                            </li>
+                            <ol>
+                               <li class="stagesub">
+                                the other party:
+                               </li>
+                               <ol>
+                                   <li class="roman">
+                                    is dissolved;
+                                   </li>
+                                   <li class="roman">
+                                   ceases to conduct all or substantially all of its business;
+                                   </li>
+                                   <li class="roman">
+                                    is or becomes unable to pay its debts as they fall due;
+                                   </li>
+                                   <li class="roman">
+                                   convenes a meeting or makes or proposes to make any arrangement or composition with its creditors;
+                                   </li>
+                               </ol>
+                               <li class="stagesub">
+                                    an administrator, administrative receiver, liquidator, receiver, trustee, manager or similar is appointed over any of the assets of the other party
+                               </li>
+                               <li class="stagesub">
+                                    an order is made for the winding up of the other party, or the other party passes a resolution for its winding up (other than for the purpose of a solvent company reorganization where the resulting entity will assume all the obligations of the other party under this Agreement); or
+                               </li>
+                               <li class="stagesub">
+                                    if that other party is an individual:
+                               </li>
+                                <ol>
+                                   <li class="roman">
+                                        that other party dies;
+                                   </li>
+                                   <li class="roman">
+                                        as a result of illness or incapacity, that other party becomes incapable of managing his or her own affairs; or
+                                    </li>
+                                   <li class="roman">
+                                        that other party is the subject of a bankruptcy petition or order.
+                                   </li>
+                                </ol>
+                            </ol>
+                     </ol>
+                            <b>  <li>
+                                    Effects of termination
+                                  </li>
+                             </b>
+                     <ol class="bullet">
+                        <li>
+                            Upon the termination of this Agreement, all of the provisions of this Agreement shall cease to have effect, save that the following provisions of this Agreement shall survive and continue to have
+                            effect (in accordance with their express terms: Clauses 1, 8, 9.2, 9.4, 10, 14, 17, 20 and 21.
+                        </li>
+                        <li>
+                            Except to the extent that this Agreement expressly provides otherwise, the termination of this
+                            Agreement shall not affect the accrued rights of either party.
+                        </li>
+                        <li>
+                            Within 30 days following the termination of this Agreement for any reason:
+                        </li>
+                        <ol>
+                            <li class="stagesub">
+                                the Customer must pay to the Provider any Charges in respect of Services provided to the
+                                Customer before the termination of this Agreement; and
+                            </li>
+                             <li class="stagesub">
+                                <p>the Provider must refund to the Customer any Charges paid by the Customer to the Provider in respect of Services that were to be provided to the Customer after the termination of this Agreement without prejudice to the parties' other legal rights.</p>
+                             </li>
+                        </ol>
+                     </ol>
+
+                             <b>  <li>
+                                    Notices
+                                  </li>
+                             </b>
+                     <ol class="bullet">
+                            <li>
+                            Any notice from one party to the other party under this Agreement must be given in writing by one of the following methods using the relevant contact details set out in Clause 18.2 and Part 3 of Schedule 1 (Hosted Services particulars):
+                            </li>
+                         <ol>
+                            <li class="stagesub">
+                                delivered personally or sent by courier, in which case the notice shall be deemed to be received upon delivery; or
+                            </li>
+                            <li class="stagesub">
+                                sent by recorded signed-for post, in which case the notice shall be deemed to be received 2 Business Days following posting,
+                                providing that, if the stated time of deemed receipt is not within Business Hours, then the time of deemed receipt shall be when Business Hours next begin after the stated time.
+                            </li>
+                        </ol>
+                            <li>
+                            The Provider's contact details for notices under this Clause 18 are as follows: 560 Chatham Street, Cary, North Carolina, 27511 USA
+                            </li>
+                            <li>
+                            The addressee and contact details set out in Clause 18.2 and Part 3 of Schedule 1 (Hosted Services particulars) may be updated from time to time by a party giving written notice of the update to the other party in accordance with this Clause 18.
+                            </li>
+                     </ol>
+                             <b>  <li>
+                                    General
+                                  </li>
+                             </b>
+
+                     <ol class="bullet">
+                            <li>
+                                No breach of any provision of this Agreement shall be waived except with the express written consent of the party not in breach.
+                            </li>
+                            <li>
+                                If any provision of this Agreement is determined by any court or other competent authority to be unlawful and/or unenforceable, the other provisions of this Agreement will continue in effect. If any unlawful and/or unenforceable provision would be lawful or enforceable if part of it were deleted, that part will be deemed to be deleted, and the rest of the provision will continue in effect (unless that would contradict the clear intention of the parties, in which case the entirety of the relevant provision will be deemed to be deleted).
+                            </li>
+                            <li>
+                                This Agreement may not be varied except by a written document signed by or on behalf of each of the parties.
+                            </li>
+                            <li>
+                                Neither party may without the prior written consent of the other party assign, transfer, charge, license or otherwise deal in or dispose of any contractual rights or obligations under this Agreement.
+                            </li>
+                            <li>
+                                This Agreement is made for the benefit of the parties, and is not intended to benefit any third party or be enforceable by any third party. The rights of the parties to terminate, rescind, or agree any amendment, waiver, variation or settlement under or relating to this Agreement is not subject to the consent of any third party.
+                            </li>
+                            <li>
+                                This Agreement shall constitute the entire agreement between the parties in relation to the subject matter of this Agreement, and shall supersede all previous agreements, arrangements and understandings between the parties in respect of that subject matter.
+                            </li>
+                            <li>
+                                This Agreement shall be governed by and construed in accordance with the laws of North
+                                Carolina, United States of America.
+                            </li>
+                            <li>
+                                The courts of North Carolina, United States of America, shall have exclusive jurisdiction to adjudicate any dispute arising under or in connection with this Agreement.
+                            </li>
+                     </ol>
+
+                             <b>  <li>
+                                    Interpretation
+                                  </li>
+                             </b>
+                            <ol class="bullet">
+                                <li>
+                                    In this Agreement, a reference to a statute or statutory provision includes a reference to:
+                                </li>
+                                <ol>
+                                   <li class="stagesub">
+                                   that statute or statutory provision as modified, consolidated and/or re-enacted from time to time; and
+                                   </li>
+                                   <li class="stagesub">
+                                   any subordinate legislation made under that statute or statutory provision.
+                                   </li>
+                                </ol>
+                                <li>
+                                    The Clause headings do not affect the interpretation of this Agreement.
+                                </li>
+                                <li>
+                                    In this Agreement, general words shall not be given a restrictive interpretation by reason of being preceded or followed by words indicating a particular class of acts, matters or things.
+                                </li>
+                                </ol>
+            </ol>
+
+            <b><p> Execution </p> </b>
+            <p> The parties have indicated their acceptance of this Agreement upon execution of Customer’s account being established and the terms being accepted.
+            </p>
+            <p style="page-break-before: always" > </p>
+
+           <b> <h4> REENTRY SOFTWARE LLC: </h4> </b>
+           <div>
+           <i class="alignleft" >(E-signed and accepted)</i><br>
+            <p class="alignleft" > _______________________________ </p> <p class="alignright">  Date: <u><%=uAgData.signUpDate%></u> </p>
+            </div>
+            <div style="clear: both;"></div>
+            <b>Shelly Smith</b>
+            <p>Duly authorized for and on behalf of the Provider </p>
+
+            <br>
+            <br>
+            <br>
+            <b><h4>  <%=uAgData.organizationName%>: </h4> </b>
+            <div>
+            <i class="alignleft" >(E-signed and accepted)</i><br>
+            <p class="alignleft" > ________________________________</p> <p class="alignright">   Date: <u><%=uAgData.signUpDate%></u> </p>
+            </div>
+            <div style="clear: both;"></div>
+            <b> <%=uAgData.userName%> </b>
+            <p>Duly authorized for and on behalf of the Customer
+            </p>
+            <p style="page-break-before: always" > </p>
+           <h3> <b> Schedule 1 (Hosted Services) </b> </h3>  </b>
+            <br>
+            <h5>  <b>  Part 1: Specification of Hosted Services </b></h5>
+            <h5> <b> Software as a Service Case Management Solution (www.reentrysoftware.com) </b></h5>
+            <p>
+            This specialized software manages the data collection and case management process online through 200 individual screens that offer a secure, user friendly web interface, collecting detailed information on clients and their progress step by step. The program produces customized data reports that provide accurate feedback as to the effectiveness and success of the customer’s program, for both the individual and the customer.
+            </p>
+                <h5><b>Multitenant</b> </h5>
+            <p>
+                Our solution can support multiple clients and multiple users. This is possible due to the technology used to build the software that utilizes partitioned resource sharing capabilities (Infrastructure as a Service). Using the same infrastructure, the system is able to meet the needs of thousands of clients, providing secure and independent data access.
+            </p>
+                <h5> <b>  Leveraging Data Expertise to Build Reliability </b>  </h5>
+            <p>
+            Our hosted service offers reliability and total confidentiality for all participants. The highly specialized software has been designed and developed using a superior infrastructure based on our decade of experience in the data acquisition field. We periodically run scalability and performance tests to verify that system performance is meeting or exceeding both our own and our client’s high standards.
+            </p>
+             <h5> <b>  SaaS Supports Variety, Velocity and Volume </b>  </h5>
+            <p>
+            The software scales to petabytes, providing our clients large capacity. The database utilized in the software is MongoDB, which differs from relational databases like Oracle. MongoDB can store a variety of data with ease and can provide high throughput to access data.
+            </p>
+               <h5><b>  Storage Space </b> </h5>
+            <p>
+            Storage is based on subscription levels and determined by the number of participants. All data related to the participants are stored. Additional storage is available by upgrading the subscription level.
+            </p>
+             <h5><b>  Secure Cloud based Web solution </b> </h5>
+            <p>
+            The software uses SSL (Secure Socket Layer) to ensure data is encrypted when accessed through the browser or a mobile device. The SSL certificate protects all our users from malicious attacks. In addition, unauthorized access is prevented by Application level security that only verified users can access. Weekly backups of data are done. In the event of a disaster, the data and the software are deployed again for quick accessibility.
+            </p>
+             <h5><b>  Device Access </b> </h5>
+            <p>
+            The software has been designed to be very user friendly and responsive. Using technologies such as Angular.js and Express.js, the pages are rendered on any device with auto adjusted resolutions for that particular device. There are no CD’s nor complicated installation steps. All that is required is to sign up online and start using the software.
+            </p>
+             <h5><b> Product Testing Prior to Upgrades </b>  </h5>
+            <p>
+            The software is built on the MEAN technology stack. It stands for MongoDB, Express.js, Angular.js and Node.js. Using this modern framework allows us to bring the best user experience available on current browsers. It also allows us to provide you features that make your business and work easy. However, all enhancements and changes go through a series of testing and review. Upgrades are done twice a
+            month, on the 1st and the 16th. Upgrades are vital to realizing the return on technology investment.
+            Upgrades deliver plenty of opportunity, including new features and functionality and often offer a better user experience. All our product changes and upgrades are subject to detailed review and multiple testing before an official release. All clients are notified well in advance before the release.
+            </p>
+             <h5><b>Part 2: Financial provisions</b></h5>
+            <p>
+            While we strive to offer the lowest available price to our customers, in the event of labor cost increase or infrastructure increase, we may be required to make slight changes to our prices from time to time. Sufficient notification will be given prior to an increase.
+            </p>
+
+    </body>
+</html>

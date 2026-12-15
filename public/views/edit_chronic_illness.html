@@ -1,0 +1,237 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6">
+        <h2>Clients</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Clients</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_chronic_illnesses">Physical Health</a>
+            </li>
+            <li class="active">
+                <strong>Edit Chronic Illness</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Edit  Chronic Illness</h5>
+                </div>
+
+                <div class="ibox-content">
+                    <div class="panel-body">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h5 class="panel-title">
+                                    Chronic Illness Details
+                                </h5>
+                            </div>
+                            <div class="panel-body">
+                                <form name="editillnessform" ng-submit="updateChronicIllness(editillnessform)" class="p-lg" novalidate>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Illness *</label>
+                                                <input name="illness" ng-model="chronicillnessedit.illness" type="text" class="form-control" ng-required="true">
+                                                <p class="help-block" ng-if="editillnessform.illness.$error.required">Illness is required</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Receiving Treatment? *</label>
+                                                <select id="treatment" name="treatment" ng-model="chronicillnessedit.receivingTreatment" class="form-control" ng-required="true">
+                                                    <option value="">-- Select --</option>
+                                                    <option value="YES">YES</option>
+                                                    <option value="NO">NO</option>
+                                                </select>
+                                                <p class="help-block" ng-if="editillnessform.treatment.$error.required">Receiving Treatment is required</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row"  ng-if="chronicillnessedit.receivingTreatment == 'NO'">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Do you recommend a physical health assessment for this individual? *</label>
+                                                <select id="isAssessment" name="isAssessment" ng-model="chronicillnessedit.isAssessment" class="form-control" ng-required="true">
+                                                    <option value="">-- Select --</option>
+                                                    <option value="YES">YES</option>
+                                                    <option value="NO">NO</option>
+                                                </select>
+                                                <p class="help-block" ng-if="editillnessform.isAssessment.$error.required">Physical health assessment is required</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6" ng-if="chronicillnessedit.isAssessment == 'YES'">
+                                            <div class="form-group" show-errors>
+                                                <label>If yes, please specify *</label>
+                                                <input  name="assessment" ng-model="chronicillnessedit.assessment" type="text" class="form-control" ng-required="true">
+                                                <p class="help-block" ng-if="editillnessform.assessment.$error.required">Assessment specification is required</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" ng-if="chronicillnessedit.receivingTreatment == 'YES'">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Type of Treatment *</label>
+                                                <input  name="typeOfTreatment" ng-model="chronicillnessedit.typeOfTreatment" type="text" class="form-control" ng-required="true">
+                                                <p class="help-block" ng-if="editillnessform.typeOfTreatment.$error.required">Type of Treatment is required</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Treatment Facility *</label>
+                                                <input  name="treatmentFacility" ng-model="chronicillnessedit.treatmentFacility" type="text" class="form-control" ng-required="true">
+                                                <p class="help-block" ng-if="editillnessform.treatmentFacility.$error.required">Treatment Facility is required</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" ng-if="chronicillnessedit.receivingTreatment == 'YES'">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Location *</label>
+                                                <input  name="location" ng-model="chronicillnessedit.location" type="text" class="form-control" ng-required="true">
+                                                <p class="help-block" ng-if="editillnessform.location.$error.required">Location is required</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Contact *</label>
+                                                <input  name="contact" ng-model="chronicillnessedit.contact" type="text" class="form-control" ng-required="true">
+                                                <p class="help-block" ng-if="editillnessform.contact.$error.required">Contact is required</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" ng-if="chronicillnessedit.receivingTreatment == 'YES'">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Duration of Treatment *</label>
+                                                <input  name="duration" ng-model="chronicillnessedit.treatmentDuration" type="text" class="form-control" ng-required="true">
+                                                <p class="help-block" ng-if="editillnessform.duration.$error.required">Duration of Treatment is required</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Prescribed Medications? *</label>
+                                                <select id="prescribedMedications" name="prescribedMedications" ng-model="chronicillnessedit.prescribedMedications" class="form-control" ng-required="true">
+                                                    <option value="" >-- Select --</option>
+                                                    <option value="YES">YES</option>
+                                                    <option value="NO">NO</option>
+                                                </select>
+                                                <p class="help-block" ng-if="editillnessform.prescribedMedications.$error.required">Prescribed Medications is required</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" ng-if="chronicillnessedit.prescribedMedications == 'YES'">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Type *</label>
+                                                <input  name="prescribedMedicationType" ng-model="chronicillnessedit.prescribedMedicationType" type="text" class="form-control" ng-required="true">
+                                                <p class="help-block" ng-if="editillnessform.prescribedMedicationType.$error.required">Type is required</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Prescribed Dosage *</label>
+                                                <input  name="prescribedDosage" ng-model="chronicillnessedit.prescribedDosage" type="text" class="form-control" ng-required="true">
+                                                <p class="help-block" ng-if="editillnessform.prescribedDosage.$error.required">Prescribed Dosage is required</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-info">Update</button>
+                                    <a ui-sref="participants.view_chronic_illnesses" class="btn btn-warning">Cancel</a>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Illness </label>
+                                                <input name="illness" ng-model="chronicillnessedit.illness" type="text" class="form-control" >
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Receiving Treatment?</label>
+                                                <select id="treatment" name="treatment" ng-model="chronicillnessedit.receivingTreatment" class="form-control">
+                                                    <option value="YES">YES</option>
+                                                    <option value="NO">NO</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" ng-show="chronicillnessedit.receivingTreatment == 'YES' && chronicillnessedit.receivingTreatment != 'NO'">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Type of Treatment</label>
+                                                <input  name="typeOfTreatment" ng-model="chronicillnessedit.typeOfTreatment" type="text" class="form-control">
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Treatment Facility</label>
+                                                <input  name="treatmentFacility" ng-model="chronicillnessedit.treatmentFacility" type="text" class="form-control">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" ng-show="chronicillnessedit.receivingTreatment == 'YES' && chronicillnessedit.receivingTreatment != 'NO'">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Location</label>
+                                                <input  name="location" ng-model="chronicillnessedit.location" type="text" class="form-control">
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Contact</label>
+                                                <input  name="contact" ng-model="chronicillnessedit.contact" type="text" class="form-control">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" ng-show="chronicillnessedit.receivingTreatment == 'YES' && chronicillnessedit.receivingTreatment != 'NO'">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Duration of Treatment</label>
+                                                <input  name="duration" ng-model="chronicillnessedit.treatmentDuration" type="text" class="form-control">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Prescribed Medications ?</label>
+                                                <select id="prescribedMedications" name="prescribedMedications" ng-model="chronicillnessedit.prescribedMedications" class="form-control">
+                                                    <option value="YES">YES</option>
+                                                    <option value="NO">NO</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" ng-show="chronicillnessedit.prescribedMedications == 'YES' && chronicillnessedit.prescribedMedications != 'NO'">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Type</label>
+                                                <input  name="prescribedMedicationType" ng-model="chronicillnessedit.prescribedMedicationType" type="text" class="form-control">
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Prescribed Dosage</label>
+                                                <input  name="prescribedDosage" ng-model="chronicillnessedit.prescribedDosage" type="text" class="form-control">
+                                            </div>
+                                        </div>
+                                    </div>-->

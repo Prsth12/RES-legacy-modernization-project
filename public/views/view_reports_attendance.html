@@ -1,0 +1,268 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-4">
+        <h2>Munission SSP Reports</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Reports</a>
+            </li>
+            <li>
+                <a>Case Management</a>
+            </li>
+            <li class="active">
+                <strong>View Attendance Report</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight" ng-init="resetAttendanceReportForm()">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <div class="col-lg-8 col-md-6 col-xs-6 col-sm-6">
+                        <div class="row">
+                            <h5>View Attendance Report</h5>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-xs-6 col-sm-6 text-right">
+                        <div class="col-lg-10 col-md-10 col-xs-8 col-sm-6 PZero">
+                            <div class="btn-group">
+                                <span class="btn dropdown-toggle PZero" data-toggle="dropdown"> PDF Setup <span class="caret"></span></span>
+                                <div class="dropdown-menu p-sm">
+                                    <label>Orientation</label>
+                                    <li><input type="radio" name="orientaation" ng-click="setPDFOrientation('landscape')"> Landscape </li>
+                                    <li><input type="radio" name="orientaation" ng-click="setPDFOrientation('portrait')"> Portrait </li>
+                                    <hr class="m-xs"/>
+                                    <label>Pagesize</label>
+                                    <li><input type="radio" name="size" ng-click="setPDFPageSize('A4')"> A4 </li>
+                                    <li><input type="radio" name="size" ng-click="setPDFPageSize('A3')"> A3 </li>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-2 col-xs-4 col-sm-6 text-right">
+                            <div class="help-tip">
+                                <p>You can adjust the default PDF settings by clicking "PDF Setup"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ibox-content">
+                    <form name="attendanceReportFrm" novalidate>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="form-group" show-errors>
+                                    <div class="row">
+                                        <div class="col-lg-2">
+                                            <label>Select Category *</label>
+                                        </div>
+                                        <div class="col-lg-10 resp-maxwidth">
+                                            <div class="form-group">
+                                                <input type="radio" icheck ng-value="'attendnceRprtByInitve'" name="category" ng-model="attendance.category" ng-required="true" ng-change="getInitvesOrPrcnts(attendance.category)">&nbsp;Attendance By Initiative
+                                            </div>
+                                            <div class="form-group">
+                                                <input type="radio" icheck ng-value="'attendnceRprtByPrcnt'"  name="category" ng-model="attendance.category" ng-required="true" ng-change="getInitvesOrPrcnts(attendance.category)">&nbsp;Attendance By Client
+                                            </div>
+                                            <div class="form-group">
+                                                <input type="radio" icheck ng-value="'attendnceRprtByDate'"  name="category" ng-model="attendance.category" ng-required="true" ng-change="getInitvesOrPrcnts(attendance.category)">&nbsp;Attendance By Date
+                                            </div>
+                                            <div class="form-group">
+                                                <input type="radio" icheck ng-value="'attendnceRprtByService'"  name="category" ng-model="attendance.category" ng-required="true" ng-change="getInitvesOrPrcnts(attendance.category)">&nbsp;Attendance By Service Type
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <p class="help-block" ng-if="attendanceReportFrm.attndnceCategory.$error.required">Attendance category is required</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div ng-switch="attendance.category">
+                            <div ng-switch-when="attendnceRprtByInitve">
+                                <div class="row">
+                                    <div class="col-lg-2">
+                                        <label>Select Initiatives *</label>
+                                    </div>
+                                    <div class="col-lg-5">
+                                        <div class="form-group" show-errors>
+                                            <ui-select name="initiatives"  multiple ng-model="attendance.initvesList" theme="bootstrap" ng-disabled="disabled" sortable="true" close-on-select="false" ng-change="selectByInitiatives()"  on-select="attendnceRprt()" on-remove="attendnceRprt()" ui-select-required>
+                                                <ui-select-match placeholder="">{{$item.initiative}}</ui-select-match>
+                                                <ui-select-choices repeat="initiative._id as initiative in attndnceInitvesList | propsFilter: {initiative: $select.search}">
+                                                    <div ng-bind-html="initiative.initiative | highlight: $select.search"></div>
+                                                </ui-select-choices>
+                                            </ui-select>
+                                            <!--<p class="help-block" ng-if="participantValidateErr && addAssignmentForm.$submitted">Participant is required</p>-->
+                                            <p class="help-block" ng-if="attendanceReportFrm.initiatives.$invalid">Initiatives is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-5">
+                                        <div class="form-group">
+                                            <button type="button" class="btn btn-primary" ng-click="getAttendanceReport(attendanceReportFrm)">Show</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div ng-switch-when="attendnceRprtByPrcnt">
+                                <div class="row">
+                                    <div class="col-lg-2">
+                                        <label>Select Clients *</label>
+                                    </div>
+                                    <div class="col-lg-5">
+                                        <div class="form-group" show-errors>
+                                            <ui-select name="participants"  multiple ng-model="attendance.prcntList" theme="bootstrap" ng-disabled="disabled" sortable="true" close-on-select="false" ng-change="hideData()"
+                                                       on-select="attendnceRprt()" on-remove="attendnceRprt()" ui-select-required>
+                                                <ui-select-match placeholder="">{{$item.firstname}} {{$item.lastname}} </ui-select-match>
+                                                <ui-select-choices repeat="participant._id as participant in attndncePrcntsList | propsFilter: {firstname: $select.search, lastname: $select.search, birthdate: $select.search}">
+                                                    <div ng-bind-html="participant.firstname+' '+participant.lastname | highlight: $select.search"></div>
+                                                    <small>
+                                                        Date Of Birth: <span ng-bind-html="''+participant.birthdate | date : 'MM-dd-yyyy' | highlight: $select.search"></span>
+                                                    </small>
+                                                </ui-select-choices>
+                                            </ui-select>
+                                            <!--<p class="help-block" ng-if="participantValidateErr && addAssignmentForm.$submitted">Participant is required</p>-->
+                                            <p class="help-block" ng-if="attendanceReportFrm.participants.$invalid">Clients is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-5">
+                                        <div class="form-group">
+                                            <button type="button" class="btn btn-primary" ng-click="getAttendanceReport(attendanceReportFrm)">Show</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div ng-switch-when="attendnceRprtByDate">
+                                <div class="row">
+                                    <div class="col-lg-5">
+                                        <label>Select Initiatives *</label>
+                                        <div class="form-group" show-errors>
+                                            <ui-select name="initiativesDatList"  multiple ng-model="attendance.initvesDateList" ng-change="selectAllInitiatives()" theme="bootstrap" ng-disabled="disabled" sortable="true" close-on-select="false"  on-select="attendnceRprt()" on-remove="attendnceRprt()" ui-select-required>
+                                                <ui-select-match placeholder="">{{$item.initiative}}</ui-select-match>
+                                                <ui-select-choices repeat="initiative._id as initiative in attndnceInitveDateList | propsFilter: {initiative: $select.search}">
+                                                    <div ng-bind-html="initiative.initiative | highlight: $select.search"></div>
+                                                </ui-select-choices>
+                                            </ui-select>
+                                            <p class="help-block" ng-if="attendanceReportFrm.initiativesDatList.$invalid">Initiatives is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2">
+                                        <div class="form-group" show-errors>
+                                            <label>Start Date *</label>
+                                            <div class="input-group date">
+                                                <input type="text" ng-model="attendance.startDate" reentrydatepicker class="form-control" name="startDate"
+                                                       mask="99-99-9999" placeholder="mm-dd-yyyy" ng-required="true"
+                                                       ng-pattern=regexpDate ng-change="attendanceBydateValidator(attendanceReportFrm)">
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                            <p class="help-block" ng-if="attendanceReportFrm.startDate.$error.required">Start
+                                                date is required</p>
+                                            <p class="help-block" ng-if="attendanceReportFrm.startDate.$error.pattern">Please enter valid date</p>
+                                            <p class="help-block" ng-if="attendanceReportFrm.startDate.$error.attendanceStartDate">Start date should comes before End date</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2">
+                                        <div class="form-group" show-errors>
+                                            <label>End Date *</label>
+                                            <div class="input-group date">
+                                                <input type="text" reentrydatepicker class="form-control" name="endDate" reentrycurrentdatepicker
+                                                       ng-model="attendance.endDate" mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                       ng-pattern=regexpDate ng-required="true"
+                                                       ng-change="attendanceBydateValidator(attendanceReportFrm)">
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                            <p class="help-block" ng-if="attendanceReportFrm.endDate.$error.required">End date is
+                                                required</p>
+                                            <p class="help-block" ng-if="attendanceReportFrm.endDate.$error.pattern">Please enter valid date</p>
+                                            <p class="help-block" ng-if="attendanceReportFrm.endDate.$error.attendanceEndDate">End date
+                                                should come after Start date</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3" style="margin-top: 18px">
+                                        <div class="form-group">
+                                            <button type="button" class="btn btn-primary" ng-click="getAttendanceReport(attendanceReportFrm)">Show</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div ng-switch-when="attendnceRprtByService">
+                                <div class="row">
+                                    <div class="col-lg-5">
+                                        <label>Select Service Type *</label>
+                                        <div class="form-group" show-errors>
+                                            <ui-select multiple name="serviceList" ng-model="attendance.serviceList" theme="bootstrap" ng-disabled="disabled" sortable="true" close-on-select="false" ui-select-required ng-change="hideData()">
+                                                <ui-select-match placeholder="">{{$item.programNameDesc}} </ui-select-match>
+                                                <ui-select-choices repeat="service._id as service in attndnceServiceList | propsFilter: { programNameDesc: $select.search} ">
+                                                    <div ng-bind-html="service.programNameDesc | highlight: $select.search"></div>
+                                                </ui-select-choices>
+                                            </ui-select>
+                                            <p class="help-block" ng-if="attendanceReportFrm.serviceList.$invalid">Service Type is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2">
+                                        <div class="form-group" show-errors>
+                                            <label>Start Date *</label>
+                                            <div class="input-group date">
+                                                <input type="text" ng-model="attendance.startDate" reentrydatepicker class="form-control" name="startDate"
+                                                       mask="99-99-9999" placeholder="mm-dd-yyyy" ng-required="true"
+                                                       ng-pattern=regexpDate ng-change="attendanceBydateValidator(attendanceReportFrm)">
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                            <p class="help-block" ng-if="attendanceReportFrm.startDate.$error.required">Start
+                                                date is required</p>
+                                            <p class="help-block" ng-if="attendanceReportFrm.startDate.$error.pattern">Please enter valid date</p>
+                                            <p class="help-block" ng-if="attendanceReportFrm.startDate.$error.attendanceStartDate">Start date should comes before End date</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2">
+                                        <div class="form-group" show-errors>
+                                            <label>End Date *</label>
+                                            <div class="input-group date">
+                                                <input type="text" reentrydatepicker class="form-control" name="endDate" reentrycurrentdatepicker
+                                                       ng-model="attendance.endDate" mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                       ng-pattern=regexpDate ng-required="true"
+                                                       ng-change="attendanceBydateValidator(attendanceReportFrm)">
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                            <p class="help-block" ng-if="attendanceReportFrm.endDate.$error.required">End date is
+                                                required</p>
+                                            <p class="help-block" ng-if="attendanceReportFrm.endDate.$error.pattern">Please enter valid date</p>
+                                            <p class="help-block" ng-if="attendanceReportFrm.endDate.$error.attendanceEndDate">End date
+                                                should come after Start date</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3" style="margin-top: 18px">
+                                        <div class="form-group">
+                                            <button type="button" class="btn btn-primary" ng-click="getAttendanceReport(attendanceReportFrm)">Show</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    <div class="h-scroll" ng-if="showAttendanceDT">
+                        <table datatable="" dt-options="dtOptionsATR" dt-columns="dtColumnsATR" dt-instance="dtInstanceATR" dt-column-defs="dtColumnDefs" 
+                        class="table table-striped table-bordered" id="attendance-by-initiative-table">
+                            <tfoot>
+                            <tr>
+                                <th>Client Name</th>
+                                <th>State/Federal ID</th>
+                                <th>Service Type</th>
+                                <th>Initiative</th>
+                                <th>Partner</th>
+                                <th>Track</th>
+                                <th>Service Region</th>
+                                <th>No. Of Days Attended</th>
+                                <th>No. Of Days Absent</th>
+                                <th>Recorded By</th>
+                            </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

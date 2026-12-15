@@ -1,0 +1,91 @@
+<div class="row  border-bottom white-bg dashboard-header">
+    <div class="col-sm-6">
+        <h2>{{ 'WELCOME' | translate }}</h2>
+        <small>{{ 'MESSAGEINFO' | translate }}</small>
+        <ul class="list-group clear-list m-t">
+            <li class="list-group-item fist-item">
+                                <span class="pull-right">
+                                    09:00 pm
+                                </span>
+                <span class="label label-success">1</span> Please complete participant upload tasks
+            </li>
+            <li class="list-group-item">
+                                <span class="pull-right">
+                                    10:16 am
+                                </span>
+                <span class="label label-info">2</span> Assign XYZ Employment for New York prisoners
+            </li>
+            <li class="list-group-item">
+                                <span class="pull-right">
+                                    08:22 pm
+                                </span>
+                <span class="label label-primary">3</span> Open new reminder for next week schedule
+            </li>
+            <li class="list-group-item">
+                                <span class="pull-right">
+                                    11:06 pm
+                                </span>
+                <span class="label label-default">4</span> Call back to Mr.John
+            </li>
+            <li class="list-group-item">
+                                <span class="pull-right">
+                                    12:00 am
+                                </span>
+                <span class="label label-primary">5</span> Write a letter to Law Department
+            </li>
+        </ul>
+    </div>
+    <div class="col-sm-3">
+        <div class="statistic-box">
+            <h4>
+                Participants Categorized under
+            </h4>
+
+            <div class="row text-center" ng-controller="chartJsCtrl as chart">
+                <div class="col-lg-6" >
+                        <canvas polarchart options="chart.polarOptions" data="chart.polarData" width="80" height="80"></canvas>
+                    <h5>Gender</h5>
+                </div>
+                <div class="col-lg-6">
+                        <canvas doughnutchart options="chart.doughnutOptions" data="chart.doughnutData" width="78" height="78"></canvas>
+                    <h5>Race</h5>
+                </div>
+            </div>
+            <div class="m-t">
+                <small>Please add any widgets you might wish to.</small>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+<div class="row">
+    <div class="wrapper wrapper-content animated fadeInRight" ng-controller="DashboardHighChartCtrl">
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>Recidivism Rates By Gender And Race</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <div>
+                            <highchart id="recidivismRateID" config="recidivismRateConfig" class="span10"></highchart>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>Recidivism Percentages</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <div>
+                            <highchart id="recidivismPercentageID" config="recidivismPercentageConfig" class="span10"></highchart>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

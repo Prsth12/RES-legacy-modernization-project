@@ -1,0 +1,96 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-xs-12 col-sm-4">
+        <h2>Lookup Settings</h2>
+    </div>
+    <div class="col-lg-6 col-xs-12 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Administration</a>
+            </li>
+            <li>
+                <a>Lookup Settings</a>
+            </li>
+            <li class="active">
+                <strong>Region</strong>
+            </li>
+        </ol>
+    </div>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight" ng-init="getLookUpRegions()">
+    <div class="row" access="lookup.write">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{{regionedit ? 'Edit Region' : 'Add New Region'}}</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <form role="form" name="lookupRegionForm" novalidate>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label for="region" class="sr-only">Region</label>
+                                            <input type="text" placeholder="Region" id="region" name="region" ng-model="region.regionDesc" class="form-control" ng-required="true" ng-pattern="regExpLookups" ng-maxlength="75">
+                                            <span class="help-block" ng-if="lookupRegionForm.region.$error.required">Region is required</span>
+                                            <span class="help-block" ng-if="lookupRegionForm.region.$error.pattern">Region should contain only [a-z,A-Z,0-9,-,&,',/,.]</span>
+                                            <span class="help-block" ng-if="lookupRegionForm.region.$error.maxlength">Region should be less than 75 characters</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="form-group" access="lookup.write">
+                                            <button class="btn btn-primary" type="submit" ng-if="!regionedit" ng-click="addRegion(lookupRegionForm)">Add</button>
+                                            <button class="btn btn-success" type="submit" ng-if="regionedit" ng-click="updateRegion(lookupRegionForm)">Update</button>
+                                            <button class="btn btn-warning" type="button" ng-if="regionedit" ng-click="cancelRegionUpdate()">Cancel</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <p class=" text-danger"><i>  Editing lookup values will affect existing records</i></p>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>All Regions</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-12 h-scroll">
+                            <table datatable="ng" dt-options="dtOptionsRr" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered" id="region-table">
+                                <thead>
+                                <tr>
+                                    <th>Region</th>
+                                    <th>Action</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr ng-repeat="region in regions">
+                                    <td>{{ region.regionDesc }}</td>
+                                    <td>
+                                        <button type="button" access="lookup.write" class="btn btn-warning btn-circle" tooltip-placement="top" tooltip="Edit Region" ng-disabled="regionedit" onclick="angular.element(this).scope().getRegionByID(this.value)" value="{{region._id}}"><i class="glyphicon glyphicon-edit"></i></button>
+                                        <button type="button" access="lookup.write" class="btn btn-danger btn-circle" tooltip-placement="top" tooltip="Delete Region" ng-disabled="regionedit" onclick="angular.element(this).scope().deleteRegion(this.value)" value="{{region._id}}"><i class="glyphicon glyphicon-remove"></i></button>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

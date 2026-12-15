@@ -1,0 +1,1377 @@
+<div class="row wrapper border-bottom white-bg page-heading" ng-init="resetReviewForm();getGDSources()">
+    <div class="col-lg-6 col-sm-4">
+        <h2>Case Management</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Case Management</a>
+            </li>
+            <li class="active">
+                <a ui-sref="assessments.view_reviews"><strong>Contacts and Reviews</strong></a>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5 ng-if="!custodyReviewedit && !viewCustodyReviewDetails && !programReviewedit && !viewProgramReviewDetails">Add Contacts and Reviews</h5>
+                    <h5 ng-if="custodyReviewedit || programReviewedit">Edit Contacts and Reviews</h5>
+                    <h5 ng-if="viewCustodyReviewDetails || viewProgramReviewDetails">View Contacts and Reviews</h5>
+                </div>
+                <div class="ibox-content wizard">
+                    <div class="reentry-psm">
+                        <form name="view_reviews" novalidate>
+                            <div class="row">
+                                <div class="col-lg-6" ng-show="partiStatus">
+                                    <div class="form-group" show-errors>
+                                        <label>Select Client *</label>
+                                        <ui-select name="participantid" ng-model="common.participantID" ng-disabled="readOnlyFlag" sortable="true" ng-required="true" ng-change="getAllReviews(view_reviews);">
+                                            <ui-select-match placeholder="">{{$select.selected.firstname}} {{$select.selected.lastname}}</ui-select-match>
+                                            <ui-select-choices repeat="item._id as item in serviceparticipants | propsFilter: {firstname: $select.search, lastname: $select.search, birthdate: $select.search}">
+                                                <div ng-bind-html="item.firstname+' '+item.lastname | highlight: $select.search"></div>
+                                                <small>
+                                                    Date Of Birth: <span ng-bind-html="''+item.birthdate | dateFormat | highlight: $select.search"></span>
+                                                </small>
+                                            </ui-select-choices>
+                                        </ui-select>
+                                        <p class="help-block" ng-if="view_reviews.participantid.$error.required">Client is required</p>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6" ng-show="!partiStatus">
+                                    <div class="form-group">
+                                        <label>Client Name</label>
+                                        <input type="text" ng-disabled="!partiStatus" name="partiName" class="form-control" ng-model="partiName" >
+                                    </div>
+                                </div>
+                                <div class="col-md-4" style="margin-top: 23px"><a ui-sref="assessments.view_reviews" class="btn btn-warning btn-bottom">Cancel</a></div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <form name="review_form" novalidate confirm-on-exit>
+                        <div class="wizard">
+                            <div class="content">
+                                <tabset>
+                                    <tab heading="Client Contact" ng-click="resetReviewForm();activateTab(0);getRivwDocByTab();clearValidationError(addCaseMgntReviewForm)" active="activeTab[0]">
+                                        <div class="wrapper wrapper-content animated fadeIn">
+                                            <div class="ibox-content">
+                                                <div ng-hide="hideCContactForm" ng-form="addCaseMgntReviewForm" class="p-lg">
+                                                    <fieldset ng-disabled="viewCaseMgntReviewDetails">
+                                                        <div class="row">
+                                                            <div class="col-lg-6">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Review Topic *</label>
+                                                                    <input name="topic" class="form-control" ng-model="caseMgntReview.topic" ng-required="true" placeholder="Review Topic">
+                                                                    <p class="help-block" ng-if="addCaseMgntReviewForm.topic.$error.required">Review topic is required</p>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-6">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Time Spent with Client </label>
+                                                                    <input type="text" name="timeSpent" ng-model="caseMgntReview.timeSpent" class="form-control" list="spentTimesCMR" ng-maxlength="200">
+                                                                    <datalist id="spentTimesCMR">
+                                                                        <option ng-repeat="time in times" value="{{ time }}">
+                                                                    </datalist>
+                                                                    <p class="help-block" ng-if="addCaseMgntReviewForm.timeSpent.$error.maxlength">Time spent should be less than 200 characters</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div ng-if="!showContactType" class="col-lg-6">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Contact Type </label>
+                                                                    <select name="type" ng-model="caseMgntReview.contactType" class="form-control">
+                                                                        <option value="" ng-selected="true">-- Select --</option>
+                                                                        <option value="Client Deceased">Client Deceased</option>
+                                                                        <option value="Client Walk-in">Client Walk-in</option>
+                                                                        <option value="Face">Face</option>
+                                                                        <option value="Facebook/E-mail">Facebook/E-mail</option>
+                                                                        <option value="Home Visit">Home Visit</option>
+                                                                        <option value="In-Person">In-Person</option>
+                                                                        <option value="No Contact">No Contact</option>
+                                                                        <option value="Office">Office</option>
+                                                                        <option value="Phone">Phone</option>
+                                                                        <option value="Radio">Radio</option>
+                                                                        <option value="Telehealth">Telehealth</option>
+                                                                        <option value="Video Call">Video Call</option>
+                                                                        <option value="Virtual">Virtual</option>
+                                                                    </select>
+                                                                </div>
+                                                            </div>
+                                                            <div ng-if="showContactType" class="col-lg-6">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Contact Type</label>
+                                                                    <select name="type" ng-model="caseMgntReview.contactType" class="form-control">
+                                                                        <option value="" ng-selected="true">-- Select --</option>
+                                                                        <option value="individualContact-ATTEMPT">Individual Contact - ATTEMPT</option>
+                                                                        <option value="PhoneorVideo">Individual Contact - Phone or Video</option>
+                                                                        <option value="InOffice">Individual Contact - In Office</option>
+                                                                        <option value="OutofOffice">Individual Contact - Out of Office</option>
+                                                                        <option value="virtual">Group Contact - Virtual</option>
+                                                                        <option value="office">Group Contact - In Office</option>
+                                                                        <option value="outOfOffice">Group Contact - Out of Office/Excursion</option>
+                                                                        <option value="TextorEmailorE-message">Text, Email or E-message</option>
+                                                                    </select>
+                                                                </div>
+                                                            </div>
+                                                            <div ng-if="showContactDate" class="col-lg-6">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Date *</label>
+                                                                    <div class="input-group date">
+                                                                        <input id="caseMgntDate" name="caseMgntDate" class="form-control" reentrydatepicker ng-model="caseMgntReview.date" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-pattern="regexpDate" ng-change="checkCMRDate(addCaseMgntReviewForm);checkCMRFollowUp(addCaseMgntReviewForm)" ng-required="true">
+                                                                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                                    </div>
+                                                                    <p class="help-block" ng-if="addCaseMgntReviewForm.caseMgntDate.$error.required">Date is required</p>
+                                                                    <p class="help-block" ng-if="addCaseMgntReviewForm.caseMgntDate.$error.pattern">Please enter valid date</p>
+                                                                    <p class="help-block" ng-if="addCaseMgntReviewForm.caseMgntDate.$error.invalidCMRDate">Review date should be less than or equal to current date</p>
+                                                                </div>
+                                                            </div>
+                                                            <div ng-if="!showContactDate" class="col-lg-6">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Date </label>
+                                                                    <div class="input-group date">
+                                                                        <input id="caseMgntDate" name="caseMgntDate" class="form-control" reentrydatepicker ng-model="caseMgntReview.date" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-pattern="regexpDate" ng-change="checkCMRDate(addCaseMgntReviewForm);checkCMRFollowUp(addCaseMgntReviewForm)">
+                                                                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                                    </div>
+                                                                    <p class="help-block" ng-if="addCaseMgntReviewForm.caseMgntDate.$error.pattern">Please enter valid date</p>
+                                                                    <p class="help-block" ng-if="addCaseMgntReviewForm.caseMgntDate.$error.invalidCMRDate">Review date should be less than or equal to current date</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-lg-6">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Any partner referrals needed at this time? </label>
+                                                                    <select name="type" ng-model="caseMgntReview.anyRerrals" class="form-control">
+                                                                        <option value="" ng-selected="true">-- Select --</option>
+                                                                        <option value="Yes">Yes</option>
+                                                                        <option value="No">No</option>
+                                                                    </select>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div ng-show="caseMgntReview.anyRerrals == 'Yes'">
+                                                            <div class="ib-contents">
+                                                                <div class="row">
+                                                                    <div class="col-lg-6">
+                                                                        <div class="form-group" show-errors>
+                                                                            <label>Partner </label>
+                                                                            <select name="supplier" ng-model="caseMgntReview.supplier" class="form-control" ng-options="supp._id as supp.name for supp in suppliers">
+                                                                                <option value="" ng-selected="true">-- Select --</option>
+                                                                            </select>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-lg-6">
+                                                                        <div class="form-group" show-errors>
+                                                                            <label>Reason for referral to send </label>
+                                                                            <input type="text" class="form-control" name="reason" ng-model="caseMgntReview.reasonForReferral">
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-lg-6">
+                                                                <div class="row">
+                                                                    <div class="form-group">
+                                                                        <div class="col-lg-12">
+                                                                            <label>Any direct services needed?</label>
+                                                                        </div>
+                                                                        <div class="col-lg-4">
+                                                                            <div class="form-group">
+                                                                                <input type="radio" name="isDirectService" icheck ng-model="caseMgntReview.isDirectService" ng-disabled="viewCaseMgntReviewDetails" ng-value="true"> Yes
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-4">
+                                                                            <div class="form-group">
+                                                                                <input type="radio" name="isDirectService" icheck ng-model="caseMgntReview.isDirectService" ng-disabled="viewCaseMgntReviewDetails" ng-value="false"> No
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-6">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Follow Up Date </label>
+                                                                    <div class="input-group date">
+                                                                        <input id="followUp" name="followUp" class="form-control" reentrydatepicker ng-model="caseMgntReview.followUp" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-pattern="regexpDate" ng-change="checkCMRFollowUp(addCaseMgntReviewForm)">
+                                                                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                                    </div>
+                                                                    <p class="help-block" ng-if="addCaseMgntReviewForm.followUp.$error.pattern">Please enter valid date</p>
+                                                                    <p class="help-block" ng-if="addCaseMgntReviewForm.followUp.$error.invalidCMRFollowup">Follow Up date should be greater than review date</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row" ng-if="caseMgntReview.isDirectService">
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    *After completing the review, please go into Munission SSP Assignments to assign this client to the appropriate service.
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                                <div class="col-lg-6">
+                                                                    <div class="row">
+                                                                        <div class="form-group" show-errors>
+                                                                            <div class="col-lg-12">
+                                                                                <label>Is Non Account User? *</label>
+                                                                            </div>
+                                                                            <div class="col-lg-4">
+                                                                                <div class="form-group">
+                                                                                    <input type="radio" name="isnonAccountUser" icheck ng-model="caseMgntReview.isnonAccountUser" ng-required="true" ng-change="clearUserType()"  ng-disabled="viewCaseMgntReviewDetails" ng-value="true"> Yes
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="col-lg-4">
+                                                                                <div class="form-group">
+                                                                                    <input type="radio" name="isnonAccountUser" icheck ng-model="caseMgntReview.isnonAccountUser"  ng-required="true" ng-change="clearUserType()"  ng-disabled="viewCaseMgntReviewDetails" ng-value="false"> No
+                                                                                </div>
+                                                                            </div>
+                                                                             <div class="col-md-12" >
+                                                                         <p class="help-block" ng-if="addCaseMgntReviewForm.isnonAccountUser.$error.required">User Type is required</p>
+                                                                     </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            <div ng-if="caseMgntReview.isnonAccountUser">
+                                                            <div class="col-lg-6">
+                                                                <div class="form-group">
+                                                                    <label> Non Account User Reviewed By *</label>
+                                                                    <ui-select  name="nonUserReviewedBy" multiple ng-model="caseMgntReview.nonUserReviewedBy" ng-change="clearTextValidation('nonUserReviewedBy',addCaseMgntReviewForm)" theme="bootstrap" sortable="true" close-on-select="false" ui-select-required>
+                                                                        <ui-select-match placeholder="">{{$item.firstName+' '+$item.lastName}}</ui-select-match>
+                                                                        <ui-select-choices repeat="user in nonAccountusers | propsFilter: { firstName: $select.search,lastName: $select.search} ">
+                                                                            <div ng-bind-html="user.firstName+' '+user.lastName | highlight: $select.search"></div>
+                                                                            <small>
+                                                                                Role: <span
+                                                                                    ng-bind-html="''+user.roleType| highlight: $select.search"></span>
+                                                                            </small>
+                                                                        </ui-select-choices>
+                                                                    </ui-select>
+                                                                    <p style="color:#a94442" ng-if="addCaseMgntReviewForm.nonUserReviewedBy.$error.nonUserReviewedBy">Non Account User Reviewed By is required</p>
+                                                                </div>
+                                                            </div>
+                                                            </div>
+                                                            <div ng-if="!caseMgntReview.isnonAccountUser">
+                                                            <div class="col-lg-6">
+                                                            <div class="form-group">
+                                                                    <label>Reviewed By *</label>
+                                                                    <ui-select  name="reviewedBy" multiple ng-model="caseMgntReview.reviewedBy" ng-change="clearTextValidation('reviewedBy',addCaseMgntReviewForm)" theme="bootstrap" sortable="true" close-on-select="false" ui-select-required>
+                                                                        <ui-select-match placeholder="">{{$item.firstName+' '+$item.lastName}}</ui-select-match>
+                                                                        <ui-select-choices repeat="user in rolesAndUsers | propsFilter: { firstName: $select.search,lastName: $select.search,role: $select.search} ">
+                                                                            <div ng-bind-html="user.firstName+' '+user.lastName | highlight: $select.search"></div>
+                                                                            <small>
+                                                                                Role: <span  class="roles-option" ng-bind-html="user.roles.join(',')| highlight: $select.search"></span>
+                                                                            </small>
+                                                                        </ui-select-choices>
+                                                                    </ui-select>
+                                                                <p style="color:#a94442" ng-if="addCaseMgntReviewForm.reviewedBy.$error.reviewedBy">Reviewed By is required</p>
+                                                                </div>
+                                                            </div>
+                                                           </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-lg-6">
+                                                                <div class="row">
+                                                                    <div class="form-group" show-errors>
+                                                                        <div class="col-lg-12">
+                                                                            <label>Additional Costs? *</label>
+                                                                        </div>
+                                                                        <div class="col-lg-4">
+                                                                            <div class="form-group">
+                                                                                <input type="radio" name="isAdditionalCost" icheck ng-model="caseMgntReview.isAdditionalCost" ng-disabled="viewCaseMgntReviewDetails" ng-value="true" ng-required="true"> Yes
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-4">
+                                                                            <div class="form-group">
+                                                                                <input type="radio" name="isAdditionalCost" icheck ng-model="caseMgntReview.isAdditionalCost" ng-disabled="viewCaseMgntReviewDetails" ng-change="clearCost('caseMgntReview')" ng-value="false" ng-required="true"> No
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-12">
+                                                                            <p class="help-block" ng-if="addCaseMgntReviewForm.isAdditionalCost.$error.required">Additional cost is required</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div ng-if="caseMgntReview.isAdditionalCost">
+                                                            <div class="ib-contents">
+                                                                <div class="row">
+                                                                    <div class="col-lg-6">
+                                                                        <div class="form-group" show-errors>
+                                                                            <label>Need * </label>
+                                                                            <input type="text" class="form-control" name="need" ng-model="caseMgntReview.need" ng-maxlength="200" ng-disabled="viewCaseMgntReviewDetails" ng-required="(caseMgntReview.isAdditionalCost)?'true':'false'">
+                                                                            <p class="help-block" ng-if="addCaseMgntReviewForm.need.$error.maxlength">Need should be less than 200 characters</p>
+                                                                            <p class="help-block" ng-if="addCaseMgntReviewForm.need.$error.required">Need is required</p>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-lg-6">
+                                                                        <div class="form-group" show-errors>
+                                                                            <label>Cost * </label>
+                                                                            <input type="text" class="form-control" name="additionalCost" ng-model="caseMgntReview.additionalCost" ng-disabled="viewCaseMgntReviewDetails" ng-required="(caseMgntReview.isAdditionalCost)?'true':'false'" ng-pattern="regexpCost">
+                                                                            <p class="help-block" ng-if="addCaseMgntReviewForm.additionalCost.$error.required">Cost is required</p>
+                                                                            <p class="help-block" ng-if="addCaseMgntReviewForm.additionalCost.$error.pattern">Cost should contain digits only</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-lg-6">
+                                                                        <div class="form-group">
+                                                                            <label>Grant and Donations Sources </label>
+                                                                            <ui-select name="gdSource"  multiple ng-model="caseMgntReview.gdSource" theme="bootstrap" ng-disabled="viewCustodyReviewDetails" sortable="true" close-on-select="false"  on-select=""  on-remove="">
+                                                                                <ui-select-match placeholder="">{{$item.gdSourceDesc}} </ui-select-match>
+                                                                                <ui-select-choices repeat="gdSource._id as gdSource in gdSources | propsFilter: {gdSourceDesc: $select.search}">
+                                                                                    <div ng-bind-html="gdSource.gdSourceDesc | highlight: $select.search"></div>
+                                                                                </ui-select-choices></ui-select>
+                                                                            <p class="help-block" ng-if="initiative_form.gdSource.$error.required">Grant and donations sources is required</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-lg-12">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Meeting Notes (Max. 5000)</label>
+                                                                    <textarea rows="7" ng-model="caseMgntReview.meetingNotes" name="meetingNotes" ng-maxlength="5000" class="form-control"></textarea>
+                                                                    <p class="help-block" ng-if="addCaseMgntReviewForm.meetingNotes.$error.maxlength">Meeting notes should be less than 5000 characters</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <button class="btn btn-primary" type="submit" access="reviews.write" ng-if="!caseMgntReviewEdit && !viewCaseMgntReviewDetails" ng-click="addCaseMgntReview(addCaseMgntReviewForm)">Add</button>
+                                                        <button class="btn btn-info" type="button" access="reviews.write" ng-if="caseMgntReviewEdit" ng-click="updateCaseMgntReview(addCaseMgntReviewForm)">Update</button>
+                                                        <button class="btn btn-warning" type="button" access="reviews.write" ng-if="caseMgntReviewEdit" ng-click="cancelReviewUpdate();clearValidationError(addCaseMgntReviewForm)">Cancel</button>
+                                                    </fieldset>
+                                                    <button class="btn btn-warning" type="button" ng-if="viewCaseMgntReviewDetails" ng-click="setCaseMgntReview()">Cancel</button>
+                                                </div>
+                                                <div class="ibox-content" ng-class="{'no-borders':hideCContactForm==true}">
+                                                    <div style="padding-left: 5px;padding-right: 5px">
+                                                        <div class="col-md-12 m-b-sm" ng-show="hideCContactForm">
+                                                            <div class="row" ng-show="partiStatus"  ng-if="hideAddButton">
+                                                                <span ng-click="showAddForm('client');" class="btn btn-primary pull-right">Add Client Contact</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-12 h-scroll" ng-if="clientReviews">
+                                                            <table datatable="" dt-options="dtOptionsCC" dt-instance="dtInstanceCCCall" dt-columns="dtColumnsCC" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered">
+                                                                <tfoot>
+                                                                <tr>
+                                                                    <th>Contact Type</th>
+                                                                    <th>Date</th>
+                                                                    <th>Follow Up Date</th>
+                                                                    <th>Reference Number</th>
+                                                                    <th>Reviewed By</th>
+                                                                    <th></th>
+                                                                </tr>
+                                                                </tfoot>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                    <div style="padding-left: 5px;padding-right: 5px">
+                                                        <h3>Attachments: </h3>
+                                                    </div>
+                                                    <div class="wizard">
+                                                        <div class="content" ng-show="partiStatus">
+                                                            <div ng-form="cmuform"  class="p-lg">
+                                                                <div class="row">
+                                                                    <div class="col-lg-6">
+                                                                        <div class="form-group" show-errors>
+                                                                            <label>File Name *</label>
+                                                                            <input  name="fileName" ng-model="cmReviewDoc.fileName" type="text" class="form-control" ng-required="true" ng-maxlength="50">
+                                                                            <p class="help-block" ng-if="cmuform.fileName.$error.required">File Name is required</p>
+                                                                            <p class="help-block" ng-if="cmuform.fileName.$error.maxlength">File Name should be less than 50 characters</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-lg-6">
+                                                                        <div class="form-group">
+                                                                            <label>Reference Number </label>
+                                                                            <select name="reviewID" ng-model="cmReviewDoc.reviewID" class="form-control" ng-options="cmreviewId for cmreviewId in cmReviewIds">
+                                                                                <option value="" ng-selected="true">-- Select --</option>
+                                                                            </select>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-lg-6">
+                                                                        <div class="form-group" show-errors>
+                                                                            <label>Choose File *</label>
+                                                                            <input type="file" ngf-select ng-model="cmReviewDoc.document" name="document" accept=".pdf,.doc,.docx,.xlsx,.txt,.png,.jpg"
+                                                                                   ngf-max-size="4MB" ngf-model-invalid="errorFile" ng-required="true" ngf-pattern=".pdf,.doc,.docx,.xlsx,.txt,.png,.jpg">
+                                                                            <i>Max Size: 4MB</i><br />
+                                                                            <i>File Extension: .pdf, .doc, .docx, .xlsx, .txt, .png, .jpg</i>
+                                                                            <p class="help-block" ng-if="cmuform.document.$error.required">Please select file</p>
+                                                                            <p class="help-block" ng-if="cmuform.document.$error.maxSize">File too large: {{errorFile.size / 1000000|number:1}}MB(max 4MB)</p>
+                                                                            <p class="help-block" ng-if="cmuform.document.$error.pattern">Invalid file format</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <br>
+                                                                <button type="button" ng-if="hideAddButton" ng-click="uploadCMRDocument(cmuform)" class="btn btn-primary" access="reviews.write">Upload</button>
+                                                                <button type="button" ng-click="cancelCMRDocUpload()" class="btn btn-warning" access="reviews.write">Cancel</button>
+                                                            </div>
+                                                        </div>
+                                                        <div style="padding-left: 5px;padding-right: 5px">
+                                                            <div class="row">
+                                                                <div class="col-lg-12" style="margin-top:10px">
+                                                                    <div class="h-scroll">
+                                                                        <table datatable="ng" dt-options="dtOptionsCaseMgmtReviw" dt-column-defs="dtColumnDefsCaseMgmtReviw" class="table table-striped table-bordered table-hover dataTables-example">
+                                                                            <thead>
+                                                                            <tr>
+                                                                                <th>File Name</th>
+                                                                                <th>Reference Number</th>
+                                                                                <th>Uploaded On</th>
+                                                                                <th>Uploaded By</th>
+                                                                                <th>Action</th>
+                                                                            </tr>
+                                                                            </thead>
+                                                                            <tbody>
+                                                                            <tr ng-repeat="doc in cmReviewDocs">
+                                                                                <td>
+                                                                                    <span tooltip-placement="top" tooltip="{{doc.fileName}}">{{doc.fileName}}</span>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <span tooltip-placement="top" tooltip="{{doc.reviewID}}">{{doc.reviewID}}</span>
+                                                                                </td>
+                                                                                <td>
+                                                                                    {{doc.created | dateFormat}}
+                                                                                </td>
+                                                                                <td>
+                                                                                    <span tooltip-placement="top" tooltip="{{doc.createdBy.displayName}}">{{doc.createdBy.displayName}}</span>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <button type="button" ng-if="doc.fileType === 'application/pdf'" class="btn btn-default btn-circle" tooltip-placement="top" tooltip="View Document" onclick="angular.element(this).scope().viewDoc(this.value)" value="{{doc._id}}"><i class="glyphicon glyphicon-eye-open"></i></button>
+                                                                                    <button type="button" class="btn btn-primary btn-circle" tooltip-placement="top" tooltip="Download Document" onclick="angular.element(this).scope().downloadCMRDoc(this.value)" value="{{doc._id}}"><i class="glyphicon glyphicon-download-alt"></i></button>
+                                                                                    <button type="button" access="reviews.write" class="btn btn-danger btn-circle" tooltip-placement="top" tooltip="Delete Document" onclick="angular.element(this).scope().deleteCMRDoc(this.value)" value="{{doc._id}}"><i class="glyphicon glyphicon-remove"></i> </button>
+                                                                                </td>
+                                                                            </tr>
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </tab>
+                                    <tab heading="Custody Review" ng-click="resetReviewForm();activateTab(1);getRivwDocByTab()" active="activeTab[1]">
+                                        <div class="wrapper wrapper-content animated fadeIn">
+                                            <div class="ibox-content">
+                                                <div ng-hide="hideCReviewForm" ng-form="addCustodyReviewForm" class="p-lg">
+                                                    <fieldset ng-disabled="viewCustodyReviewDetails">
+                                                        <div class="row">
+                                                            <div class="col-lg-6">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Review Topic *</label>
+                                                                    <input name="topic" class="form-control" ng-model="custodyReview.topic" ng-required="true" placeholder="Review Topic">
+                                                                    <p class="help-block" ng-if="addCustodyReviewForm.topic.$error.required">Review topic is required</p>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-6">
+                                                                <label>Time Spent with Client </label>
+                                                                <input type="text" name="timeSpent" ng-model="custodyReview.timeSpent" class="form-control" list="spentTimesCR" ng-maxlength="200">
+                                                                <datalist id="spentTimesCR">
+                                                                    <option ng-repeat="time in times" value="{{ time }}">
+                                                                </datalist>
+                                                                <p class="help-block" ng-if="addCustodyReviewForm.timeSpent.$error.maxlength">Time spent should be less than 200 characters</p>
+                                                                <!--<div class="input-group">
+                                                                    <input type="text" class="form-control" ng-model="custodyReview.timeSpent">
+                                                                    <div class="input-group-btn">
+                                                                        <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown"><span class="caret"></span></button>
+                                                                        <ul class="dropdown-menu">
+                                                                            <li ng-repeat="time in times" class="input-lg"><a href="#" ng-click="changeTime(time)">{{time}}</a></li>
+                                                                        </ul>
+                                                                    </div>
+                                                                </div>-->
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-lg-6">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Date *</label>
+                                                                    <div class="input-group date">
+                                                                        <input id="date" name="date" class="form-control" reentrydatepicker ng-model="custodyReview.date" ng-required="true" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-pattern="regexpDate" ng-change="checkCRDate(addCustodyReviewForm)">
+                                                                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                                    </div>
+                                                                    <p class="help-block" ng-if="addCustodyReviewForm.date.$error.required">Date is required</p>
+                                                                    <p class="help-block" ng-if="addCustodyReviewForm.date.$error.pattern">Please enter valid date</p>
+                                                                    <p class="help-block" ng-if="addCustodyReviewForm.date.$error.invalidCRDate">Review date should be less than or equal to current date</p>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-6">
+                                                                <div class="form-group" show-errors>
+                                                                    <label for="type">Program Frequency  *</label>
+                                                                    <select id="type" name="type" ng-model="custodyReview.type" class="form-control" ng-required="true">
+                                                                        <option value="" ng-selected="true">-- Select --</option>
+                                                                        <option value="Monthly">Monthly</option>
+                                                                        <option value="Biweekly">Biweekly</option>
+                                                                        <option value="Weekly">Weekly</option>
+                                                                    </select>
+                                                                    <p class="help-block" ng-if="addCustodyReviewForm.type.$error.required">Program Frequency is required</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-lg-6">
+                                                                <div class="row">
+                                                                    <div class="form-group" show-errors>
+                                                                        <div class="col-lg-12">
+                                                                            <label>New Arrests or Charges? *</label>
+                                                                        </div>
+                                                                        <div class="col-lg-4">
+                                                                            <div class="form-group">
+                                                                                <input type="radio" name="newArrest" icheck ng-model="custodyReview.newArrest" value="Yes" ng-disabled="viewCustodyReviewDetails" ng-required="true"> Yes
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-4">
+                                                                            <div class="form-group">
+                                                                                <input type="radio" name="newArrest" icheck ng-model="custodyReview.newArrest" value="No" ng-change="clearCusRevArrest()" ng-disabled="viewCustodyReviewDetails" ng-required="true"> No
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-12">
+                                                                            <p class="help-block" ng-if="addCustodyReviewForm.newArrest.$error.required">New arrests or charges is required</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-6" ng-if="custodyReview.newArrest =='Yes'">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Please specify (Max. 100)</label>
+                                                                    <textarea ng-model="custodyReview.newArrestInfo" name="newArrestInfo" ng-maxlength="100" class="form-control"></textarea>
+                                                                    <p class="help-block" ng-if="addCustodyReviewForm.newArrestInfo.$error.maxlength">Please specify should be less than 100 characters</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-lg-6">
+                                                                <div class="row">
+                                                                    <div class="form-group" show-errors>
+                                                                        <div class="col-lg-12">
+                                                                            <label>Supervision Level *</label>
+                                                                        </div>
+                                                                        <div class="col-lg-4">
+                                                                            <div class="form-group">
+                                                                                <input type="radio" name="supervisionLevel" icheck ng-model="custodyReview.supervisionLevel" value="Current" ng-disabled="viewCustodyReviewDetails" ng-required="true"> Current
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-4">
+                                                                            <div class="form-group">
+                                                                                <input type="radio" name="supervisionLevel" icheck ng-model="custodyReview.supervisionLevel" value="Raise" ng-disabled="viewCustodyReviewDetails" ng-required="true"> Raise
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-4">
+                                                                            <div class="form-group">
+                                                                                <input type="radio" name="supervisionLevel" icheck ng-model="custodyReview.supervisionLevel" value="Lower" ng-disabled="viewCustodyReviewDetails" ng-required="true"> Lower
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-12">
+                                                                            <p class="help-block" ng-if="addCustodyReviewForm.supervisionLevel.$error.required">Supervision level is required</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-6">
+                                                                <div class="form-group" show-errors>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <label>Risk of Recidivism *</label>
+                                                                        </div>
+                                                                        <div class="col-lg-4">
+                                                                            <div class="form-group">
+                                                                                <input type="radio" name="recidivismRisk" icheck ng-model="custodyReview.recidivismRisk" value="High" ng-disabled="viewCustodyReviewDetails" ng-required="true"> High
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-4">
+                                                                            <div class="form-group">
+                                                                                <input type="radio" name="recidivismRisk" icheck ng-model="custodyReview.recidivismRisk" value="Medium" ng-disabled="viewCustodyReviewDetails" ng-required="true"> Medium
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-4">
+                                                                            <div class="form-group">
+                                                                                <input type="radio" name="recidivismRisk" icheck ng-model="custodyReview.recidivismRisk" value="Low" ng-disabled="viewCustodyReviewDetails" ng-required="true"> Low
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-12">
+                                                                            <p class="help-block" ng-if="addCustodyReviewForm.recidivismRisk.$error.required">Risk of recidivism is required</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-lg-6">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Reviewed By *</label>
+                                                                    <ui-select  name="reviewer" multiple ng-model="custodyReview.reviewedBy" theme="bootstrap" sortable="true" close-on-select="false" ui-select-required>
+                                                                        <ui-select-match placeholder="">{{$item.firstName+' '+$item.lastName}}</ui-select-match>
+                                                                        <ui-select-choices repeat="user in rolesAndUsers | propsFilter: { firstName: $select.search,lastName: $select.search} ">
+                                                                            <div ng-bind-html="user.firstName+' '+user.lastName | highlight: $select.search"></div>
+                                                                            <small>
+                                                                                Role: <span class="roles-option"
+                                                                                            ng-bind-html="' '+user.roles.join(', ')| highlight: $select.search"></span>
+                                                                            </small>
+                                                                        </ui-select-choices>
+                                                                    </ui-select>
+                                                                    <p class="help-block" ng-if="addCustodyReviewForm.reviewer.$invalid">Reviewed by is required</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-lg-6">
+                                                                <div class="row">
+                                                                    <div class="form-group" show-errors>
+                                                                        <div class="col-lg-12">
+                                                                            <label>Additional Costs? *</label>
+                                                                        </div>
+                                                                        <div class="col-lg-4">
+                                                                            <div class="form-group">
+                                                                                <input type="radio"
+                                                                                       name="isAdditionalCost" icheck
+                                                                                       ng-model="custodyReview.isAdditionalCost"
+                                                                                       ng-disabled="viewCustodyReviewDetails"
+                                                                                       ng-value="true"
+                                                                                       ng-required="true"> Yes
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-4">
+                                                                            <div class="form-group">
+                                                                                <input type="radio"
+                                                                                       name="isAdditionalCost" icheck
+                                                                                       ng-model="custodyReview.isAdditionalCost"
+                                                                                       ng-disabled="viewCustodyReviewDetails"
+                                                                                       ng-change="clearCost('custodyReview')"
+                                                                                       ng-value="false"
+                                                                                       ng-required="true"> No
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-12">
+                                                                            <p class="help-block"
+                                                                               ng-if="addCustodyReviewForm.isAdditionalCost.$error.required">
+                                                                                Additional cost is required</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div ng-if="custodyReview.isAdditionalCost">
+                                                            <div class="ib-contents">
+                                                            <div class="row">
+                                                                <div class="col-lg-6">
+                                                                    <div class="form-group" show-errors>
+                                                                        <label>Need * </label>
+                                                                        <input type="text" class="form-control"
+                                                                               name="need"
+                                                                               ng-model="custodyReview.need"
+                                                                               ng-maxlength="200"
+                                                                               ng-disabled="viewCustodyReviewDetails"
+                                                                               ng-required="(custodyReview.isAdditionalCost)?'true':'false'">
+                                                                        <p class="help-block"
+                                                                           ng-if="addCustodyReviewForm.need.$error.maxlength">
+                                                                            Need should be less than 200 characters</p>
+                                                                        <p class="help-block"
+                                                                           ng-if="addCustodyReviewForm.need.$error.required">
+                                                                            Need is required</p>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-lg-6">
+                                                                    <div class="form-group" show-errors>
+                                                                        <label>Cost * </label>
+                                                                        <input type="text" class="form-control"
+                                                                               name="additionalCost"
+                                                                               ng-model="custodyReview.additionalCost"
+                                                                               ng-disabled="viewCustodyReviewDetails"
+                                                                               ng-required="(custodyReview.isAdditionalCost)?'true':'false'"
+                                                                               ng-pattern="regexpCost">
+                                                                        <p class="help-block"
+                                                                           ng-if="addCustodyReviewForm.additionalCost.$error.required">
+                                                                            Cost is required</p>
+                                                                        <p class="help-block"
+                                                                           ng-if="addCustodyReviewForm.additionalCost.$error.pattern">
+                                                                            Cost should contain digits only</p>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="row">
+                                                                <div class="col-lg-6">
+                                                                    <div class="form-group">
+                                                                        <label>Grant and Donations Sources </label>
+                                                                        <ui-select name="gdSource"  multiple ng-model="custodyReview.gdSource"  theme="bootstrap"  sortable="true" close-on-select="false"  on-select=""  on-remove="">
+                                                                                <ui-select-match placeholder="">{{$item.gdSourceDesc}} </ui-select-match>
+                                                                                <ui-select-choices repeat="gdSource._id as gdSource in gdSources | propsFilter: {gdSourceDesc: $select.search}">
+                                                                            <div ng-bind-html="gdSource.gdSourceDesc | highlight: $select.search"></div>
+                                                                                </ui-select-choices>
+                                                                        </ui-select>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-lg-12">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Additional Notes (Max. 5000)</label>
+                                                                    <textarea rows="7" ng-model="custodyReview.notes" name="notes" ng-maxlength="5000" class="form-control"></textarea>
+                                                                    <p class="help-block" ng-if="addCustodyReviewForm.notes.$error.maxlength">Additional notes should be less than 5000 characters</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <button class="btn btn-primary" type="submit" access="reviews.write" ng-if="!custodyReviewedit && !viewCustodyReviewDetails" ng-click="addCustodyReview(addCustodyReviewForm)">Add</button>
+                                                        <button class="btn btn-info" type="button" access="reviews.write" ng-if="custodyReviewedit" ng-click="updateCustodyReview(addCustodyReviewForm)">Update</button>
+                                                        <button class="btn btn-warning" type="button" access="reviews.write" ng-if="custodyReviewedit" ng-click="cancelReviewUpdate()">Cancel</button>
+                                                    </fieldset>
+                                                    <button class="btn btn-warning" type="button" ng-if="viewCustodyReviewDetails" ng-click="setCustodyReview()">Cancel</button>
+                                                </div>
+                                                <div class="ibox-content" ng-class="{'no-borders':hideCReviewForm==true}">
+                                                    <div style="padding-left: 5px;padding-right: 5px">
+                                                        <div class="col-md-12 m-b-sm" ng-show="hideCReviewForm">
+                                                            <div class="row" ng-show="partiStatus" ng-if="hideAddButton">
+                                                                <span ng-click="showAddForm('custody');" class="btn btn-primary pull-right">Add Custody Review</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-12 h-scroll" ng-if="custoReviews">
+                                                            <table datatable="" dt-options="dtOptionsPCR" dt-instance="dtInstancePCRCall" dt-columns="dtColumnsPCR" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered">
+                                                                <tfoot>
+                                                                <tr>
+                                                                    <th>Date</th>
+                                                                    <th>Program Frequency</th>
+                                                                    <th>New Arrest/Charges</th>
+                                                                    <th>Supervision Level</th>
+                                                                    <th>Risk of Recidivism</th>
+                                                                    <th>Reference Number</th>
+                                                                    <th>Reviewed By</th>
+                                                                    <th></th>
+                                                                </tr>
+                                                                </tfoot>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                    <div style="padding-left: 5px;padding-right: 5px">
+                                                        <h3>Attachments: </h3>
+                                                    </div>
+                                                    <!-- Custody Review Document Upload -->
+                                                    <div class="wizard">
+                                                        <div class="content" ng-show="partiStatus">
+                                                            <div ng-form="cuform"  class="p-lg" >
+                                                                <div class="row">
+                                                                    <div class="col-lg-6">
+                                                                        <div class="form-group" show-errors>
+                                                                            <label>File Name *</label>
+                                                                            <input  name="fileName" ng-model="cReviewDoc.fileName" type="text" class="form-control" ng-required="true" ng-maxlength="50">
+                                                                            <p class="help-block" ng-if="cuform.fileName.$error.required">File Name is required</p>
+                                                                            <p class="help-block" ng-if="cuform.fileName.$error.maxlength">File Name should be less than 50 characters</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-lg-6">
+                                                                        <div class="form-group">
+                                                                            <label>Reference Number </label>
+                                                                            <select name="reviewID" ng-model="cReviewDoc.reviewID" class="form-control" ng-options="cstysprtID for cstysprtID in cstyRivwAtchmtSuprtIds">
+                                                                                <option value="" ng-selected="true">-- Select --</option>
+                                                                            </select>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-lg-6">
+                                                                        <div class="form-group" show-errors>
+                                                                            <label>Choose File *</label>
+                                                                            <input type="file" ngf-select ng-model="cReviewDoc.document" name="document" accept=".pdf,.doc,.docx,.xlsx,.txt,.png,.jpg"
+                                                                                   ngf-max-size="4MB" ngf-model-invalid="errorFile" ng-required="true" ngf-pattern=".pdf,.doc,.docx,.xlsx,.txt,.png,.jpg">
+                                                                            <i>Max Size: 4MB</i><br />
+                                                                            <i>File Extension: .pdf, .doc, .docx, .xlsx, .txt, .png, .jpg</i>
+                                                                            <p class="help-block" ng-if="cuform.document.$error.required">Please select file</p>
+                                                                            <p class="help-block" ng-if="cuform.document.$error.maxSize">File too large: {{errorFile.size / 1000000|number:1}}MB(max 4MB)</p>
+                                                                            <p class="help-block" ng-if="cuform.document.$error.pattern">Invalid file format</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <br>
+                                                                <button type="button" ng-if="hideAddButton" ng-click="uploadCRDocument(cuform)" class="btn btn-primary" access="reviews.write">Upload</button>
+                                                                <button type="button" ng-click="cancelCRDocUpload()" class="btn btn-warning" access="reviews.write">Cancel</button>
+                                                            </div>
+                                                        </div>
+                                                        <div style="padding-left: 5px;padding-right: 5px">
+                                                            <div class="row">
+                                                                <div class="col-lg-12">
+                                                                    <div class="h-scroll" style="margin-top: 10px">
+                                                                        <table datatable="ng" dt-options="dtOptionsCustyReviw" dt-column-defs="dtColumnDefsCustyReviw" class="table table-striped table-bordered table-hover dataTables-example">
+                                                                            <thead>
+                                                                            <tr>
+                                                                                <th>File Name</th>
+                                                                                <th>Reference Number</th>
+                                                                                <th>Uploaded On</th>
+                                                                                <th>Uploaded By</th>
+                                                                                <th>Action</th>
+                                                                            </tr>
+                                                                            </thead>
+                                                                            <tbody>
+                                                                            <tr ng-repeat="doc in cReviewDocs">
+                                                                                <td>
+                                                                                    <span tooltip-placement="top" tooltip="{{doc.fileName}}">{{doc.fileName}}</span>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <span tooltip-placement="top" tooltip="{{doc.reviewID}}">{{doc.reviewID}}</span>
+                                                                                </td>
+                                                                                <td>
+                                                                                   {{doc.created | dateFormat }}
+                                                                                </td>
+                                                                                <td>
+                                                                                    <span tooltip-placement="top" tooltip="{{doc.createdBy.displayName}}">{{doc.createdBy.displayName}}</span>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <button type="button" ng-if="doc.fileType === 'application/pdf'" class="btn btn-default btn-circle" tooltip-placement="top" tooltip="View Document" onclick="angular.element(this).scope().viewDoc(this.value)" value="{{doc._id}}"><i class="glyphicon glyphicon-eye-open"></i></button>
+                                                                                    <button type="button" class="btn btn-primary btn-circle" tooltip-placement="top" tooltip="Download Document" onclick="angular.element(this).scope().downloadCRDoc(this.value)" value="{{doc._id}}"><i class="glyphicon glyphicon-download-alt"></i></button>
+                                                                                    <button type="button" access="reviews.write" class="btn btn-danger btn-circle" tooltip-placement="top" tooltip="Delete Document" onclick="angular.element(this).scope().deleteCRDoc(this.value)" value="{{doc._id}}"><i class="glyphicon glyphicon-remove"></i> </button>
+                                                                                </td>
+                                                                            </tr>
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                    <!-- Custody review document upload end -->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </tab>
+                                    <tab heading="Incident Management" ng-click="resetReviewForm();activateTab(2)" active="activeTab[2]">
+                                        <div class="wrapper wrapper-content animated fadeIn">
+                                            <div class="ibox-content">
+                                                <div ng-hide="hideInMgntForm" ng-form="addincidentMgntForm"
+                                                     class="p-lg">
+                                                    <fieldset ng-disabled="viewincidentMgntDetails">
+                                                        <div class="row">
+                                                            <div class="col-lg-6">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Incident Date *</label>
+                                                                    <div class="input-group date">
+                                                                        <input type="text" ng-model="incidentMgnt.date"
+                                                                               ng-disabled="viewincidentMgntDetails"
+                                                                               reentrycurrentdatepicker
+                                                                               class="form-control" name="date"
+                                                                               mask="99-99-9999"
+                                                                               placeholder="mm-dd-yyyy"
+                                                                               ng-required="true" ng-pattern=regexpDate>
+                                                                        <span class="input-group-addon"><i
+                                                                                class="fa fa-calendar"></i></span>
+                                                                    </div>
+                                                                    <p class="help-block"
+                                                                       ng-if="addincidentMgntForm.date.$error.required">
+                                                                        Incident Date is required</p>
+                                                                    <p class="help-block"
+                                                                       ng-if="addincidentMgntForm.date.$error.pattern">
+                                                                        Please enter valid date</p>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-6" show-errors>
+                                                                <label>Incident Name </label>
+                                                                <input type="text"
+                                                                       ng-model="incidentMgnt.incidentName" ng-maxlength="50"
+                                                                       ng-disabled="viewincidentMgntDetails"
+                                                                       class="form-control"
+                                                                       name="incidentName">
+                                                                <p class="help-block"
+                                                                   ng-if="addincidentMgntForm.incidentName.$error.maxlength">
+                                                                    Incident Name should be less than 50
+                                                                    characters</p>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-lg-6">
+                                                                <div class="row">
+                                                                    <div class="form-group">
+                                                                        <div class="col-lg-12">
+                                                                            <label>Type of Incident</label>
+                                                                        </div>
+                                                                        <div class="col-lg-4">
+                                                                            <div class="form-group">
+                                                                                <input type="radio"
+                                                                                       name="typeOfIncident" icheck
+                                                                                       ng-model="incidentMgnt.typeOfIncident"
+                                                                                       ng-disabled="viewincidentMgntDetails"
+                                                                                       value="violent"> Violent
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-4">
+                                                                            <div class="form-group">
+                                                                                <input type="radio"
+                                                                                       name="typeOfIncident" icheck
+                                                                                       ng-model="incidentMgnt.typeOfIncident"
+                                                                                       ng-disabled="viewincidentMgntDetails"
+                                                                                       value="Non-violent"> Non-Violent
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-4">
+                                                                            <div class="form-group">
+                                                                                <input type="radio"
+                                                                                       name="typeOfIncident" icheck
+                                                                                       ng-model="incidentMgnt.typeOfIncident"
+                                                                                       ng-disabled="viewincidentMgntDetails"
+                                                                                       value="other"> Other
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <!--<div class="col-lg-6">
+                                                                <div class="form-group" show-errors>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <label>Number of persons involved </label>
+                                                                            <input type="number"
+                                                                                   ng-model="incidentMgnt.involvedPerson" min="1" ng-pattern="regexpCost" ng-maxlength="6"
+                                                                                   ng-disabled="viewincidentMgntDetails"
+                                                                                   class="form-control"
+                                                                                   name="involvedPerson">
+                                                                            <p class="help-block" ng-if="addincidentMgntForm.involvedPerson.$error.pattern">Number of persons involved should contain digits only</p>
+                                                                            <p class="help-block" ng-if="addincidentMgntForm.involvedPerson.$error.maxlength">Number of persons involved should be less than 6 digits</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>-->
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-lg-6" ng-if="incidentMgnt.typeOfIncident == 'other'">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Specify Other (Max. 100)</label>
+                                                                    <input id="othertypeOfIncident" name="othertypeOfIncident" ng-model="incidentMgnt.othertypeOfIncident" ng-disabled="viewincidentMgntDetails" type="text" class="form-control" ng-maxlength="100">
+                                                                    <p class="help-block" ng-if="addincidentMgntForm.othertypeOfIncident.$error.maxlength">Other should be less than 100 characters</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-lg-12">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Incident Notes (Max. 1500)</label>
+                                                                    <textarea rows="7" ng-model="incidentMgnt.incidentNote" name="incidentNote" ng-disabled="viewincidentMgntDetails" ng-maxlength="1500" class="form-control"></textarea>
+                                                                    <p class="help-block" ng-if="addincidentMgntForm.incidentNote.$error.maxlength">Incident Notes should be less than 1500 characters</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-lg-6">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Resolution Steps (Max. 500)</label>
+                                                                    <textarea rows="5" ng-model="incidentMgnt.resolutionSteps" name="resolutionSteps" ng-disabled="viewincidentMgntDetails" ng-maxlength="500" class="form-control"></textarea>
+                                                                    <p class="help-block" ng-if="addincidentMgntForm.resolutionSteps.$error.maxlength">Resolution Steps should be less than 500 characters</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <button class="btn btn-primary" type="submit"
+                                                                access="reviews.write"
+                                                                ng-if="!incidentMgntedit && !viewincidentMgntDetails"
+                                                                ng-click="addIncidentManagement(addincidentMgntForm)">
+                                                            Add
+                                                        </button>
+                                                        <button class="btn btn-info" type="button"
+                                                                access="reviews.write" ng-if="incidentMgntedit"
+                                                                ng-click="updateIncidentMgnt(addincidentMgntForm)">
+                                                            Update
+                                                        </button>
+                                                        <button class="btn btn-warning" type="button"
+                                                                access="reviews.write" ng-if="incidentMgntedit"
+                                                                ng-click="cancelReviewUpdate()">Cancel
+                                                        </button>
+                                                    </fieldset>
+                                                    <button class="btn btn-warning" type="button"
+                                                            ng-if="viewincidentMgntDetails"
+                                                            ng-click="setIncidentMgnt()">Cancel
+                                                    </button>
+                                                </div>
+                                                <div class="ibox-content"
+                                                     ng-class="{'no-borders':hideInMgntForm==true}">
+                                                    <div>
+                                                        <div class="col-md-12 m-b-sm" ng-show="hideInMgntForm">
+                                                            <div class="row" ng-show="partiStatus"
+                                                                 ng-if="hideAddButton">
+                                                                <span ng-click="showAddForm('incident');"
+                                                                      class="btn btn-primary pull-right">Add Incident Management</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div ng-if="incidentMgntType">
+                                                        <table datatable="" dt-options="dtOptionsPINC" style="width:100%"
+                                                               dt-instance="dtInstancePINCCall"
+                                                               dt-columns="dtColumnsPINC"
+                                                               dt-column-defs="dtColumnDefs"
+                                                               class="table table-striped table-bordered">
+                                                            <tfoot>
+                                                            <tr>
+                                                                <th>Incident Date</th>
+                                                                <th>Incident Name</th>
+                                                                <th>Type of Incident</th>
+                                                                <!--                                                            <th>Number of Persons Involved</th>-->
+                                                                <th></th>
+                                                            </tr>
+                                                            </tfoot>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </tab>
+                                    <tab heading="Program Update" ng-click="resetReviewForm();activateTab(3);getRivwDocByTab()" active="activeTab[3]">
+                                        <div class="wrapper wrapper-content animated fadeIn" ng-init="getUserRegions();">
+                                            <div class="ibox-content">
+                                                <div ng-form="addProgramReviewForm" ng-hide="hidePUpdateForm" class="p-lg">
+                                                    <fieldset ng-disabled="viewProgramReviewDetails">
+                                                        <div class="row">
+                                                            <div class="col-lg-6">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Review Topic *</label>
+                                                                    <input name="topic" class="form-control" ng-model="programReview.topic" ng-required="true" placeholder="Review Topic">
+                                                                    <p class="help-block" ng-if="addProgramReviewForm.topic.$error.required">Review topic is required</p>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-6">
+                                                                <label>Time Spent with Client </label>
+                                                                <input type="text" name="timeSpent" ng-model="programReview.timeSpent" class="form-control" list="spentTimesPR" ng-maxlength="200">
+                                                                <datalist id="spentTimesPR">
+                                                                    <option ng-repeat="time in times" value="{{ time }}">
+                                                                </datalist>
+                                                                <p class="help-block" ng-if="addProgramReviewForm.timeSpent.$error.maxlength">Time spent should be less than 200 characters</p>
+                                                                <!--<div class="input-group">
+                                                                    <input type="text" class="form-control" ng-model="custodyReview.timeSpent">
+                                                                    <div class="input-group-btn">
+                                                                        <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown"><span class="caret"></span></button>
+                                                                        <ul class="dropdown-menu">
+                                                                            <li ng-repeat="time in times" class="input-lg"><a href="#" ng-click="changeTime(time)">{{time}}</a></li>
+                                                                        </ul>
+                                                                    </div>
+                                                                </div>-->
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-lg-6">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Service Region *</label>
+                                                                    <select name="region" ng-model="programReview.region" ng-disabled="programReviewedit" class="form-control"
+                                                                            ng-options="region._id as region.regionDesc for region in regions"
+                                                                            ng-required="true" ng-change="programReview.initiative='';programReview.track='';programReview.supplier='';getAssignedInitByPart(common.participantID, programReview.region)">
+                                                                        <option value="" ng-selected="true">&#45;&#45; Select &#45;&#45;</option>
+                                                                    </select>
+                                                                    <p class="help-block" ng-if="addProgramReviewForm.region.$error.required">Service Region
+                                                                        is required</p>
+                                                                </div>
+                                                            </div>
+                                                           <div class="col-lg-6">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Initiative *</label>
+                                                                    <select name="initiative" ng-model="programReview.initiative" class="form-control" ng-required="true" ng-options="init._id as init.initiative for init in assignedInitByPart"
+                                                                            ng-change="programReview.track='';programReview.supplier='';getSupplierByAssigendInitPart(common.participantID, programReview.initiative, programReview.region)">
+                                                                        <option value="" ng-selected="true">-- Select --</option>
+                                                                    </select>
+                                                                    <p class="help-block" ng-if="addProgramReviewForm.initiative.$error.required">Initiative is required</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                            <div class="row">
+                                                            <div class="col-lg-6">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Partner *</label>
+                                                                    <select name="supplier" ng-model="programReview.supplier" class="form-control" ng-required="true" ng-options="supplier._id as supplier.name for supplier in assignedSupplierByInitPart"
+                                                                            ng-change="programReview.track='';getPgmReviewTracks(common.participantID, programReview.initiative, programReview.supplier, programReview.region)">
+                                                                        <option value="" ng-selected="true">-- Select --</option>
+                                                                    </select>
+                                                                    <p class="help-block" ng-if="addProgramReviewForm.supplier.$error.required">Partner is required</p>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-6">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Track *</label>
+                                                                    <!--<select name="track" ng-model="programReview.track" class="form-control" ng-required="true" ng-options="trackDet.track as trackDet.track for trackDet in trackDetails">
+                                                                        <option value="" ng-selected="true">&#45;&#45; Select &#45;&#45;</option>
+                                                                    </select>
+                                                                    <p class="help-block" ng-if="addProgramReviewForm.track.$error.required">Track is required</p>-->
+                                                                    <select name="track" ng-model="programReview.track" class="form-control" ng-required="true">
+                                                                        <option value="" ng-selected="true">-- Select --</option>
+                                                                        <option ng-repeat="trackDet in trackDetails" value="{{trackDet.track}}" ng-selected="trackDet.track == programReview.track">{{trackDet.track}}</option>
+                                                                    </select>
+                                                                    <p class="help-block" ng-if="addProgramReviewForm.track.$error.required">Track is required</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-lg-6">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Date of Review *</label>
+                                                                    <div class="input-group date">
+                                                                        <input id="sdate" name="sdate" class="form-control" reentrydatepicker ng-model="programReview.date" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-required="true" ng-pattern="regexpDate" ng-change="checkPgmRDate(addProgramReviewForm)">
+                                                                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                                    </div>
+                                                                    <p class="help-block" ng-if="addProgramReviewForm.sdate.$error.required">Date of review is required</p>
+                                                                    <p class="help-block" ng-if="addProgramReviewForm.sdate.$error.pattern">Please enter valid date</p>
+                                                                    <p class="help-block" ng-if="addProgramReviewForm.sdate.$error.invalidPgmRDate">Review date should be less than or equal to current date</p>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-6">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Program Frequency  *</label>
+                                                                    <select name="type" ng-model="programReview.type" class="form-control" ng-required="true">
+                                                                        <option value="" ng-selected="true">-- Select --</option>
+                                                                        <option value="Monthly">Monthly</option>
+                                                                        <option value="Biweekly">Biweekly</option>
+                                                                        <option value="Weekly">Weekly</option>
+                                                                    </select>
+                                                                    <p class="help-block" ng-if="addProgramReviewForm.type.$error.required">Program Frequency is required</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                            <div class="row">
+                                                            <div class="col-lg-6">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Reviewed By *</label>
+                                                                    <ui-select  name="reviewer" multiple ng-model="programReview.reviewedBy" theme="bootstrap" sortable="true" close-on-select="false" ui-select-required>
+                                                                        <ui-select-match placeholder="">{{$item.firstName+' '+$item.lastName}}</ui-select-match>
+                                                                        <ui-select-choices repeat="user in rolesAndUsers | propsFilter: { firstName: $select.search,lastName: $select.search} ">
+                                                                            <div ng-bind-html="user.firstName+' '+user.lastName | highlight: $select.search"></div>
+                                                                            <small>
+                                                                                Role: <span class="roles-option"
+                                                                                            ng-bind-html="' '+user.roles.join(', ')| highlight: $select.search"></span>
+                                                                            </small>
+                                                                        </ui-select-choices>
+                                                                    </ui-select>
+                                                                    <p class="help-block" ng-if="addProgramReviewForm.reviewer.$invalid">Reviewed by is required</p>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-6">
+                                                                <div class="row">
+                                                                    <div class="form-group" show-errors>
+                                                                        <div class="col-lg-12">
+                                                                            <label>Additional Costs? *</label>
+                                                                        </div>
+                                                                        <div class="col-lg-4">
+                                                                            <div class="form-group">
+                                                                                <input type="radio"
+                                                                                       name="isAdditionalCost" icheck
+                                                                                       ng-model="programReview.isAdditionalCost"
+                                                                                       ng-disabled="viewProgramReviewDetails"
+                                                                                       ng-value="true"
+                                                                                       ng-required="true"> Yes
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-4">
+                                                                            <div class="form-group">
+                                                                                <input type="radio"
+                                                                                       name="isAdditionalCost" icheck
+                                                                                       ng-model="programReview.isAdditionalCost"
+                                                                                       ng-disabled="viewProgramReviewDetails"
+                                                                                       ng-change="clearCost('programReview')"
+                                                                                       ng-value="false"
+                                                                                       ng-required="true"> No
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-12">
+                                                                            <p class="help-block"
+                                                                               ng-if="addProgramReviewForm.isAdditionalCost.$error.required">
+                                                                                Additional cost is required</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div ng-if="programReview.isAdditionalCost">
+                                                            <div class="ib-contents">
+                                                            <div class="row">
+                                                                <div class="col-lg-6">
+                                                                    <div class="form-group" show-errors>
+                                                                        <label>Need * </label>
+                                                                        <input type="text" class="form-control"
+                                                                               name="need"
+                                                                               ng-model="programReview.need"
+                                                                               ng-maxlength="200"
+                                                                               ng-disabled="viewProgramReviewDetails"
+                                                                               ng-required="(programReview.isAdditionalCost)?'true':'false'">
+                                                                        <p class="help-block"
+                                                                           ng-if="addProgramReviewForm.need.$error.maxlength">
+                                                                            Need should be less than 200 characters</p>
+                                                                        <p class="help-block"
+                                                                           ng-if="addProgramReviewForm.need.$error.required">
+                                                                            Need is required</p>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-lg-6">
+                                                                    <div class="form-group" show-errors>
+                                                                        <label>Cost * </label>
+                                                                        <input type="text" class="form-control"
+                                                                               name="additionalCost"
+                                                                               ng-model="programReview.additionalCost"
+                                                                               ng-disabled="viewProgramReviewDetails"
+                                                                               ng-required="(programReview.isAdditionalCost)?'true':'false'"
+                                                                               ng-pattern="regexpCost">
+                                                                        <p class="help-block"
+                                                                           ng-if="addProgramReviewForm.additionalCost.$error.required">
+                                                                            Cost is required</p>
+                                                                        <p class="help-block"
+                                                                           ng-if="addProgramReviewForm.additionalCost.$error.pattern">
+                                                                            Cost should contain digits only</p>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="row">
+                                                                <div class="col-lg-6">
+                                                                    <div class="form-group">
+                                                                        <label>Grant and Donations Sources </label>
+                                                                        <ui-select name="gdSource"  multiple ng-model="programReview.gdSource" theme="bootstrap" ng-disabled="viewCustodyReviewDetails" sortable="true" close-on-select="false"  on-select=""  on-remove="">
+                                                                                <ui-select-match placeholder="">{{$item.gdSourceDesc}} </ui-select-match>
+                                                                                <ui-select-choices repeat="gdSource._id as gdSource in gdSources | propsFilter: {gdSourceDesc: $select.search}">
+                                                                            <div ng-bind-html="gdSource.gdSourceDesc | highlight: $select.search"></div>
+                                                                                </ui-select-choices>
+                                                                        </ui-select>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-lg-12">
+                                                                <div class="form-group" show-errors>
+                                                                    <label>Additional Notes (Max. 5000)</label>
+                                                                    <textarea rows="7" ng-model="programReview.notes" name="notes" ng-maxlength="5000" class="form-control"></textarea>
+                                                                    <p class="help-block" ng-if="addProgramReviewForm.notes.$error.maxlength">Additional notes should be less than 5000 characters</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <button class="btn btn-primary" type="submit" access="reviews.write" ng-if="!programReviewedit && !viewProgramReviewDetails" ng-click="addProgramReview(addProgramReviewForm)">Add</button>
+                                                        <button class="btn btn-info" type="button" access="reviews.write" ng-if="programReviewedit" ng-click="updateProgramReview(addProgramReviewForm)">Update</button>
+                                                        <button class="btn btn-warning" type="button" access="reviews.write" ng-if="programReviewedit" ng-click="cancelReviewUpdate()">Cancel</button>
+                                                    </fieldset>
+                                                    <button class="btn btn-warning" type="button" ng-if="viewProgramReviewDetails" ng-click="setProgramReview()">Cancel</button>
+                                                </div>
+                                                <div class="ibox-content" ng-class="{'no-borders':hidePUpdateForm==true}">
+                                                    <div style="padding-left: 5px;padding-right: 5px">
+                                                        <div class="col-md-12 m-b-sm" ng-show="hidePUpdateForm">
+                                                            <div class="row" ng-show="partiStatus" ng-if="hideAddButton">
+                                                                <span ng-click="showAddForm('program');" class="btn btn-primary pull-right">Add Program Update</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-12 h-scroll" ng-if="programupReviews">
+                                                            <table datatable="" dt-options="dtOptionsPU" dt-instance="dtInstancePUCall" dt-columns="dtColumnsPU" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered">
+                                                                <tfoot>
+                                                                <tr>
+                                                                    <th>Date of Review</th>
+                                                                    <th>Program Frequency</th>
+                                                                    <th>Reference Number</th>
+                                                                    <th>Reviewed By</th>
+                                                                    <th></th>
+                                                                </tr>
+                                                                </tfoot>
+                                                            </table>
+                                                        </div>
+
+                                                    </div>
+                                                    <div style="padding-left: 5px;padding-right: 5px">
+                                                        <h3>Attachments: </h3>
+                                                    </div>
+                                                    <div class="wizard">
+                                                        <div class="content" ng-show="partiStatus">
+                                                            <div ng-form="puform"  class="p-lg">
+                                                                <div class="row">
+                                                                    <div class="col-lg-6">
+                                                                        <div class="form-group" show-errors>
+                                                                            <label>File Name *</label>
+                                                                            <input  name="fileName" ng-model="pReviewDoc.fileName" type="text" class="form-control" ng-required="true" ng-maxlength="50">
+                                                                            <p class="help-block" ng-if="puform.fileName.$error.required">File Name is required</p>
+                                                                            <p class="help-block" ng-if="puform.fileName.$error.maxlength">File Name should be less than 50 characters</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-lg-6">
+                                                                        <div class="form-group">
+                                                                            <label>Reference Number </label>
+                                                                            <select name="reviewID" ng-model="pReviewDoc.reviewID" class="form-control" ng-options="pgmSprtId for pgmSprtId in pgmRivwAtchmtSuprtIds">
+                                                                                <option value="" ng-selected="true">-- Select --</option>
+                                                                            </select>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-lg-6">
+                                                                        <div class="form-group" show-errors>
+                                                                            <label>Choose File *</label>
+                                                                            <input type="file" ngf-select ng-model="pReviewDoc.document" name="document" accept=".pdf,.doc,.docx,.xlsx,.txt,.png,.jpg"
+                                                                                   ngf-max-size="4MB" ngf-model-invalid="errorFile" ng-required="true" ngf-pattern=".pdf,.doc,.docx,.xlsx,.txt,.png,.jpg">
+                                                                            <i>Max Size: 4MB</i><br />
+                                                                            <i>File Extension: .pdf, .doc, .docx, .xlsx, .txt, .png, .jpg</i>
+                                                                            <p class="help-block" ng-if="puform.document.$error.required">Please select file</p>
+                                                                            <p class="help-block" ng-if="puform.document.$error.maxSize">File too large: {{errorFile.size / 1000000|number:1}}MB(max 4MB)</p>
+                                                                            <p class="help-block" ng-if="puform.document.$error.pattern">Invalid file format</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <br>
+                                                                <button type="button" ng-if="hideAddButton" ng-click="uploadPRDocument(puform)" class="btn btn-primary" access="reviews.write">Upload</button>
+                                                                <button type="button" ng-click="cancelPRDocUpload()" class="btn btn-warning" access="reviews.write">Cancel</button>
+                                                            </div>
+                                                        </div>
+                                                        <div style="padding-left: 5px;padding-right: 5px">
+                                                            <div class="row">
+                                                                <div class="col-lg-12" style="margin-top:10px">
+                                                                    <div class="h-scroll">
+                                                                        <table datatable="ng" dt-options="dtOptionsPgmReviw" dt-column-defs="dtColumnDefsPgmReviw" class="table table-striped table-bordered table-hover dataTables-example">
+                                                                            <thead>
+                                                                            <tr>
+                                                                                <th>File Name</th>
+                                                                                <th>Reference Number</th>
+                                                                                <th>Uploaded On</th>
+                                                                                <th>Uploaded By</th>
+                                                                                <th>Action</th>
+                                                                            </tr>
+                                                                            </thead>
+                                                                            <tbody>
+                                                                            <tr ng-repeat="doc in pReviewDocs">
+                                                                                <td>
+                                                                                    <span tooltip-placement="top" tooltip="{{doc.fileName}}">{{doc.fileName}}</span>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <span tooltip-placement="top" tooltip="{{doc.reviewID}}">{{doc.reviewID}}</span>
+                                                                                </td>
+                                                                                <td>
+                                                                                    {{doc.created | dateFormat }}
+                                                                                </td>
+                                                                                <td>
+                                                                                    <span tooltip-placement="top" tooltip="{{doc.createdBy.displayName}}">{{doc.createdBy.displayName}}</span>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <button type="button" ng-if="doc.fileType === 'application/pdf'" class="btn btn-default btn-circle" tooltip-placement="top" tooltip="View Document" onclick="angular.element(this).scope().viewDoc(this.value)" value="{{doc._id}}"><i class="glyphicon glyphicon-eye-open"></i></button>
+                                                                                    <button type="button" class="btn btn-primary btn-circle" tooltip-placement="top" tooltip="Download Document" onclick="angular.element(this).scope().downloadPRDoc(this.value)" value="{{doc._id}}"><i class="glyphicon glyphicon-download-alt"></i></button>
+                                                                                    <button type="button" access="reviews.write" class="btn btn-danger btn-circle" tooltip-placement="top" tooltip="Delete Document" onclick="angular.element(this).scope().deletePRDoc(this.value)" value="{{doc._id}}"><i class="glyphicon glyphicon-remove"></i> </button>
+                                                                                </td>
+                                                                            </tr>
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </tab>
+                                </tabset>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+

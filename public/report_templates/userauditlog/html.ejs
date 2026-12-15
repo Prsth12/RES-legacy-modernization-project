@@ -1,0 +1,35 @@
+<div id="pageHeader-first"><h2>User Audit Log Report</h2></div>
+
+<table width='100%' class='report'>
+    <tr>
+        <th>User Name </th>
+        <th>Email Address </th>
+        <th>Status </th>
+        <th>Last Log-in Date </th>
+        <th>Last Log-in Time </th>
+    </tr>
+<%
+    for(var i=0; i < arr.length; i++) {
+
+%>
+    <tr>
+
+       <td><%= arr[i].firstName %> <%= arr[i].lastName %></td>
+        <td><%= arr[i].email %></td>
+        <td><%= arr[i].status %></td>
+        <td><% if(arr[i].lastLoginDate) { %>
+                    <%= moment(arr[i].lastLoginDate).format('MM-DD-YYYY') %>
+                    <% } else { %>
+                    <%=  '' %>
+                    <% } %>
+                </td>
+        <td><% if(arr[i].lastLoginDate) { %>
+                    <%= moment(arr[i].lastLoginDate).format('HH:mm') %>
+                    <% } else { %>
+                    <%=  '' %>
+                    <% } %>
+                </td>
+    </tr>
+
+<%}%>
+</table>

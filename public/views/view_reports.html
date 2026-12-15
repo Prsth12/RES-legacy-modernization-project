@@ -1,0 +1,84 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-5 col-sm-3">
+        <h2>Munission SSP Reports</h2>
+    </div>
+    <div class="col-lg-5 col-sm-5">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Reports</a>
+            </li>
+            <li class="active">
+                <strong>Analytics and Graphs</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2 col-sm-4">
+            <span class="pull-right" style="margin-top:8px">
+                <a ng-click="generateAnalyticsPdf('analyticsGraphs-pnt-content','Analytics and Graphs')" class="export-link">
+                    <i class="glyphicon glyphicon-download-alt"></i> 
+                    Export as PDF</a>
+            </span>
+        </div>
+</div>
+<div name="analyticsGraphs-pnt-content" class="wrapper wrapper-content animated fadeInRight"
+    ng-init="piechart.participantsBy = 'Race'; reviewByYear = currentYear; loadGraphs()">
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title" name="analyticsGraphs-pnt-content-info-client">
+                    <b>Clients</b>
+                    <span style="float: right">
+                        <select name="participantsBy" ng-model="piechart.participantsBy"
+                            ng-change="generatePieChart(piechart.participantsBy)">
+                            <option ng-repeat="type in types" value="{{type}}"
+                                ng-selected="piechart.participantsBy == type">{{type}}</option>
+                        </select>
+                    </span>
+                </div>
+                <div class="ibox-content h-scroll">
+                    <div class="h-scroll" name="analyticsGraphs-pnt-content-chart-client">
+                        <highchart style="width: 400px;height: 400px;" align="right" id="participantsPieChart"
+                            config="participantsPieChartConfig"></highchart>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title" name="analyticsGraphs-pnt-content-info-review">
+                    <b>Clients By Contacts and Reviews</b>
+                    <label style="float: right">Choose Year :
+                        <select name="year" ng-model="reviewByYear" ng-change="getParticipantsByReviews(reviewByYear)">
+                            <option ng-repeat="year in years" value="{{year}}" ng-selected="year== reviewByYear">
+                                {{year}}</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="ibox-content h-scroll">
+                    <div class="span10" name="analyticsGraphs-pnt-content-chart-review">
+                        <highchart style="width: 425px;height: 400px" id="participantsByReviewsID"
+                            config="participantsByReviewsConfig"></highchart>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-10">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title" name="analyticsGraphs-pnt-content-info-program">
+                    <b>Program Participation by Service Type</b>
+                </div>
+                <div class="ibox-content h-scroll">
+                    <div class="span10" name="analyticsGraphs-pnt-content-chart-program">
+                        <highchart style="width: 650px;height: 400px" id="pgmPrtptnBySrveType"
+                            config="pgmPrtptnBySrveTypeConfig"></highchart>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

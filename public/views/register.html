@@ -1,0 +1,108 @@
+<!--
+<div class="middle-box text-center loginscreen   animated fadeInDown">
+    <div>
+        <div>
+
+            <h1 style="font-size: 105px;" class="logo-name">RSaaS+</h1>
+
+        </div>
+        <h3>Register to RSaaS+</h3>
+        <p>Create account to see it in action.</p>
+        <form class="m-t" role="form" action="#">
+            <div class="form-group">
+                <select chosen id="clients" placeholder="Client Name" class="form-control chosen-select" tabindex="4" ng-model="user.clientID" ng-options="s for s in clients">
+                </select>
+            </div>
+            <div class="form-group">
+                <input type="text" ng-model="user.name.first" class="form-control" placeholder="First Name" required="">
+            </div>
+            <div class="form-group">
+                <input type="text" ng-model="user.name.last" class="form-control" placeholder="Last Name" required="">
+            </div>
+            <div class="form-group">
+                <input type="text" ng-model="user.name.display" class="form-control" placeholder="Display Name" required="">
+            </div>
+            <div class="form-group">
+                <input type="email" ng-model="user.email" class="form-control" placeholder="Email" required="">
+            </div>
+            <div class="form-group">
+                <input type="password" ng-model="user.password" class="form-control" placeholder="Password" required="">
+            </div>
+            <div class="form-group">
+                <div class="checkbox i-checks"><label> <input type="checkbox"><i></i> Agree the terms and policy </label></div>
+            </div>
+            <p class="text-danger">
+                <small ng-if="user.loginError">{{user.loginError}}</small>
+            </p>
+            &lt;!&ndash; button type="submit" class="btn btn-primary block full-width m-b">Register</button &ndash;&gt;
+            <button type="button" class="btn btn-primary block full-width m-b" data-ng-click="registerUser()">Register</button>
+
+            <p class="text-muted text-center"><small>Already have an account?</small></p>
+            <a class="btn btn-sm btn-white btn-block" href="/#/login_two_columns">Login</a>
+        </form>
+        <p class="m-t"> <small>Reentry Application module we app framework base on Bootstrap 3 &copy; 2014</small> </p>
+    </div>
+</div>-->
+<div class="loginColumns animated fadeInDown">
+    <div class="row">
+
+        <div class="col-md-6">
+            <h2 class="font-bold">Welcome to RSaaS+</h2>
+
+            <p>
+                Perfectly designed and precisely prepared Munission SSP Software as a Service.
+            </p>
+
+            <p>
+                The Second Chance Act of 2007 proposes to mitigate this problem by supporting Munission SSP of incarcerated individuals back into society.
+            </p>
+
+            <p>
+                The entire workflow is managed through the Munission SSP software.
+            </p>
+
+            <p>
+                <small>To statistically understand the program impact and measure program outcomes, data for each participant is analyzed stored to enable users to produce reports.</small>
+            </p>
+
+        </div>
+        <div class="col-md-6">
+            <div class="ibox-content">
+                <form class="m-t" role="form" action="#">
+                    <div class="form-group">
+                        <input type="email" ng-model="user.username" class="form-control" placeholder="Username" required="">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" ng-model="user.password" class="form-control" placeholder="Password" required="">
+                    </div>
+                    <button type="button" class="btn btn-primary block full-width m-b" data-ng-click="authenticate()">Login</button>
+                    <!-- button type="submit" class="btn btn-primary block full-width m-b">Login</button -->
+
+                    <p class="text-danger">
+                        <small ng-if="user.invalid">{{::user.loginError}}</small>
+                    </p>
+                    <a href="/#/forgot_password">
+                        <small>Forgot password?</small>
+                    </a>
+
+                    <p class="text-muted text-center">
+                        <small>Do not have an account?</small>
+                    </p>
+                    <a class="btn btn-sm btn-white btn-block" href="/#/register">Create an account</a>
+                </form>
+                <p class="m-t">
+                    <small>Munission SSP Application module we app framework base on Bootstrap 3 &copy; 2014</small>
+                </p>
+            </div>
+        </div>
+    </div>
+    <hr/>
+    <div class="row">
+        <div class="col-md-6">
+            Copyright Datacaliper
+        </div>
+        <div class="col-md-6 text-right">
+            <small>© 2014-2015</small>
+        </div>
+    </div>
+</div>

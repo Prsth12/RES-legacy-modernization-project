@@ -1,0 +1,78 @@
+<div class="passwordBox animated fadeInDown">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox-content">
+                <h3 class="font-bold">OTP Verification</h3>
+                <hr />
+                <p>
+                    Enter the verification code we sent to your mobile number: &nbsp; <u><b>{{$state.params.phone}}</b></u>
+                </p>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <form class="m-t" role="form" name="verificationForm"  ng-submit="signInVerification(verificationForm)" novalidate>
+                            <div class="row">
+                                <div class="col-lg-2 text-center">
+                                    <i class="fa fa-mobile fa-5x"></i>
+                                </div>
+                                <div class="col-lg-9">
+                                    <div class="form-group" show-errors>
+                                        <input type="password" name="verificationCode" class="form-control" placeholder="Verification Code"  ng-model="user.verificationCode" ng-required="true" mask="999999" restrict="reject" ng-pattern="/^[0-9]{6}$/" >
+                                        <p class="help-block" ng-if="verificationForm.verificationCode.$error.required">Verification code is required.</p>
+                                        <p class="help-block" ng-if="verificationForm.verificationCode.$error.pattern">Verification code should be 6 digits</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <!--<div class="col-lg-2 text-center"></div>
+                                <div class="col-lg-3">
+                                    <div class="form-group pull-left">
+                                        &lt;!&ndash;<button type="button" class="btn btn-success" ng-click="resendVerificationCode()">Resend</button>&ndash;&gt;
+                                        Forgot code? <a ng-click="resendVerificationCode()">Click here</a> to Resend. Remember you need to have access to your mobile / landline.
+                                    </div>
+                                    &lt;!&ndash;<div class="form-group pull-left">
+                                        <button type="button" class="btn btn-info" ng-click="signInVerificationVoice()">Call me with a code</button>
+                                    </div>&ndash;&gt;
+                                </div>-->
+                                <div class="col-lg-6 pull-right">
+                                    <div class="form-group ">
+                                        <button type="submit" class="btn btn-primary">Verify</button>
+                                        <a ui-sref="landing" class="btn btn-warning" >Cancel</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="form-group pull-left">
+                                        <a ng-click="resendVerificationCode('SMS')">Resend via TEXT</a> / <a ng-click="resendVerificationCode('VOICE')">Resend via VOICE</a>.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row m-b-md">
+                                <div class="col-lg-12">
+                                    <div class="col-lg-12 alert-message alert-message-notice">
+                                        <p>Resend code via Text - only available for mobile numbers.</p>
+                                        <p>Resend code via Voice - available for all phone numbers.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--<div class="row">
+                                <div class="col-lg-12">
+                                    <a ng-click="lostPhone()">Lost your phone?</a>
+                                </div>
+                            </div>-->
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr/>
+    <!--<div class="row">
+        <div class="col-md-8">
+            Copyrights: Reentry Software LLC
+        </div>
+        <div class="col-md-4 text-right">
+            <small>&copy; 2017</small>
+        </div>
+    </div>-->
+</div>

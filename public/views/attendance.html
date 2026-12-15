@@ -1,0 +1,221 @@
+<div class="row wrapper border-bottom white-bg page-heading" ng-init="resetInmateProgramForm()">
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <h2>Attendance</h2>
+    </div>
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="programming.view_attendances">Attendance</a>
+            </li>
+            <li class="active">
+                <strong>Add Attendance</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn" ng-init="getRegionsForAssignments()">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Add Attendance</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="content">
+                        <form role="form" name="attendanceForm" confirm-on-exit novalidate>
+                            <div class="row">
+                                <div class="col-lg-4 col-sm-6">
+                                    <div class="form-group" show-errors>
+                                        <label> Service Region *</label>
+                                        <select select2 name="region" ng-model="attendance.region" class="form-control" ng-required="true" ng-options="region._id as region.regionDesc for region in assignment_regions" ng-change="getAssignedInitiativesForAtnce(attendance.region)">
+                                            <option value="" ng-selected="true">-- Select --</option>
+                                        </select>
+                                        <p class="help-block" ng-if="attendanceForm.region.$error.required">Service Region is required</p>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-sm-6">
+                                    <div class="form-group" show-errors>
+                                        <label>Initiative *</label>
+                                        <select select2 name="initiative"  ng-model="attendance.initiative" class="form-control" ng-required="true"
+                                            ng-options="init._id as init.initiative for init in attendanceInitiatives" ng-change="getSupplierByAssignInit(attendance.region,attendance.initiative)">
+                                            <option value="" ng-selected="true">-- Select --</option>
+                                        </select>
+                                        <p class="help-block" ng-if="attendanceForm.initiative.$error.required">Initiative is required</p>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-sm-6">
+                                    <div class="form-group" show-errors>
+                                        <label>Partner *</label>
+                                        <select select2 name="supplier"  ng-model="attendance.supplier" class="form-control" ng-required="true"
+                                                ng-options="supplier._id as supplier.name for supplier in attendanceSuppliers" ng-change="getAttendanceTracks(attendance.region,attendance.initiative,attendance.supplier)">
+                                            <option value="" ng-selected="true">-- Select --</option>
+                                        </select>
+                                        <p class="help-block" ng-if="attendanceForm.supplier.$error.required">Partner is required</p>
+                                    </div>
+                                </div>
+                                <!--<div class="col-lg-4" ng-if="attendances.length > 0">
+                                    <div class="form-group">
+                                        <label>Date Of Attendance *</label>
+                                        <input type="text" name="date" ng-model="attendance.date" reentrydatepicker class="form-control" />
+                                    </div>
+                                </div>-->
+                            </div>
+
+                            <div class="row">
+                                <div class="col-lg-4 col-sm-6">
+                                    <div class="form-group" show-errors>
+                                        <label>Track *</label>
+                                        <select select2 name="track"  ng-model="attendance.track" class="form-control" ng-required="true" ng-options="track.track as track.track for track in attendanceTracks" ><!--ng-change="getCourseComp(attendance.initiative,attendance.supplier, attendance.track)"-->
+                                            <option value="" ng-selected="true">-- Select --</option>
+                                        </select>
+                                        <p class="help-block" ng-if="attendanceForm.track.$error.required">Tracks is required</p>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-sm-6" >
+                                    <div class="form-group" show-errors>
+                                        <label>From Date *</label>
+                                        <input type="text" reentrydatepicker class="form-control" name="startDate" ng-model="attendance.startDate" ng-required="true"
+                                               ng-change="calculateDateRange(attendanceForm,attendance.startDate, attendance.endDate)"/>
+                                        <p class="help-block" ng-if="attendanceForm.startDate.$error.required">Start date is required</p>
+                                        <!--<p class="help-block" ng-if="attendanceForm.startDate.$error.invaliddates">Start date and End date difference upto 7 days</p>-->
+                                        <!--<p class="help-block" ng-if="attendanceForm.startDate.$error.mismatch">Start date should comes before End date</p>-->
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-sm-6">
+                                    <div class="form-group" show-errors>
+                                        <label>To Date *</label>
+                                        <input type="text" reentrydatepicker class="form-control" name="endDate" ng-model="attendance.endDate" ng-required="true"
+                                               ng-change="calculateDateRange(attendanceForm,attendance.startDate, attendance.endDate)"/>
+                                        <p class="help-block" ng-if="attendanceForm.endDate.$error.required">End date is required</p>
+<!--                                        <p class="help-block" ng-if="attendanceForm.endDate.$error.invaliddates">End date can only be a week from Start date</p>-->
+                                        <p class="help-block" ng-if="attendanceForm.endDate.$error.mismatch">End date should come after Start date</p>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-sm-6">
+                                    <label></label>
+                                    <div class="form-group">
+                                        <button id="genattendance" class="btn btn-primary" ng-click="generateAttendance(attendanceForm)">Generate Attendance</button>
+                                    </div>
+                                </div>
+                            </div>
+                                <div ng-if="attendanceInfo.length > 0" class="pull-right">
+                                    <button class="btn btn-default" ng-disabled="currentPage == 1"
+                                            ng-click="viewAttendanceDates('previous')">Previous
+                                    </button>
+                                    <span>{{currentPage}} / {{pageLength}}</span>
+                                    <button class="btn btn-default" ng-disabled="currentPage >= pageLength"
+                                            ng-click="viewAttendanceDates('next')">Next
+                                    </button>
+                                </div>
+                            <br />
+                            <br />
+                            <br />
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="form-group h-scroll">
+                                        <table class="footable table table-stripped toggle-arrow-tiny res-table" data-page-size="10" ng-if="attendanceInfo.length > 0">
+                                            <thead>
+                                           <!-- <th>Select</th>-->
+                                            <th>Name</th>
+                                            <th>State/Federal ID</th>
+                                            <th>Enrollment Date</th>
+                                            <th>Completion Date</th>
+                                            <th>Disenroll Date</th>
+                                            <th>Case Notes</th>
+                                            <!--<th>Course Title</th>-->
+                                            <th ng-repeat="attdate in attendanceLogs">{{attdate.date | dateFormat}}<br>{{attdate.date | date : 'EEE'}}</th>
+                                            </thead>
+                                            <tbody>
+                                            <tr ng-repeat="part in attendanceInfo track by $index">
+                                                <!--<td><input type="checkbox" ng-model="participant[part._id]"></td>-->
+                                                <td>{{part.firstname}} {{part.lastname}}</td>
+                                                <td>{{part.state_federal}}</td>
+                                                <td>{{part.enrolldate | dateFormat}}</td>
+                                                <td>{{part.enddate | dateFormat}}</td>
+                                                <td>{{part.disenrolldate | dateFormat}}</td>
+                                                <td><textarea rows="2" ng-model="part.caseNotes" class="form-control" ng-disabled="part.caseNotesNA"></textarea> </td>
+                                                <!--<td>{{part.course}} </td>-->
+                                                <td ng-repeat="attend in part.log.slice(5 * (currentPage-1), 5 * currentPage) track by $index" ><!--<td ng-repeat="attend in part.log" ng-if="participant[part._id]">-->
+                                                    <span ng-if="attend.status == 'NA'">
+                                                        {{attend.status}}
+                                                    </span>
+                                                    <span ng-if="attend.status != 'NA'" ng-init="(!attend.status)?(attend.status='NIL'):(attend.status=attend.status)">
+                                                        <select ng-model="attend.status" ng-change="attend.status = attend.status" ng-disabled="attend.disabled" class="form-control">
+                                                            <option value="NIL">NIL</option>
+                                                            <option value="PRE">PRE</option>
+                                                            <option value="AB">AB</option>
+                                                        </select>
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <div ng-if="attendanceInfo.length > 0">
+                                            <button class="btn btn-default" ng-disabled="currentPage == 1"
+                                                    ng-click="viewAttendanceDates('previous')">Previous
+                                            </button>
+                                            <span>{{currentPage}} / {{pageLength}}</span>
+                                            <button class="btn btn-default" ng-disabled="currentPage >= pageLength"
+                                                    ng-click="viewAttendanceDates('next')">Next
+                                            </button>
+                                        </div>
+                                        </div>
+                                    <div class="pull-right" ng-if="attendanceInfo.length > 0">
+                                        <button class="btn btn-primary" access="attendances.write" ng-click="addAttendance(attendanceForm)">Add</button>
+                                        <button class="btn btn-warning" ng-click="cancelAttendance()">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--<div class="row">
+                                <div class="col-lg-12">
+                                    <div class="form-group">
+                                        <table class="footable table table-stripped toggle-arrow-tiny" data-page-size="10">
+                                            <thead>
+                                            <tr>
+                                                <th>First Name</th>
+                                                <th>Last Name</th>
+                                                <th>Enrollment Date</th>
+                                                <th>Completion Date</th>
+                                                <th>Disenroll Date</th>
+                                                <th>Attendance Status</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr ng-repeat="attend in attendances">
+                                                <td>
+                                                    <span tooltip-placement="top" tooltip="{{attend.firstname}}">{{attend.firstname}}</span>
+                                                </td>
+                                                <td>
+                                                    <span tooltip-placement="top" tooltip="{{attend.lastname}}">{{attend.lastname}}</span>
+                                                </td>
+                                                <td>
+                                                    {{attend.assignments.enrolldate | date : "MM-dd-yyyy"}}
+                                                </td>
+                                                <td>
+                                                    {{attend.assignments.enddate | date : "MM-dd-yyyy"}}
+                                                </td>
+                                                <td>
+                                                    {{attend.assignments.disenrolldate | date : "MM-dd-yyyy"}}
+                                                </td>
+                                                <td>
+                                                    <input type="radio" icheck name="status{{attend.firstname}}{{attend.lastname}}" ng-value="'Present'" ng-model="attend.status"> Present
+                                                    <input type="radio" icheck name="status{{attend.firstname}}{{attend.lastname}}" ng-value="'Absent'" ng-model="attend.status"> Absent
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>-->
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

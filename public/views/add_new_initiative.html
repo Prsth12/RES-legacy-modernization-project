@@ -1,0 +1,539 @@
+<div class="row wrapper border-bottom white-bg page-heading" ng-init="resetInitiativeForm()">
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <h2>Munission SSP Initiatives</h2>
+    </div>
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="programming.view_initiatives">Munission SSP Initiatives</a>
+            </li>
+            <li class="active">
+                <strong>Add Initiative</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn" ng-init="getGDSources();">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Add Initiative</h5>
+                </div>
+                <div class="ibox-content wizard">
+                    <div class="wizard">
+                        <div class="content">
+                            <form role="form" name="initiative_form" ng-submit="addInitiative(initiative_form)" class="p-lg" confirm-on-exit novalidate>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Service Type *</label>
+                                            <select select2="" name="programname" ng-model="initiative.programname" class="form-control" ng-options="name._id as name.programNameDesc for name in allprograms" ng-required="true"
+                                                ng-change="getInitiativeLookupByProgram(initiative.programname, null)">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                            </select>
+                                            <p class="help-block" ng-if="initiative_form.programname.$error.required">Service type is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Initiative *</label>
+                                            <select select2 name="initiative" ng-model="initiative.initiativename" class="form-control" ng-required="true" ng-options="init as init.initiative for init in initiativelookups">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                            </select>
+                                            <p class="help-block" ng-if="initiative_form.initiative.$error.required">Initiative is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Partner *</label>
+                                            <select select2="" name="supplier" class="form-control" ng-model="initiative.supplier" ng-options="supplier._id as supplier.name for supplier in suppliers" ng-required="true" ng-change="getRegionBySupplier(initiative.supplier, null)">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                            </select>
+                                            <p class="help-block" ng-if="initiative_form.supplier.$error.required">Partner is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Track *</label>
+                                            <input id="track" name="track" ng-model="initiative.track" type="text" class="form-control" ng-required="true" ng-pattern="regexpRestrictSpecialChar">
+                                            <p class="help-block" ng-if="initiative_form.track.$error.required">Track is required</p>
+                                            <p class="help-block" ng-if="initiative_form.track.$error.pattern">/ not allowed</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Grant and Donations Sources </label>
+                                            <ui-select name="gdSource"  multiple ng-model="initiative.gdSource" theme="bootstrap" sortable="true" close-on-select="false"  on-select=""  on-remove="">
+                                                <ui-select-match placeholder="">{{$item.gdSourceDesc}} </ui-select-match>
+                                                <ui-select-choices repeat="gdSource._id as gdSource in gdSources | propsFilter: {gdSourceDesc: $select.search}">
+                                                    <div ng-bind-html="gdSource.gdSourceDesc | highlight: $select.search"></div>
+                                                </ui-select-choices>
+                                            </ui-select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="form-group">
+                                        <div class="col-lg-12">
+                                            <label>Is Continuous Program </label>
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <div class="form-group">
+                                                <input type="radio" icheck ng-value=true name="isContinuousPgm" ng-model="initiative.isContinuous" ng-change="clearInitEndDate(initiative_form)">&nbsp;Yes
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <div class="form-group">
+                                                <input type="radio" icheck ng-value=false  name="isContinuousPgm" ng-model="initiative.isContinuous" ng-change="clearInitEndDate(initiative_form)">&nbsp;No
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-12 PZero">
+                                        <div class="form-group">
+                                            <div class="col-lg-12">
+                                                <label>Is this an ASAM designated service? </label>
+                                            </div>
+                                            <div class="col-lg-2">
+                                                <div class="form-group">
+                                                    <input type="radio" icheck ng-value=true name="isASAM" ng-model="initiative.isASAM" ng-change="clearASAMLevel()">&nbsp;Yes
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2">
+                                                <div class="form-group">
+                                                    <input type="radio" icheck ng-value=false  name="isASAM" ng-model="initiative.isASAM" ng-change="clearASAMLevel()">&nbsp;No
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 PZero">
+                                        <div class="form-group" ng-if="initiative.isASAM">
+                                            <div class="col-lg-2">
+                                                <div class="form-group">
+                                                    <input type="checkbox" icheck value="Level 1" name="ASAMLevel1" ng-change="addASAMLevel('Level 1')" ng-model="initiative.ASAMLevel1">&nbsp;Level 1
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2">
+                                                <div class="form-group">
+                                                    <input type="checkbox" icheck value="Level 2"  name="ASAMLevel2" ng-change="addASAMLevel('Level 2')" ng-model="initiative.ASAMLevel2">&nbsp;Level 2
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2">
+                                                <div class="form-group">
+                                                    <input type="checkbox" icheck value="Level 3"  name="ASAMLevel3" ng-change="addASAMLevel('Level 3')" ng-model="initiative.ASAMLevel3">&nbsp;Level 3
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2">
+                                                <div class="form-group">
+                                                    <input type="checkbox" icheck value="Level 4"  name="ASAMLevel4" ng-change="addASAMLevel('Level 4')" ng-model="initiative.ASAMLevel4">&nbsp;Level 4
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Start Date </label>
+                                            <div class="input-group date">
+                                                <input name="startDate" class="form-control" reentrydatepicker ng-model="initiative.startDate" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-pattern="regexpDate" ng-change="initiativeStartEndValid(initiative_form)">
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                            <p class="help-block" ng-if="initiative_form.startDate.$error.pattern">Please enter valid date</p>
+                                            <p class="help-block" ng-if="initiative_form.startDate.$error.initiativeStartDate">Start date should be less than end date</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>End Date </label>
+                                            <div class="input-group date">
+                                                <input name="endDate" class="form-control" reentrydatepicker ng-model="initiative.endDate" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-pattern="regexpDate" ng-disabled="initiative.isContinuous" ng-change="initiativeStartEndValid(initiative_form)">
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                            <p class="help-block" ng-if="initiative_form.endDate.$error.pattern">Please enter valid date</p>
+                                            <p class="help-block" ng-if="initiative_form.endDate.$error.initiativeEndDate">End date should be greater than end date</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Service Contact Name *</label>
+                                            <input id="programContactName" name="programContactName" ng-model="initiative.programContactName" type="text" class="form-control" ng-pattern="regexpName" ng-maxlength="60" ng-required="true">
+                                            <p class="help-block" ng-if="initiative_form.programContactName.$error.required">Service contact name is required</p>
+                                            <p class="help-block" ng-if="initiative_form.programContactName.$error.pattern">Service contact name should contain alphabets only</p>
+                                            <p class="help-block" ng-if="initiative_form.programContactName.$error.maxlength">Service contact name should be less than 60 characters</p>
+                                        </div>
+                                    </div>
+                                    <!--<div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Service Contact Phone *</label>
+                                            <input name="phone" ng-model="initiative.phone" type="text" class="form-control" placeholder="xxx-xxx-xxxx" mask="999-999-9999" restrict="reject" ng-pattern="/^[0-9]{3}[/-][0-9]{3}[/-][0-9]{4}$/" ng-required="true">
+                                            <p class="help-block" ng-if="initiative_form.phone.$error.required">Service contact phone number is required</p>
+                                            <p class="help-block" ng-if="initiative_form.phone.$error.pattern">Service contact phone should be 10 digits</p>
+                                        </div>
+                                    </div>-->
+                                </div>
+
+                                <label>Service Contact Phone *</label>
+                                <div ng-repeat="phoneNum in phoneNums">
+                                    <div ng-form="iPhoneForm" novalidate>
+                                        <div class="row">
+                                            <div class="col-lg-4">
+                                                <div class="form-group" show-errors>
+                                                    <input name="phone" wi ng-model="phoneNum.phoneNum" type="text" class="form-control" placeholder="xxx-xxx-xxxx" mask="999-999-9999" restrict="reject" ng-required="true" ng-pattern="/^[0-9]{3}[/-][0-9]{3}[/-][0-9]{4}$/">
+                                                    <p class="help-block" ng-if="iPhoneForm.phone.$error.required">Service contact phone number is required</p>
+                                                    <p class="help-block" ng-if="iPhoneForm.phone.$error.pattern">Service contact phone should be 10 digits</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2">
+                                                <div class="form-group">
+                                                    <select name="type" class="form-control" ng-model="phoneNum.phoneType" ng-change="phoneNumSetting($index)">
+                                                        <option value="">-Select-</option>
+                                                        <option value="Primary">Primary</option>
+                                                        <option value="Secondary">Secondary</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <button class="btn btn-primary glyphicon glyphicon-plus btn-sm btn-rp" tooltip="Add Phone Number" ng-show="$last" type="button" ng-click="addNewPhoneNum(iPhoneForm)"></button>
+                                            <button class="btn btn-danger glyphicon glyphicon-minus btn-sm " tooltip="Delete Phone Number" ng-show="$last" ng-click="removePhoneNum()"></button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Service Contact Email Address *</label>
+                                            <input type="text" name="email" ng-model="initiative.email" class="form-control" ng-pattern="regexpEmail" ng-required="true">
+                                            <p class="help-block" ng-if="initiative_form.email.$error.required">Service contact email address is required</p>
+                                            <p class="help-block" ng-if="initiative_form.email.$error.pattern">Valid Service contact email address is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Location </label>
+                                            <input id="location" name="location" ng-model="initiative.location" type="text" class="form-control" ng-maxlength="50">
+                                            <p class="help-block" ng-if="initiative_form.location.$error.maxlength">Location should be less than 50 characters</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Service Region(s) *</label>
+                                            <ui-select name="region"  multiple ng-model="initiative.regions" ng-change="selectAllRegions('initiative','add')" theme="bootstrap" sortable="true" close-on-select="false" ui-select-required>
+                                                <ui-select-match placeholder="">{{$item.regionDesc}} </ui-select-match>
+                                                <ui-select-choices repeat="region._id as region in regions | propsFilter: {regionDesc: $select.search}">
+                                                    <div ng-bind-html="region.regionDesc | highlight: $select.search"></div>
+                                                </ui-select-choices>
+                                            </ui-select>
+                                            <p class="help-block" ng-if="initiative_form.region.$invalid">Service Region is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Enrollment Cost per Client *</label>
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="fa fa-usd"></i></span>
+                                                <input type="text" class="form-control" name="cost"
+                                                       ng-model="initiative.cost" ng-pattern="/^[0-9]+(\.[0-9]{1,2})?$/"
+                                                       step="0.01" ng-maxlength="9" ng-required="true">
+                                            </div>
+                                            <p class="help-block" ng-if="initiative_form.cost.$error.pattern">Valid
+                                                enrollment cost per client is required</p>
+                                            <p class="help-block" ng-if="initiative_form.cost.$error.maxlength">
+                                                Enrollment cost per client allowed upto 9 digits</p>
+                                            <p class="help-block" ng-if="initiative_form.cost.$error.required">
+                                                Enrollment cost per client is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                    <div class="form-group" show-errors style="margin-left: -9px">
+                                        <div class="col-lg-12">
+                                            <label>Additional Program Costs * </label>
+                                        </div>
+                                        <div class="col-lg-3">
+                                            <div class="form-group">
+                                                <input type="radio" icheck value="Yes" name="hasAdditionalCost"
+                                                       ng-model="initiative.hasAdditionalCost" ng-required="true"
+                                                       ng-change="clearAdditionalCost('add')">&nbsp;Yes
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3">
+                                            <div class="form-group">
+                                                <input type="radio" icheck value="No" name="hasAdditionalCost"
+                                                       ng-model="initiative.hasAdditionalCost" ng-required="true"
+                                                       ng-change="clearAdditionalCost('add')">&nbsp;No
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-12">
+                                            <p class="help-block"
+                                               ng-if="initiative_form.hasAdditionalCost.$error.required">Additional
+                                                program cost is required</p>
+                                        </div>
+                                    </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                            <div class="form-group" show-errors >
+                                                <label>Total Cost</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i class="fa fa-usd"></i></span>
+                                                    <input type="text" class="form-control" name="totalCost"
+                                                           ng-model="initiative.totalCost" ng-pattern="/^[0-9]+(\.[0-9]{1,2})?$/"
+                                                           step="0.01" ng-maxlength="9">
+                                                </div>
+                                                <p class="help-block" ng-if="initiative_form.totalCost.$error.pattern">Valid
+                                                    total cost is required</p>
+                                                <p class="help-block" ng-if="initiative_form.totalCost.$error.maxlength">
+                                                    Total cost allowed upto 9 digits</p>
+                                            </div>
+                                    </div>
+                                </div>
+                                <div ng-if="initiative.hasAdditionalCost=='Yes'">
+                                    <div class="ib-contents">
+                                        <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Need *</label>
+                                            <input name="additionalNeed" ng-model="initiative.additionalCost.need"
+                                                   type="text" class="form-control" ng-maxlength="50"
+                                                   ng-required="true">
+                                            <p class="help-block"
+                                               ng-if="initiative_form.additionalNeed.$error.required">Need is
+                                                required</p>
+                                            <p class="help-block"
+                                               ng-if="initiative_form.additionalNeed.$error.maxlength">Need should be
+                                                less than 50 characters</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Amount *</label>
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="fa fa-usd"></i></span>
+                                                <input type="text" class="form-control" name="additionalAmount"
+                                                       ng-model="initiative.additionalCost.amount"
+                                                       ng-pattern="/^[0-9]+(\.[0-9]{1,2})?$/" step="0.01"   ng-maxlength="9" ng-required="true">
+                                            </div>
+                                            <p class="help-block"
+                                               ng-if="initiative_form.additionalAmount.$error.pattern">Valid amount is required</p>
+                                            <p class="help-block"
+                                               ng-if="initiative_form.additionalAmount.$error.maxlength">Amount allowed
+                                                upto 9 digits</p>
+                                            <p class="help-block"
+                                               ng-if="initiative_form.additionalAmount.$error.required">Amount is
+                                                required</p>
+                                        </div>
+                                    </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Capacity *</label>
+                                            <input type="text" name="capacity" ng-model="initiative.capacity" class="form-control" ng-pattern="/^[0-9]+$/" ng-maxlength="5" ng-required="true">
+                                            <p class="help-block" ng-if="initiative_form.capacity.$error.pattern">Capacity should contain digits only</p>
+                                            <p class="help-block" ng-if="initiative_form.capacity.$error.maxlength">Capacity allowed upto 5 digits</p>
+                                            <p class="help-block" ng-if="initiative_form.capacity.$error.required">Capacity is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--<div class="row">
+                                    <div class="form-group" show-errors>
+                                        <div class="col-lg-12">
+                                            <label>Are there course components required for program completion?</label>
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <div class="form-group" show-errors>
+                                                <input type="radio" icheck name="hasProgramComponents"
+                                                       ng-model="initiative.hasProgramComponents" ng-value="true"
+                                                       ng-change="clearComponent(initiative.hasProgramComponents)">&nbsp;Yes
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <div class="form-group" show-errors>
+                                                <input type="radio" icheck name="hasProgramComponents"
+                                                       ng-model="initiative.hasProgramComponents" ng-value="false"
+                                                       ng-change="clearComponent(initiative.hasProgramComponents)">&nbsp;No
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div ng-if="initiative.hasProgramComponents">
+                                    <div class="ib-contents">
+                                        <div ng-repeat="programComp in programComponents">
+                                            <div ng-form name="programComponentForm">
+                                                <div class="row">
+                                                    <div class="col-lg-12">
+                                                        <div class="row">
+                                                            <div class="col-lg-3">
+                                                                <div class="form-group" show-errors>
+                                                                    <input type="text" class="form-control"
+                                                                           name="courseTitle"
+                                                                           ng-model="programComp.courseTitle"
+                                                                           placeholder="Course Title"
+                                                                           ng-pattern="/^[a-zA-Z]+$/"
+                                                                           ng-required="true">
+                                                                    <p class="help-block" ng-if="programComponentForm.courseTitle.$error.pattern"> Course Title should contain Letters only</p>
+                                                                    <p class="help-block" ng-if="programComponentForm.courseTitle.$error.required"> Course Title is required</p>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-3">
+                                                                <div class="form-group" show-errors>
+                                                                    <input type="text" class="form-control"
+                                                                           name="hoursRequired"
+                                                                           ng-model="programComp.hoursRequired"
+                                                                           placeholder="Hours Required"
+                                                                           ng-pattern="/^[0-9]+$/" ng-maxlength="4"
+                                                                           ng-required="true">
+                                                                    <p class="help-block"
+                                                                       ng-if="programComponentForm.hoursRequired.$error.required">
+                                                                        Hours Required</p>
+                                                                    <p class="help-block"
+                                                                       ng-if="programComponentForm.hoursRequired.$error.pattern">
+                                                                        Hours Required should contain digits only</p>
+                                                                    <p class="help-block"
+                                                                       ng-if="programComponentForm.hoursRequired.$error.maxlength">
+                                                                        Hours Required allowed upto 4 digits</p>
+                                                                </div>
+                                                            </div>
+                                                            <button class="btn btn-primary glyphicon glyphicon-plus btn-sm"
+                                                                    tooltip="Add CourseTitle and HoursRequired"
+                                                                    ng-show="$last"
+                                                                    type="button"
+                                                                    ng-click="addProgramComponent(programComp,programComponentForm)"></button>
+                                                            <button class="btn btn-danger glyphicon glyphicon-minus btn-sm"
+                                                                    tooltip="Delete CourseTitle and HoursRequired"
+                                                                    ng-show="$last"
+                                                                    type="button"
+                                                                    ng-click="removeProgramComponent('add')"></button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>-->
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>
+                                                <u><a ng-click = "enableOccurance = ! enableOccurance">
+                                                    Occurrence
+                                                </a></u>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" ng-if="enableOccurance">
+                                    <div class="row">
+                                        <div class="form-group ml-16">
+                                            <div class="col-lg-12">
+                                                <label>Is occurence occurs monthly?</label>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="form-group">
+                                                    <input type="checkbox" icheck  ng-change="clearTimeLineRequired(initiative.ismonthly)"
+                                                           ng-value=true  id="YES" name="YES"  ng-model="initiative.ismonthly">
+                                                    <label for="YES">YES</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" ng-if="initiative.ismonthly==true">
+                                        <div class="col-md-2">
+                                            <div class="form-group ml-16">
+                                                <label>Timeline </label>
+                                                <select name="dayOfMonth" class="form-control" id="dayOfMonth" ng-model="initiative.dayOfMonth" ng-change="isInitiativeMonths(initiative.dayOfMonth)">
+                                                    <option value="">-- Select --</option><!--  ng-selected="caseplan.timeline == ''-->
+                                                    <option value="First">First</option>
+                                                    <option value="Second">Second</option>
+                                                    <option value="Third">Third</option>
+                                                    <option value="Fourth">Fourth</option>
+                                                    <option value="Last">Last</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <table class="table table-striped table-bordered">
+                                            <thead>
+                                            <tr>
+                                                <th colspan="2">Days Available</th>
+                                                <th colspan="3">Time Available</th>
+                                            </tr>
+                                            <tr>
+
+                                                <th>Day</th>
+                                                <th>Day in list</th>
+                                                <th>Start </th>
+                                                <th>End </th>
+                                                <th>Duration </th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr ng-repeat="remaind in occurancesadd track by $index">
+                                                <td>
+                                                    {{remaind.day}}
+                                                </td>
+                                                <td>
+                                                    <input type="checkbox" name="{{remaind.day}}" icheck ng-model="remaind.isActive"
+                                                           ng-change="remaind.isActive = remaind.isActive ; (remaind.isActive ? remaind.start = remaind.start: remaind.start = null);(remaind.isActive ? remaind.end = remaind.end: remaind.end =null);
+                                                            (remaind.isActive ? remaind.duration = remaind.duration: remaind.duration ='')">
+                                                </td>
+                                                <td>
+                                                    <select select2="" name="{{remaind.start}}" class="form-control" ng-model="remaind.start" ng-change="remaind.start = remaind.start;remaind.end = startendDateEvaluate(remaind.start,remaind.end,'start')" ng-options="time for time in timeOptionsList"
+                                                            ng-disabled="!remaind.isActive">
+                                                        <option value="" ng-selected="true">&#45;&#45;:&#45;&#45;&#45;&#45;</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select  select2="" name="{{remaind.end}}" class="form-control" ng-model="remaind.end" ng-change="remaind.end = remaind.end;remaind.start = startendDateEvaluate(remaind.end,remaind.start,'end')" ng-options="time for time in timeOptionsList"
+                                                             ng-disabled="!remaind.isActive">
+                                                        <option value="" ng-selected="true">&#45;&#45;:&#45;&#45;&#45;&#45;</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <input type="text" name="{{remaind.duration}}" class="form-control" ng-model="remaind.duration" ng-keyup="remaind.duration = remaind.duration" ng-disabled="!remaind.isActive">
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div class="form-group" show-errors>
+                                            <label>Description (Max. 200)</label>
+                                            <textarea id="desc" name="desc" rows="7" ng-model="initiative.desc" class="form-control" ng-maxlength="200"></textarea>
+                                            <p class="help-block" ng-if="initiative_form.desc.$error.maxlength">Description should be less than 200 characters</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary" access="initiatives.write">Add</button>
+                                <a ui-sref="programming.view_initiatives" class="btn btn-warning">Cancel</a>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

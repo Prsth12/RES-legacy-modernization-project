@@ -1,0 +1,29 @@
+<div id="pageHeader-first"><h2>Case Notes Report</h2></div>
+
+<table width='100%' class='report'>
+    <tr>
+    <% for(var i=0; i < fieldsListObj.fieldsList.length; i++) {  %>
+            <th> <%= fieldsListObj.fieldsList[i].displayText %> </th>
+        <% } %>
+    </tr>
+    <% for(var j=0; j< arr.length ; j++) { %>
+        <tr>
+            <% for(var i=0; i < fieldsListObj.fieldsList.length; i++) {  %>
+                  <td>
+                                                      <% if(fieldsListObj.fieldsList[i].field == 'date') { %>
+                                                          <% if(arr[j][fieldsListObj.fieldsList[i].field]) { %>
+                                                              <%= moment(arr[j][fieldsListObj.fieldsList[i].field]).format('MM-DD-YYYY') %>
+                                                          <% } else { %>
+                                                              <%=  '' %>
+                                                          <% } %>
+                                                      <% } else { %>
+                                                          <%= arr[j][fieldsListObj.fieldsList[i].field] %>
+                                                      <% } %>
+                                                  </td>
+            <% } %>
+        </tr>
+    <% } %>
+</table>
+
+
+

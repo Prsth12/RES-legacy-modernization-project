@@ -1,0 +1,128 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <h2>One Time Event</h2>
+    </div>
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="programming.view_one_time_events">One Time Event</a>
+            </li>
+            <li class="active">
+                <strong>View One Time Event</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>View One Time Event</h5>
+                </div>
+            <div class="ibox-content res-m-t-lg">
+                <div class="row">
+                    <div class="col-lg-6 col-xs-12">
+                        <div class="col-md-4 col-xs-6"><label>Title </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{oneTimeEventView.title}} </div>
+                    </div>
+                    <div class="col-lg-6 col-xs-12">
+                        <div class="col-md-4 col-xs-6"><label>Service Type</label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6">{{oneTimeEventView.programname}}</div>
+                    </div>
+                </div>
+                <div class="row m-t-lg">
+                    <div class="col-lg-6 col-xs-12">
+                        <div class="col-md-4 col-xs-6"><label>Initiative </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{oneTimeEventView.initiativename}} </div>
+                    </div>
+                    <div class="col-lg-6 col-xs-12">
+                        <div class="col-md-4 col-xs-6"><label>Partner</label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6">{{oneTimeEventView.supplier}}</div>
+                    </div>
+                </div>
+                <div class="row m-t-lg">
+                    <div class="col-lg-6 col-xs-12">
+                        <div class="col-md-4 col-xs-6"><label>Service Region(s) </label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{oneTimeEventView.region.toString()}} </div>
+                    </div>
+                    <div class="col-lg-6 col-xs-12">
+                        <div class="col-md-4 col-xs-6"><label>Expenses</label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6">{{oneTimeEventView.expenses}}</div>
+                    </div>
+                </div>
+                <div class="row m-t-lg">
+                    <div class="col-lg-6 col-xs-12">
+                        <div class="col-md-4 col-xs-6"><label>Start Date</label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{oneTimeEventView.startDate}} </div>
+                    </div>
+                    <div class="col-lg-6 col-xs-12">
+                        <div class="col-md-4 col-xs-6"><label>End Date</label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6">{{oneTimeEventView.endDate}}</div>
+                    </div>
+                </div>
+                <div class="row m-t-lg">
+                    <div class="col-lg-6 col-xs-12">
+                        <div class="col-md-4 col-xs-6"><label>Start Time</label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{oneTimeEventView.startTime}} </div>
+                    </div>
+                    <div class="col-lg-6 col-xs-12">
+                        <div class="col-md-4 col-xs-6"><label>End Time</label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6">{{oneTimeEventView.endTime}}</div>
+                    </div>
+                </div>
+                <div class="row m-t-lg">
+                    <div class="col-lg-6 col-xs-12">
+                        <div class="col-md-4 col-xs-6"><label>Email Notification</label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{oneTimeEventView.isNftEmail ? 'Yes': (oneTimeEventView.isNftEmail==false) ? 'No' : ''}} </div>
+                    </div>
+                    <div class="col-lg-6 col-xs-12">
+                        <div class="col-md-4 col-xs-6"><label>Event Cancelled</label><span class="pull-right">:</span></div><div class="col-md-8 col-xs-6"> {{oneTimeEventView.cancelEvent ? 'Yes': (oneTimeEventView.cancelEvent==false) ? 'No' : ''}} </div>
+                    </div>
+                </div>
+                <div class="row m-t-lg" ng-if="oneTimeEventView.recipient.length > 0">
+                    <div class="col-lg-6">
+                        <table class="table table-striped table-bordered">
+                            <thead>
+                            <tr>
+                                <th>Recipient Name</th>
+                                <th>Recipient Email</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr ng-repeat="recipient in oneTimeEventView.recipient">
+                                <td>
+                                    {{recipient.recipientName}}
+                                </td>
+                                <td>
+                                    {{recipient.recipientEmail}}
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div ng-if="oneTimeEventView.participant.length > 0">
+                        <div class="col-lg-6">
+                            <table class="table table-striped table-bordered">
+                                <thead>
+                                <tr>
+                                    <th>Client Name</th>
+                                    <th>Email</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr ng-repeat="participant in oneTimeEventView.participant">
+                                    <td>
+                                        {{participant.firstname+" "+participant.lastname}}
+                                    </td>
+                                    <td>
+                                        {{participant.email}}
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="row m-t-lg">
+                    <div class="col-lg-12">
+                        <div class="col-md-2 pull-right"><a ui-sref="programming.view_one_time_event" class="btn btn-warning">Back</a> </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>

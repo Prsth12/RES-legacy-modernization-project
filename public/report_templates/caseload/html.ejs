@@ -1,0 +1,22 @@
+<div id="pageHeader-first"><h2>Case Load Report</h2></div>
+
+<table width='100%' class='report'>
+    <tr>
+        <th>Participant Name </th>
+        <th>State/Federal ID </th>
+        <th>Assigned To </th>
+        <th>Supervision Level </th>
+        <th>Participant Status </th>
+    </tr>
+<%
+    for(var i=0; i < arr.length; i++) {
+%>
+    <tr>
+        <td><%= arr[i].firstname %>  <%= arr[i].lastname %></td>
+         <td><%= arr[i].state_federal %></td>
+       <td><%= arr[i].userName %></td>
+        <td><%= arr[i].role %></td>
+        <td><%= arr[i].isActive ? 'Active' : 'Inactive' %></td>
+    </tr>
+<% } %>
+</table>

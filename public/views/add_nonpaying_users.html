@@ -1,0 +1,108 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-xs-12 col-sm-4">
+        <h2>Administration</h2>
+    </div>
+    <div class="col-lg-6 col-xs-12 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Administration</a>    
+            </li>
+            <li class="active">
+                <strong>Non Account User</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight" ng-init="getAllNonAccountUsers()">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5 ng-show="!nonAccountuserview">{{nonAccountuseredit ? 'Edit Non Account User' : 'Add New Non Account User'}}</h5>
+                    <h5 ng-show="nonAccountuserview">{{ 'View Non Account User'}}</h5>
+                </div>
+                <div class="ibox-content">
+                        <div class="content">
+                            <form role="form" name="addNonaccountuserForm"  confirm-on-exit class="p-lg" novalidate>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>First Name *</label>
+                                            <input id="firstName" name="firstName" ng-model="nonAccountuser.firstName" type="text" class="form-control" ng-required="true" ng-disabled="nonAccountuserview" ng-maxlength="60" ng-pattern="regexpName">
+                                            <p class="help-block" ng-if="addNonaccountuserForm.firstName.$error.required">First Name is required</p>
+                                            <p class="help-block" ng-if="addNonaccountuserForm.firstName.$error.pattern">First Name should contain alphabets only</p>
+                                            <p class="help-block" ng-if="addNonaccountuserForm.firstName.$error.maxlength">First Name should be less than 60 characters</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Last Name </label>
+                                            <input id="lastName" name="lastName" ng-model="nonAccountuser.lastName" type="text" class="form-control"  ng-maxlength="60" ng-pattern="regexpName" ng-disabled="nonAccountuserview">
+                                            <p class="help-block" ng-if="addNonaccountuserForm.lastName.$error.pattern">Last Name should contain alphabets only</p>
+                                            <p class="help-block" ng-if="addNonaccountuserForm.lastName.$error.maxlength">Last Name should be less than 60 characters</p>
+                                        </div>
+                                    </div>
+                                    </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Role Type</label>
+                                            <input id="roleType" name="roleType" ng-model="nonAccountuser.roleType" type="text" class="form-control"  ng-disabled="nonAccountuserview" ng-maxlength="60" ng-pattern="regexpName">
+                                            <p class="help-block" ng-if="addNonaccountuserForm.roleType.$error.maxlength">Role Type should be less than 60 characters</p>
+                                            <p class="help-block" ng-if="addNonaccountuserForm.roleType.$error.pattern">Role Type should contain alphabets only</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6" style="padding-top:25px" access="non_user.write">
+                                        <label> </label>
+                                        <button type="submit" class="btn btn-primary"  ng-if="!nonAccountuseredit&&!nonAccountuserview" ng-click="addNonAccountUser(addNonaccountuserForm)">Add</button>
+                                        <button class="btn btn-success" type="submit" ng-if="nonAccountuseredit" ng-click="updateNonAccountUser(addNonaccountuserForm)">Update</button>
+                                        <button class="btn btn-warning" type="button" ng-if="nonAccountuseredit||nonAccountuserview" ng-click="cancelNonUserUpdate()">Cancel</button>
+                                </div>
+                                </div>
+                            </form>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>All Non Account Users</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-12 h-scroll">
+                            <table datatable="ng" dt-options="dtOptionsnonUser" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered" id="nonuser-table">
+                                <thead>
+                                <tr>
+                                    <th>First Name</th>
+                                    <th>Last Name</th>
+                                    <th>Role Type</th>
+                                    <th>Action</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr ng-repeat="nonuser in nonAccountusers">
+                                    <td>{{ nonuser.firstName }}</td>
+                                    <td>{{ nonuser.lastName }}</td>
+                                    <td>{{ nonuser.roleType }}</td>
+                                    <td>
+                                    <button type="button" access="non_user.write" class="btn btn-warning btn-circle" tooltip-placement="top" tooltip="Edit" ng-disabled="nonAccountuseredit||nonAccountuserview" onclick="angular.element(this).scope().getNonAccountUserByID(this.value, 'edit')" value="{{nonuser._id}}"><i class="glyphicon glyphicon-edit"></i></button>
+                                    <button type="button" class="btn btn-default btn-circle" tooltip-placement="top" tooltip="View"  ng-disabled="nonAccountuseredit||nonAccountuseredit" onclick="angular.element(this).scope().getNonAccountUserByID(this.value, 'view')" value="{{nonuser._id}}"><i class="glyphicon glyphicon-eye-open"></i></button>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

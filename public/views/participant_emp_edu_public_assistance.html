@@ -1,0 +1,240 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-4">
+        <h2>Clients</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Clients</a>
+            </li>
+            <li class="active">
+                <strong>Employee Education Public Assisstance</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn"  ng-init="getEmpEduPublicAssistance();">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Client Name : {{participantName}}</h5>
+                </div>
+                <form name="partEmpEducationForm">
+                    <div class="ibox-content wizard">
+                        <div class="wizard">
+                            <div class="content">
+                                <div class="ibox-title">
+                                    <h5>LINC - Employment / Education Information</h5>
+                                </div>
+                                <div class="p-lg">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Employment Status at Entry</label>
+                                                <select name="employmentStatus" class="form-control" ng-model="custEmpEduPublicAssistance.empStatusEntry" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="Unemployed" >Unemployed</option>
+                                                    <option value="Employed">Employed</option>
+                                                  <option value="Employed, but Received Notice of Termination of Employment or Military Separation is pending">Employed, but Received Notice of Termination of Employment or Military Separation is pending</option>
+                                                    <option value="Not in labor force">Not in labor force</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Occupational Code of Most Recent Empl. Prior to Participation (if available)</label>
+                                                <input  name="empOccupationalCode"  type="text" class="form-control" ng-maxlength="15" ng-model="custEmpEduPublicAssistance.empOccupationalCode" ng-disabled="viewparticipant">
+                                                <p class="help-block" ng-if="partEmpEducationForm.empOccupationalCode.$error.maxlength">Occupational Code allow 15 digits only</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Highest School Grade Completed at Prog. Entry </label>
+                                                <select name="eduHighestSchool" class="form-control" ng-model="custEmpEduPublicAssistance.eduHighestSchool" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                   <!-- <option value="Grade completed">Grade completed</option>
+                                                    <option value="Grades completed">Grades completed</option>-->
+                                                    <option value="1-Grade completed">1-Grade completed</option>
+                                                    <option value="2-Grades completed">2-Grades completed</option>
+                                                    <option value="3-Grades completed">3-Grades completed</option>
+                                                    <option value="4-Grades completed">4-Grades completed</option>
+                                                    <option value="5-Grades completed">5-Grades completed</option>
+                                                    <option value="6-Grades completed">6-Grades completed</option>
+                                                    <option value="7-Grades completed">7-Grades completed</option>
+                                                    <option value="8-Grades completed" >8-Grades completed</option>
+                                                    <option value="9-Grades completed">9-Grades completed</option>
+                                                    <option value="10-Grades completed">10-Grades completed</option>
+                                                    <option value="11-Grades completed">11-Grades completed</option>
+                                                    <option value="12-Grades completed">12-Grades completed</option>
+                                                    <option value="No school grades completed">No school grades completed</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label> Highest Educational Level Completed at Program Entry </label>
+                                                <select name="highestEduCompleted" class="form-control" ng-model="custEmpEduPublicAssistance.eduHighestEducational" ng-disabled="viewparticipant">
+                                                    <option value=""  ng-selected="true">-- Please Select --</option>
+                                                    <option value="No Educational Level Completed">No Educational Level Completed</option>
+                                                    <option value="Attained secondary school diploma">Attained secondary school diploma</option>
+                                                    <option value="Attained a secondary school equivalency">Attained a secondary school equivalency</option>
+                                                    <option value="The participant with a disability receives a certificate of attendance/completion as a result of successfully completing an Individualized Education Program (IEP)">The participant with a disability receives a certificate of attendance/completion as a result of successfully completing an Individualized Education Program (IEP)</option>
+                                                    <option value="Completed one of more years of postsecondary education">Completed one of more years of postsecondary education</option>
+                                                    <option value="Attained a postsecondary technical or vocational certificate (non-degree)">Attained a postsecondary technical or vocational certificate (non-degree)</option>
+                                                    <option value="Attained an Associate's degree">Attained an Associate's degree</option>
+                                                    <option value="Attained a Bachelor's degree">Attained a Bachelor's degree</option>
+                                                    <option value="Attained a degree beyond a Bachelor's degree">Attained a degree beyond a Bachelor's degree</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>School Status at Program Entry</label>
+                                                <select name="eduSchoolStatus" class="form-control" ng-model="custEmpEduPublicAssistance.eduSchoolStatus" ng-disabled="viewparticipant">
+                                                    <option value=""  ng-selected="true">-- Please Select --</option>
+                                                    <option value="In-school, secondary school or less">In-school, secondary school or less</option>
+                                                    <option value="In-school, Alternative School">In-school, Alternative School</option>
+                                                    <option value="In-school, Postsecondary school">In-school, Postsecondary school </option>
+                                                    <option value="Not attending school or Secondary School Dropout">Not attending school or Secondary School Dropout</option>
+                                                    <option value="Not attending school; secondary school graduate or has a recognized equivalent">Not attending school; secondary school graduate or has a recognized equivalent </option>
+                                                    <option value="Not attending school; within age of compulsory school attendance">Not attending school; within age of compulsory school attendance</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Individual With A Disability Individualized Education Program Participant</label>
+                                                <select name="eduEducationProgram" class="form-control" ng-model="custEmpEduPublicAssistance.eduEducationProgram" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="Current IEP">Current IEP</option>
+                                                    <option value="Previous IEP">Previous IEP </option>
+                                                    <option value="Neither condition applies">or Blank = Neither condition applies</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>English Language Learner at Program Entry </label>
+                                                <select name="eduEnglishLanguage"  class="form-control" ng-model="custEmpEduPublicAssistance.eduEnglishLanguage" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No" selected>No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Basic Skills Deficient/Low Levels of Literacy at Program Entry</label>
+                                                <select name="eduBasicSkills"  class="form-control" ng-model="custEmpEduPublicAssistance.eduBasicSkills" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ibox-title">
+                    <h5>LINC - Public Assistance Information</h5>
+                </div>
+                    <div class="wizard">
+                        <div class="content">
+                            <div class="p-lg">
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Temporary Assistance to Needy Families</label>
+                                            <select name="pubTemporaryAssistance" class="form-control" ng-model="custEmpEduPublicAssistance.pubTemporaryAssistance" ng-disabled="viewparticipant">
+                                                <option value="" ng-selected="true">-- Please Select --</option>
+                                                <option value="No">No</option>
+                                                <option value="Yes">Yes</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Supplemental Sec. Income(SSI) / Soc. Sec. Disability Insurance (SSDI)</label>
+                                            <select name="pubSupplementalSec" class="form-control" ng-model="custEmpEduPublicAssistance.pubSupplementalSec" ng-disabled="viewparticipant">
+                                                <option value="" ng-selected="true">-- Please Select --</option>
+                                                <option value="SSI">SSI</option>
+                                                <option value="SSDI">SSDI </option>
+                                                <option value="Both SSI and SSDI">Both SSI and SSDI</option>
+                                                <option value="SSI and Ticket Holder">SSI and Ticket Holder</option>
+                                                <option value="SSDI and Ticket Holder">SSDI and Ticket Holder</option>
+                                                <option value="Both SSI and SSDI and A Ticket Holder">Both SSI and SSDI and A Ticket Holder</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Supplemental Nutrition Assist. Pro.(SNAP) </label>
+                                            <select name="pubSupplementalNutrition" class="form-control" ng-model="custEmpEduPublicAssistance.pubSupplementalNutrition" ng-disabled="viewparticipant">
+                                                <option value="" ng-selected="true">-- Please Select --</option>
+                                                <option value="No">No</option>
+                                                <option value="Yes">Yes</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Other Public Assis. Recip</label>
+                                            <select name="pubOtherPublicAssis" class="form-control" ng-model="custEmpEduPublicAssistance.pubOtherPublicAssis" ng-disabled="viewparticipant">
+                                                <option value="" ng-selected="true">-- Please Select --</option>
+                                                <option value="No">No</option>
+                                                <option value="Yes" selected>Yes</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Low Income Status at Program Entry</label>
+                                            <select name="pubLowIncomeStatus" class="form-control" ng-model="custEmpEduPublicAssistance.pubLowIncomeStatus" ng-disabled="viewparticipant">
+                                            <option value="" ng-selected="true">-- Please Select --</option>
+                                            <option value="No">No</option>
+                                            <option value="Yes">Yes</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <button type="button"  ng-click="addEmpEduPublicAssistance(partEmpEducationForm)" class="btn btn-primary" ng-disabled="viewparticipant" access="emp_edu_public_assistance.write" ng-show="addCustomPage">Save</button>
+                                        <button type="button"  ng-click="addEmpEduPublicAssistance(partEmpEducationForm)" class="btn btn-primary" access="emp_edu_public_assistance.write" ng-show="editCustomPage">Update</button>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                <div class="pull-right">
+                                    <a ng-click="savePage(['new_participant.write','new_participant.read','prerelease_contact.write','prerelease_contact.read','medical_mental_health.write','medical_mental_health.read','employment.write','employment.read','education.write','education.read','residential_info.write','residential_info.read'],partEmpEducationForm,'custEmpEduPublicAssistance')" class="btn btn-outline btn-primary">Back</a>
+                                    <a  ng-click="savePage(['WIOA_criminal_justice.read','WIOA_criminal_justice.write','core_services.write','core_services.read','training_services.read','training_services.write','emp_edu_credentials.read','emp_edu_credentials.write',
+                                                           'outcome_exit.read','outcome_exit.write','followup.read','followup.write','part_assessments.write','part_assessments.read','notes.write','notes.read'],partEmpEducationForm,'custEmpEduPublicAssistance')" class="btn btn-outline btn-primary">Next</a>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                     </div>
+                    </div>
+                </form>
+
+        </div>
+    </div>
+</div>
+</div>

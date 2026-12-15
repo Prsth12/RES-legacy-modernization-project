@@ -1,0 +1,154 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-xs-12 col-sm-4">
+        <h2>Task Allocation</h2>
+    </div>
+    <div class="col-lg-6 col-xs-12 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Programming</a>
+            </li>
+            <li class="active">
+                <strong>Task Allocation</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight" ng-init="getTask();cancelTaskUpdate();" >
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5 ng-show="!taskView">{{taskEdit ? 'Edit Task' : 'Add Task'}}</h5>
+                    <h5 ng-show="taskView">{{ 'View Task'}}</h5>
+                </div>
+                <div class="ibox-content ui-select-height">
+                    <br>
+                    <div class="wizard">
+                        <div class="content">
+                            <form role="form" name="addTaskForm"  confirm-on-exit class="p-lg" novalidate>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Task Name *</label>
+                                            <input id="taskName" name="taskName" ng-model="task.taskName" type="text" class="form-control" ng-required="true" ng-disabled="viewTask" ng-maxlength="200" ng-pattern="regexpName" ng-change="setStatus();">
+                                            <p class="help-block" ng-if="addTaskForm.taskName.$error.required">Task Name is required</p>
+                                            <p class="help-block" ng-if="addTaskForm.taskName.$error.pattern">Task Name should contain alphabets only</p>
+                                            <p class="help-block" ng-if="addTaskForm.taskName.$error.maxlength">Task Name should be less than 200 characters</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Due By</label>
+                                            <div class="input-group date">
+                                                <input type="text" ng-model="task.dueByDate" reentrydatepicker class="form-control" name="dueByDate" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-disabled="viewTask" ng-pattern=regexpDate ng-change="checkDueBydateValid(addTaskForm)">
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                            <p class="help-block" ng-if="addTaskForm.dueByDate.$error.pattern">Please enter valid date</p>
+                                            <p class="help-block" ng-if="addTaskForm.dueByDate.$error.taskStartDate">Due date should be greater than or equal today date </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Priority  </label>
+                                            <select name="priority" ng-model="task.priority" type="text" class="form-control" ng-disabled="viewTask">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                                <option value="Low">Low</option>
+                                                <option value="Medium">Medium</option>
+                                                <option value="Urgent">Urgent</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Status *</label>
+                                            <select name="status" ng-model="task.status" ng-disabled="viewTask" class="form-control"  ng-options="status._id as status.assignmentstatusDesc for status in assignmentstatus" ng-required="true">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                            </select>
+                                            <p class="help-block" ng-if="addTaskForm.status.$error.required">Please select status</p>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Assign To *</label>
+                                            <ui-select name="assignedTo"  multiple ng-model="task.assignedTo" theme="bootstrap" ng-disabled="viewTask" sortable="true" close-on-select="false" ui-select-required >
+                                                <ui-select-match placeholder="">{{$item.firstName+' '+$item.lastName}}</ui-select-match>
+                                                <ui-select-choices repeat="user in users | propsFilter: { firstName: $select.search,lastName: $select.search} ">
+                                                    <div ng-bind-html="user.firstName+' '+user.lastName | highlight: $select.search"></div>
+                                                </ui-select-choices>
+                                            </ui-select>
+                                            <p class="help-block" ng-if="addTaskForm.assignedTo.$invalid">Assign To is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Notes (Max. 500)</label>
+                                            <textarea name="description" class="form-control" ng-model="task.notes" ng-maxlength="500" ng-disabled="viewTask"></textarea>
+                                            <p class="help-block" ng-if="addTaskForm.description.$error.maxlength">Notes should be less than 500 characters</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br>
+                                <button class="btn btn-primary"  access="task_allocate.write"type="submit" ng-if="!taskView&&!taskEdit" ng-click="addNewTask(addTaskForm)">Add</button>
+                                <button class="btn btn-success" access="task_allocate.write" type="submit" ng-if="taskEdit" ng-click="updateTask(addTaskForm)">Update</button>
+                                <button class="btn btn-warning" type="button" ng-if="taskEdit||taskView" ng-click="cancelTaskUpdate()" class="btn btn-warning">Cancel</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Task Details</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-12 h-scroll">
+                            <table datatable="ng" dt-options="dtOptionsTask" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered" id="tasks-table">
+                                <thead>
+                                <tr>
+                                    <th>Assigned Date</th>
+                                    <th>Task Name</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Due Date</th>
+                                    <th>Assigned By</th>
+                                    <th>Assigned To</th>
+                                    <th>Action</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr ng-repeat="tsk in tasks |orderBy: '-created'">
+                                    <td>{{tsk.created | date : 'MM-dd-yyyy'}}</td>
+                                 <td>{{ tsk.taskName }}</td>
+                                    <td>{{ tsk.priority }}</td>
+                                    <td>{{tsk.status}}</td>
+                                    <td>{{tsk.dueByDate}}</td>
+                                    <td>{{ tsk.assignedBy.toString()}}</td>
+                                    <td>{{tsk.assignedname.toString()}}</td>
+                                    <td>
+                                        <button type="button" access="task_allocate.write" class="btn btn-warning btn-circle" tooltip-placement="top" tooltip="Edit" ng-disabled="(tsk.status=='Completed'|| tsk.status=='Dropped') ? true : false" onclick="angular.element(this).scope().getTaskByID(this.value, 'edit')" value="{{tsk._id}}"><i class="glyphicon glyphicon-edit"></i></button>
+                                        <button type="button" class="btn btn-default btn-circle" tooltip-placement="top" tooltip="View"   ng-disabled="taskEdit||taskView" onclick="angular.element(this).scope().getTaskByID(this.value, 'view')" value="{{tsk._id}}"><i class="glyphicon glyphicon-eye-open"></i></button>
+                                        <button type="button" access="task_allocate.write" class="btn btn-danger btn-circle" tooltip-placement="top" tooltip="Delete" ng-disabled="taskEdit||taskView" onclick="angular.element(this).scope().deleteNewTask(this.value)" value="{{tsk._id}}"><i class="glyphicon glyphicon-remove"></i></button>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

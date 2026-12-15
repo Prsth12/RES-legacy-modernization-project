@@ -1,0 +1,463 @@
+<style>
+    .remove{
+        background: #C76868;
+        color: #FFF;
+        font-weight: bold;
+        font-size: 21px;
+        border: 0;
+        cursor: pointer;
+        display: inline-block;
+        padding: 4px 9px;
+        vertical-align: top;
+        line-height: 100%;
+    }
+    .courtdates input[type="text"] {
+        padding:5px;
+        margin-bottom: 10px;
+        width: 270px;
+    }
+</style>
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6">
+        <h2>Clients</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Clients</a>
+            </li>
+            <li class="active">
+                <strong>Edit Criminal Justice History</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Edit Criminal Justice History</h5>
+                </div>
+                <div class="ibox-content">
+                    <form name="editCriminalJusticeHistoryForm" class="p-lg" confirm-on-exit novalidate>
+                        <div class="panel-body">
+                            <div class="panel-group" id="accordion">
+                                <div class="panel panel-default">
+                                    <div class="panel-heading">
+                                        <h5 class="panel-title">
+                                            <a data-toggle="collapse" data-parent="#accordion"
+                                               ng-click="isOneCollapsed = !isOneCollapsed">Basic Information</a>
+                                        </h5>
+                                    </div>
+                                    <div id="collapseOne" collapse="isOneCollapsed" class="panel-collapse collapse in">
+                                        <div class="panel-body">
+                                            <div class="row m-b-lg">
+                                                <div class="form-group">
+                                                    <div class="col-lg-12">
+                                                        <label>Client : </label> {{participantName}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="form-group" show-errors>
+                                                    <div class="col-lg-12">
+                                                        <label>Crime of Conviction *</label>
+                                                    </div>
+                                                    <div class="col-lg-3">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="crime" icheck ng-model="criminaljusticeedit.crime" value="Felony" ng-required="true">&nbsp;Felony</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-3">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="crime" icheck ng-model="criminaljusticeedit.crime" value="Misdemeanor" ng-required="true"> Misdemeanor</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12">
+                                                        <p class="help-block" ng-if="editCriminalJusticeHistoryForm.crime.$error.required">Crime of conviction is required</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="form-group" show-errors>
+                                                    <div class="col-lg-12">
+                                                        <label>Status *</label>
+                                                    </div>
+                                                    <div class="col-lg-3">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="status" icheck ng-model="criminaljusticeedit.status" value="Pending" ng-required="true" ng-change="clearcddateEdit()">&nbsp;Pending
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-3">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="status" icheck ng-model="criminaljusticeedit.status" value="Dismissed" ng-change="clearSentenceEdit()" ng-required="true">&nbsp;Dismissed
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-3">
+                                                        <div class="form-group">
+                                                            <input type="radio" name="status" icheck ng-model="criminaljusticeedit.status" value="Convicted" ng-required="true">&nbsp;Convicted
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12">
+                                                        <p class="help-block" ng-if="editCriminalJusticeHistoryForm.status.$error.required">Status is required</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="form-group">
+                                                    <div class="col-lg-3">
+                                                        <div class="form-group">
+                                                            <input type="checkbox" icheck ng-model="criminaljusticeedit.habitual" ng-change="addOrRemoveaddStatusEdit('Habitual')" ng-disabled="!criminaljusticeedit.status">&nbsp;Habitual
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-3">
+                                                        <div class="form-group">
+                                                            <input type="checkbox" icheck ng-model="criminaljusticeedit.juvenile" ng-change="addOrRemoveaddStatusEdit('Juvenile')" ng-disabled="!criminaljusticeedit.status">&nbsp;Juvenile
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-3">
+                                                        <div class="form-group">
+                                                            <input type="checkbox" icheck ng-model="criminaljusticeedit.sexOffender" ng-change="addOrRemoveaddStatusEdit('Sex Offender')" ng-disabled="!criminaljusticeedit.status">&nbsp;Sex Offender
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-6">
+                                                    <div class="form-group" show-errors>
+                                                        <label>Type of Crime *</label>
+                                                        <select name="crimetype" class="form-control" ng-model="criminaljusticeedit.crimetype" ng-change="clearCrimeTypeOptionsEdit()" ng-required="true">
+                                                            <option value="" ng-selected="!criminaljusticeedit.crimetype">--Select --</option>
+                                                            <option value="Crime Against Persons">Crime AgainstPersons</option>
+                                                            <option value="Crime Against Property">Crime AgainstProperty</option>
+                                                            <option value="Inchoate Crime">Inchoate Crime</option>
+                                                            <option value="Statutory Crime">Statutory Crime</option>
+                                                        </select>
+                                                        <p class="help-block" ng-if="editCriminalJusticeHistoryForm.crimetype.$error.required">Type of crime is required</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div ng-switch="criminaljusticeedit.crimetype">
+                                                <div ng-switch-when="Crime Against Persons">
+                                                    <div class="row">
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group" show-errors>
+                                                                <label>Crime Against Persons *</label>
+                                                                <select name="againstPersons" class="form-control" ng-model="criminaljusticeedit.againstPersons" ng-change="clearViolentOptionsEdit()" ng-required="true">
+                                                                    <option value="" ng-selected="!criminaljusticeedit.againstPersons">-- Select --</option>
+                                                                    <option value="Violent">Violent</option>
+                                                                    <option value="Non-Violent">Non-Violent</option>
+                                                                </select>
+                                                                <p class="help-block" ng-if="editCriminalJusticeHistoryForm.againstPersons.$error.required">Crime against persons is required</p>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-6"
+                                                             ng-if="criminaljusticeedit.againstPersons=='Violent'">
+                                                            <div class="form-group" show-errors>
+                                                                <label>Violent Options *</label>
+                                                                <select name="violent" class="form-control" ng-model="criminaljusticeedit.violent" ng-required="true">
+                                                                    <option value="" ng-selected="!criminaljusticeedit.violent">-- Select --</option>
+                                                                    <option value="Homicide">Homicide</option>
+                                                                    <option value="Assault and Battery">Assault andBattery</option>
+                                                                    <option value="Crime Against Children">Crime AgainstChildren</option>
+                                                                    <option value="Sexual Offense">Sexual Offense</option>
+                                                                </select>
+                                                                <p class="help-block" ng-if="editCriminalJusticeHistoryForm.violent.$error.required">Violent is required</p>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-6"
+                                                             ng-if="criminaljusticeedit.againstPersons=='Non-Violent'">
+                                                            <div class="form-group" show-errors>
+                                                                <label>Non-Violent options *</label>
+                                                                <select name="nonviolent" class="form-control" ng-model="criminaljusticeedit.nonviolent" ng-required="true">
+                                                                    <option value="" ng-selected="!criminaljusticeedit.nonviolent">-- Select --
+                                                                    </option>
+                                                                    <option value="Stalking/Harassment">Stalking/Harassment</option>
+                                                                    <option value="Cyber Crime">Cyber Crime</option>
+                                                                    <option value="Other">Other</option>
+                                                                </select>
+                                                                <p class="help-block" ng-if="editCriminalJusticeHistoryForm.nonviolent.$error.required">Non-Violent is required</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div ng-switch-when="Crime Against Property">
+                                                    <div class="row">
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group" show-errors>
+                                                                <label>Crime Against Property *</label>
+                                                                <select name="againstProperty" class="form-control" ng-model="criminaljusticeedit.againstProperty" ng-required="true">
+                                                                    <option value="" ng-selected="!criminaljusticeedit.againstProperty">-- Select --
+                                                                    </option>
+                                                                    <option value="Theft/Larceny">Theft/Larceny</option>
+                                                                    <option value="Burglary">Burglary</option>
+                                                                    <option value="Robbery">Robbery</option>
+                                                                    <option value="Arson">Arson</option>
+                                                                    <option value="Vandalism">Vandalism</option>
+                                                                    <option value="Shoplifting">Shoplifting</option>
+                                                                </select>
+                                                                <p class="help-block" ng-if="editCriminalJusticeHistoryForm.againstProperty.$error.required">Crime against property is required</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div ng-switch-when="Inchoate Crime">
+                                                    <div class="row">
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group" show-errors>
+                                                                <label>Inchoate Crime *</label>
+                                                                <select name="inchoateCrime" class="form-control" ng-model="criminaljusticeedit.inchoateCrime" ng-required="true">
+                                                                    <option value="" ng-selected="!criminaljusticeedit.inchoateCrime">-- Select --
+                                                                    </option>
+                                                                    <option value="Attempt">Attempt</option>
+                                                                    <option value="Conspiracy">Conspiracy</option>
+                                                                    <option value="Solicitation">Solicitation</option>
+                                                                </select>
+                                                                <p class="help-block" ng-if="editCriminalJusticeHistoryForm.inchoateCrime.$error.required">Inchoate crime is required</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div ng-switch-when="Statutory Crime">
+                                                    <div class="row">
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group" show-errors>
+                                                                <label>Statutory Crime *</label>
+                                                                <select name="statutoryCrime" class="form-control" ng-model="criminaljusticeedit.statutoryCrime" ng-required="true">
+                                                                    <option value="" ng-selected="!criminaljusticeedit.statutoryCrime">-- Select --
+                                                                    </option>
+                                                                    <option value="Traffic">Traffic</option>
+                                                                    <option value="Drug Offense">Drug Offense</option>
+                                                                    <option value="DWI/DUI">DWI/DUI</option>
+                                                                    <option value="Other">Other</option>
+                                                                </select>
+                                                                <p class="help-block" ng-if="editCriminalJusticeHistoryForm.statutoryCrime.$error.required">Statutory crime is required</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-6">
+                                                    <div class="form-group" show-errors>
+                                                        <label>Date of Offense *</label>
+                                                        <div class="input-group date">
+                                                            <!--<input type="date" ng-model="participant.birthdate" class="form-control" name="birthdate" ng-required="true" ng-pattern="/^(([0][1-9]|[1-2][0-9]|[3][0-1])[/-][0][1|3|5|7|8]|[1][0]|[1][2])|(([0][1-9]|[1-2][0-9]|[3][0])[/-][0][4|6|9]|[1][1])[/-][0-9]{4}$/">-->
+                                                            <input type="text" ng-model="criminaljusticeedit.offensedate" reentrydatepicker class="form-control" name="offensedate" ng-required="true" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-pattern="regexpDate">
+                                                            <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                        </div>
+                                                        <p class="help-block" ng-if="editCriminalJusticeHistoryForm.offensedate.$error.required">Date of offense is required</p>
+                                                        <p class="help-block" ng-if="editCriminalJusticeHistoryForm.offensedate.$error.pattern">Please enter valid date</p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6" ng-if="criminaljusticeedit.status == 'Dismissed' || criminaljusticeedit.status == 'Convicted'">
+                                                    <div class="form-group" show-errors>
+                                                        <label>Date of Conviction/Dismissal *</label>
+                                                        <div class="input-group date">
+                                                            <!--<input type="date" ng-model="participant.birthdate" class="form-control" name="birthdate" ng-required="true" ng-pattern="/^(([0][1-9]|[1-2][0-9]|[3][0-1])[/-][0][1|3|5|7|8]|[1][0]|[1][2])|(([0][1-9]|[1-2][0-9]|[3][0])[/-][0][4|6|9]|[1][1])[/-][0-9]{4}$/">-->
+                                                            <input type="text" ng-model="criminaljusticeedit.cddate" reentrydatepicker class="form-control" name="cddate" ng-required="true" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-pattern="regexpDate">
+                                                            <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                        </div>
+                                                        <p class="help-block" ng-if="editCriminalJusticeHistoryForm.cddate.$error.required">Date of conviction/dismissal is required</p>
+                                                        <p class="help-block" ng-if="editCriminalJusticeHistoryForm.cddate.$error.pattern">Please enter valid date</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div ng-if="criminaljusticeedit.status == 'Pending'">
+                                                <div class="courtdates" ng-repeat="num in courtDates track by $index">
+                                                    <input type="text" ng-model="courtDates[$index]" reentrycurrentdatepicker name="upcomingCourtDates" mask="99-99-9999" placeholder="Upcoming Court Date" ng-pattern=regexpDate>
+                                                    <button class="remove" ng-show="$last" ng-click="removeCourtDate()">-</button>
+                                                </div>
+                                                <div class="m-b-md">
+                                                    <button class="btn btn-primary" type="button" ng-click="addCourtDate()">Add Court Date</button>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="form-group" show-errors>
+                                                        <label>Additional Notes (Max. 500)</label>
+                                                        <textarea id="notes" name="notes" rows="7" ng-model="criminaljusticeedit.notes" class="form-control" ng-maxlength="500"></textarea>
+                                                        <p class="help-block" ng-if="editCriminalJusticeHistoryForm.notes.$error.maxlength">Additional notes should be less than 500 characters</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div ng-if="criminaljusticeedit.status =='Convicted'">
+                                <div class="panel panel-default">
+                                    <div class="panel-heading">
+                                        <h4 class="panel-title">
+                                            <a data-toggle="collapse" data-parent="#accordion"
+                                               ng-click="isTwoCollapsed = !isTwoCollapsed">Offense Details</a>
+                                        </h4>
+                                    </div>
+                                    <div id="collapseTwo" collapse="!isTwoCollapsed" class="panel-collapse collapse">
+                                        <div class="panel-body">
+                                            <div class="row">
+                                                <div class="col-lg-6">
+                                                    <div class="form-group" show-errors>
+                                                        <label>Sentence *</label>
+                                                        <select name="sentence" class="form-control" ng-change="clearSentenceDetailsEdit()" ng-model="criminaljusticeedit.sentence" ng-required="true">
+                                                            <option value="">-- Select --</option>
+                                                            <option value="Active Sentence">Active Sentence</option>
+                                                            <option value="Inactive Sentence">Inactive Sentence</option>
+                                                            <option value="Deferment Program">Deferment Program</option>
+                                                        </select>
+                                                        <p class="help-block" ng-if="editCriminalJusticeHistoryForm.sentence.$error.required">Sentence is required</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div ng-switch="criminaljusticeedit.sentence">
+                                                <div ng-switch-when="Active Sentence">
+                                                    <div class="row">
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group" show-errors>
+                                                                <label>Assigned Facility *</label>
+                                                                <input name="assignedFacility" ng-model="criminaljusticeedit.assignedFacility" type="text" class="form-control" ng-required="true" ng-pattern="regexpName" ng-maxlength="30">
+                                                                <p class="help-block" ng-if="editCriminalJusticeHistoryForm.assignedFacility.$error.required">Assigned facility is required</p>
+                                                                <p class="help-block" ng-if="editCriminalJusticeHistoryForm.assignedFacility.$error.pattern">Assigned facility should contain alphabets only</p>
+                                                                <p class="help-block" ng-if="editCriminalJusticeHistoryForm.assignedFacility.$error.maxlength">Assigned facility should be less than 30 characters</p>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group" show-errors>
+                                                                <label>Duration *</label>
+                                                                <input name="facilityduration" ng-model="criminaljusticeedit.facilityduration" type="text" class="form-control" ng-required="true" ng-maxlength="30">
+                                                                <p class="help-block" ng-if="editCriminalJusticeHistoryForm.facilityduration.$error.required">Duration is required</p>
+                                                                <p class="help-block" ng-if="editCriminalJusticeHistoryForm.facilityduration.$error.maxlength">Duration should be less than 30 characters</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group" show-errors>
+                                                                <label>Date of Incarceration</label>
+                                                                <div class="input-group date">
+                                                                    <input type="text" ng-model="criminaljusticeedit.incarcerationdate" reentrydatepicker class="form-control" name="incarcerationdate" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-pattern="regexpDate">
+                                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                                </div>
+                                                                <p class="help-block" ng-if="editCriminalJusticeHistoryForm.incarcerationdate.$error.pattern">Please enter valid date</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div ng-switch-when="Inactive Sentence">
+                                                    <div class="row">
+                                                        <div class="col-lg-6">
+                                                            <div class="row">
+                                                                <div class="form-group">
+                                                                    <div class="col-lg-3">
+                                                                        <div class="form-group">
+                                                                            <input type="radio" name="supervision" icheck ng-model="criminaljusticeedit.supervision" value="Probation" ng-change="clearSupervisionLevelEdit()">&nbsp;Probation
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-lg-3">
+                                                                        <div class="form-group">
+                                                                            <input type="radio" name="supervision" icheck ng-model="criminaljusticeedit.supervision" value="Parole" ng-change="clearSupervisionLevelEdit()">&nbsp;Parole
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-6" ng-if="criminaljusticeedit.supervision == 'Probation'">
+                                                            <div class="row">
+                                                                <div class="form-group">
+                                                                    <div class="col-lg-3">
+                                                                        <div class="form-group">
+                                                                            <input type="radio" name="supervisionlevel" icheck ng-model="criminaljusticeedit.supervisionlevel" value="Supervised">&nbsp;Supervised
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-lg-3">
+                                                                        <div class="form-group">
+                                                                            <input type="radio" name="supervisionlevel" icheck ng-model="criminaljusticeedit.supervisionlevel" value="Unsupervised">&nbsp;Unsupervised
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group" show-errors>
+                                                                <label>Assigned Probation Officer/Case Manager *</label>
+                                                                <select id="officer" name="officer" ng-model="criminaljusticeedit.probationOfficer._id" class="form-control" ng-options="user._id as user.firstName + ' ' + user.lastName for user in users" ng-required="true">
+                                                                    <option value="" ng-selected="true">-- Select --</option>
+                                                                </select>
+                                                                <p class="help-block" ng-if="editCriminalJusticeHistoryForm.officer.$error.required">Assigned Probation Officer/Case Manager is required</p>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group" show-errors>
+                                                                <label>Duration *</label>
+                                                                <input name="probationduration" ng-model="criminaljusticeedit.probationduration" type="text" class="form-control" ng-required="true" ng-maxlength="30">
+                                                                <p class="help-block" ng-if="editCriminalJusticeHistoryForm.probationduration.$error.required">Duration is required</p>
+                                                                <p class="help-block" ng-if="editCriminalJusticeHistoryForm.probationduration.$error.maxlength">Duration should be less than 30 characters</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group" show-errors>
+                                                                <label>Date of Probation</label>
+                                                                <div class="input-group date">
+                                                                    <input type="text" ng-model="criminaljusticeedit.probationdate" reentrydatepicker class="form-control" name="probationdate" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-pattern="regexpDate">
+                                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                                </div>
+                                                                <p class="help-block" ng-if="editCriminalJusticeHistoryForm.probationdate.$error.pattern">Please enter valid date</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <div class="form-group" show-errors>
+                                                                <label>Specific Conditions *</label>
+                                                                <!--<input name="specificConditions" ng-model="criminaljusticeedit.specificConditions" type="text" class="form-control" ng-required="true" ng-maxlength="300">-->
+                                                                <textarea rows="5" name="specificConditions" ng-model="criminaljusticeedit.specificConditions" class="form-control" ng-required="true" ng-maxlength="300"></textarea>
+                                                                <p class="help-block" ng-if="editCriminalJusticeHistoryForm.specificConditions.$error.required">Specific conditions is required</p>
+                                                                <p class="help-block" ng-if="editCriminalJusticeHistoryForm.specificConditions.$error.maxlength">Specific conditions should be less than 300 characters</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div ng-switch-when="Deferment Program">
+                                                    <div class="row">
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group" show-errors>
+                                                                <label>Deferment Period *</label>
+                                                                <input name="defermentPeriod" ng-model="criminaljusticeedit.defermentPeriod" type="text" class="form-control" ng-required="true" ng-maxlength="50">
+                                                                <p class="help-block" ng-if="editCriminalJusticeHistoryForm.defermentPeriod.$error.required">Deferment period is required</p>
+                                                                <p class="help-block" ng-if="editCriminalJusticeHistoryForm.defermentPeriod.$error.maxlength">Deferment period should be less than 50 characters</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <div class="form-group" show-errors>
+                                                                <label>Program Details (Max. 300)*</label>
+                                                                <!--<input name="programDetails" ng-model="criminaljusticeedit.programDetails" type="text" class="form-control" ng-required="true" ng-maxlength="300">-->
+                                                                <textarea rows="5" name="programDetails" ng-model="criminaljusticeedit.programDetails" class="form-control" ng-required="true" ng-maxlength="300"></textarea>
+                                                                <p class="help-block" ng-if="editCriminalJusticeHistoryForm.programDetails.$error.required">Program details is required</p>
+                                                                <p class="help-block" ng-if="editCriminalJusticeHistoryForm.programDetails.$error.maxlength">Program details should be less than 300 characters</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-info" ng-click="updateCriminalJusticeHistory(editCriminalJusticeHistoryForm)">Update</button>
+                            <a ui-sref="participants.view_criminal_justice_history" class="btn btn-warning">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

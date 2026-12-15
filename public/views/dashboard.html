@@ -1,0 +1,83 @@
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="alert alert-success-client">
+        <div class="row">
+            <div class="col-lg-1">
+                <h3 class="pull-left"><a ui-sref="programming.add_new_tasks"><u>Tasks</u></a></h3>
+            </div>
+            <div class="col-lg-8">
+                <i class="fa fa-user"></i>
+                {{user.client.clientName}}
+            </div>
+            <div class="col-lg-3">
+                <h3 class="pull-right"><a ui-sref="dashboards.dashboard_settings"><u>Dashboard settings</u></a></h3>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div ng-repeat="(name, value) in counter">
+            <div class="col-lg-3 col-sm-6 col-xs-12"  ng-init="getCardCount(name, value.count)" ng-style="{'pointer-events':value.count.toString() == '' ? 'none' : 'auto'}">
+                <a ui-sref={{value.link}} class={{value.class}} >
+                    <div class="ibox float-e-margins" ng-disabled="true">
+                        <div class="ibox-title">
+                            <div id="Cardloading" ng-if= "value.count.toString() == '' ? true  :  false">
+                                <img id="Cardloading-image" src="img/spinner.gif" alt="Cardloading..." />
+                            </div>
+                            <h5>{{name}}</h5>
+                        </div>
+                        <div class="ibox-content" style="height:50px">
+                            <div ng-if="value.count >= 0">
+                                <p class="count-font">{{value.count}}</p>
+                            </div>
+                            <div ng-if="value.count < 0">
+                                <small style="font-size: 100%;text-align: center;display: block;">NA</small>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-6 col-sm-12 col-xs-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>To-Do List</h5>
+                    <div class="pull-right"><a ui-sref="dashboards.calendar"> <i class="fa fa-calendar" aria-hidden="true"></i> View Calendar </a></div>
+                </div>
+                <div class="ibox-content" style="border:0; padding-top:0">
+                    <form id="todoListForm" role="form" name="todoListForm"  novalidate>
+                        <div class="input-group" show-errors>
+                            <input type="text" name="newTask" ng-model="todo.newTask"  placeholder="Add Task" ng-maxlength="150" class="form-control" ng-required="true">
+                            <span class="input-group-btn">
+                                <button type="button" ng-click="addTask(todoListForm)" class="btn btn btn-primary"> <i class="fa fa-plus"></i> Add</button>
+                            </span>
+                        </div>
+                        <span class="text-danger" ng-if="todoListForm.$dirty && todoListForm.newTask.$error.required">Please enter task description</span>
+                        <span class="text-danger" ng-if="todoListForm.$dirty && todoListForm.newTask.$error.maxlength">Discription should be less than 150 characters</span>
+                    </form>
+                    <div class="todo-list-block">
+                        <div class="full-height-scroll" full-scroll >
+                            <ul class="todo-list m-t small-list">
+                                <li ng-repeat="task in todoList">
+                                    <checkbox ng-model="checkbox[task._id]" ng-click="changeTaskStatus(task._id)" value="{{task._id}}" ng-if="task.type == 'todo'"></checkbox>
+                                    <span class="m-l-xs pointer hoverline" ng-click="viewTask(task._id, task.type)">{{task.title}}<i>({{(task.type!=='todo') ? (task.start | date: 'MM-dd-yyyy'): (task.created | date: 'MM-dd-yyyy')}})</i></span> <span ng-if="task.type == 'todo'" class="pull-right pointer" ng-click="deleteTask(task.groupDateID, task.type)"><i class="fa fa-trash-o"></i></span>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 col-sm-12 col-xs-12 dash-graph">
+            <div class="ibox float-e-margins">
+                <div class="ibox-content ui-calendar dash-calender" ng-controller="CalendarCtrl">
+                    <div id="loading">
+                        <img id="loading-image" src="img/spinner.gif" alt="Loading..."/>
+                    </div>
+                    <div ui-calendar="uiConfig.calendar" calendar="myCalendar1" class="calendar" ng-class="{'loader': !changesApply}" ng-model="eventSources"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

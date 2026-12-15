@@ -1,0 +1,137 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-xs-12 col-sm-4">
+        <h2>Lookup Settings</h2>
+    </div>
+    <div class="col-lg-6 col-xs-12 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Administration</a>
+            </li>
+            <li>
+                <a>Lookup Settings</a>
+            </li>
+            <li class="active">
+                <strong>Pre-Admit Service Type</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight" ng-init="getAllInternalProgramNames()">
+    <div class="row" access="lookup.write">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{{internalprogramnameedit ? 'Edit Pre-Admit Service Type' : 'Add New Pre-Admit Service Type'}}
+                    </h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <form id="lookupInternalProgramNameForm" role="form" name="lookupInternalProgramNameForm"
+                                novalidate>
+                                <div class="row">
+                                    <!--<div class="col-lg-3">
+                                        <div class="form-group" show-errors>
+                                            <label for="programNameCode" class="sr-only">Program Name Code</label>
+                                            <input type="text" name="programNameCode" placeholder="Program Name Code" id="programNameCode" ng-model="programname.programNameCode" class="form-control" ng-required="true">
+                                        </div>
+                                    </div>-->
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label for="internalprogramNameDesc" class="sr-only">Pre-Admit Service Type
+                                                Description</label>
+                                            <input type="text" placeholder="Pre-Admit Service Type"
+                                                id="internalProgramNameDesc" name="internalProgramNameDesc"
+                                                ng-model="internalprogramname.internalProgramNameDesc"
+                                                class="form-control" ng-required="true" ng-pattern="regExpLookups"
+                                                ng-maxlength="100">
+                                            <span class="help-block"
+                                                ng-if="lookupInternalProgramNameForm.internalProgramNameDesc.$error.required">Pre-Admit
+                                                Service type is required</span>
+                                            <span class="help-block"
+                                                ng-if="lookupInternalProgramNameForm.internalProgramNameDesc.$error.pattern">Field
+                                                should contain only [a-z,A-Z,0-9,-,&,',/,.]</span>
+                                            <span class="help-block"
+                                                ng-if="lookupInternalProgramNameForm.internalProgramNameDesc.$error.maxlength">Field
+                                                should be less than 100 characters</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="form-group" access="lookup.write">
+                                            <button class="btn btn-primary" type="submit"
+                                                ng-if="!internalprogramnameedit"
+                                                ng-click="addInternalProgramName(lookupInternalProgramNameForm)">Add</button>
+                                            <button class="btn btn-success" type="submit"
+                                                ng-if="internalprogramnameedit"
+                                                ng-click="updateInternalProgramName(lookupInternalProgramNameForm)">Update</button>
+                                            <button class="btn btn-warning" type="button"
+                                                ng-if="internalprogramnameedit"
+                                                ng-click="cancelInternalProgramNameUpdate()">Cancel</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <p class=" text-danger"><i> Editing lookup values will affect existing
+                                                records</i></p>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>All Pre-Admit Service Types</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-12 h-scroll">
+                            <table datatable="ng" dt-options="dtOptionspRpas" dt-column-defs="dtColumnDefs"
+                                class="table table-striped table-bordered" id="internal-table">
+                                <thead>
+                                    <tr>
+                                        <!-- <th>Program Name Code</th>-->
+                                        <th>Pre-Admit Service Type</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="internalprogramname in internalprogramnames">
+                                        <!--<td>{{ programname.programNameCode }}</td>-->
+                                        <td>{{ internalprogramname.internalProgramNameDesc }}</td>
+                                        <td>
+                                            <button type="button" access="lookup.write"
+                                                class="btn btn-warning btn-circle" tooltip-placement="top"
+                                                tooltip="Edit Pre-Admit Service Type"
+                                                ng-disabled="internalprogramnameedit"
+                                                onclick="angular.element(this).scope().getInternalProgramNameByID(this.value)"
+                                                value="{{internalprogramname._id}}"><i
+                                                    class="glyphicon glyphicon-edit"></i></button>
+                                            <button type="button" access="lookup.write"
+                                                class="btn btn-danger btn-circle" tooltip-placement="top"
+                                                tooltip="Delete Pre-Admit Service Type"
+                                                ng-disabled="internalprogramnameedit"
+                                                onclick="angular.element(this).scope().deleteInternalProgramName(this.value)"
+                                                value="{{internalprogramname._id}}"><i
+                                                    class="glyphicon glyphicon-remove"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

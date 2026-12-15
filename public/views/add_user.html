@@ -1,0 +1,126 @@
+<div class="row wrapper border-bottom white-bg page-heading" ng-init="resetUserForm();getURfRegions()">
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <h2>Administration</h2>
+    </div>
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="administration.view_user">User Management</a>
+            </li>
+            <li class="active">
+                <strong>Add New User</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn" ng-init="getAllRoles()">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Add New User</h5>
+                </div>
+                <div class="ibox-content ui-select-height">
+                    <br>
+                    <div class="wizard">
+                        <div class="content">
+                            <form role="form" name="addAdminuserForm" ng-submit="createNewUser(addAdminuserForm)" confirm-on-exit class="p-lg" novalidate>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>First Name *</label>
+                                            <input id="firstName" name="firstName" ng-model="newuser.name.first" type="text" class="form-control" ng-required="true" ng-maxlength="60" ng-pattern="regexpName">
+                                            <p class="help-block" ng-if="addAdminuserForm.firstName.$error.required">First name is required</p>
+                                            <p class="help-block" ng-if="addAdminuserForm.firstName.$error.pattern">First name should contain alphabets only</p>
+                                            <p class="help-block" ng-if="addAdminuserForm.firstName.$error.maxlength">First name should be less than 60 charecters</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Last Name *</label>
+                                            <input id="lastName" name="lastName" ng-model="newuser.name.last" type="text" class="form-control" ng-required="true" ng-maxlength="60" ng-pattern="regexpName">
+                                            <p class="help-block" ng-if="addAdminuserForm.lastName.$error.required">Last name is required</p>
+                                            <p class="help-block" ng-if="addAdminuserForm.lastName.$error.pattern">Last name should contain alphabets only</p>
+                                            <p class="help-block" ng-if="addAdminuserForm.lastName.$error.maxlength">Last name should be less than 60 characters</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Email Address *</label>
+                                            <input id="email" name="email" ng-model="newuser.email" type="email" class="form-control" ng-required="true" ng-pattern="regexpEmail">
+                                            <p class="help-block" ng-if="addAdminuserForm.email.$error.required">Email address is required</p>
+                                            <p class="help-block" ng-if="addAdminuserForm.email.$error.pattern">Valid email address is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group"  show-errors>
+                                            <label>Phone Number *</label>
+                                            <div class="row">
+                                                <!--<div class="col-lg-2" show-errors>
+                                                    <input type="text" class="form-control" ng-model="newuser.countryCode">
+                                                </div>-->
+                                                <div class="col-lg-12">
+                                                    <input id="phone" name="phone" ng-model="newuser.phone" type="text"
+                                                           class="form-control" placeholder="xxx-xxx-xxxx"
+                                                           ng-required="true" mask="999-999-9999" restrict="reject"
+                                                           ng-pattern="/^[0-9]{3}[/-][0-9]{3}[/-][0-9]{4}$/" ng-change=resetPhoneValidity(addAdminuserForm)>
+                                                    <p class="help-block" ng-if="addAdminuserForm.phone.$error.required">Phone is required</p>
+                                                    <p class="help-block" ng-if="addAdminuserForm.phone.$error.pattern">Phone should be 10 digits</p>
+                                                    <p class="help-block" ng-if="addAdminuserForm.phone.$error.hasValidPhone">Please enter a valid phone number</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Roles *</label>
+                                            <ui-select multiple name="roles" ng-model="newuser.roles" theme="bootstrap" ng-disabled="disabled" sortable="true" close-on-select="false" ui-select-required>
+                                                <ui-select-match placeholder="">{{$item.roleName}} </ui-select-match>
+                                                <ui-select-choices repeat="role._id as role in roles | propsFilter: { roleName: $select.search} ">
+                                                    <div ng-bind-html="role.roleName | highlight: $select.search"></div>
+                                                </ui-select-choices>
+                                            </ui-select>
+                                            <p class="help-block" ng-if="addAdminuserForm.roles.$invalid">Role is required</p>
+                                        </div>
+                                    </div>
+                                   <!-- <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Role *</label>
+                                            <select name="role" ng-model="newuser.role" class="form-control" ng-required="true">
+                                                <option value="" ng-selected="true">&#45;&#45; Select &#45;&#45;</option>
+                                                <option ng-repeat="role in roles" value="{{role._id}}">{{role.roleName}}</option>
+                                            </select>
+                                            <p class="help-block" ng-if="addAdminuserForm.role.$error.required">Role is required</p>
+                                        </div>
+                                    </div>-->
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Region(s) *</label>
+                                            <ui-select multiple name="regions" ng-model="newuser.regions" ng-change="selectAllURFRegions('add')" theme="bootstrap" ng-disabled="disabled" sortable="true" close-on-select="false" ui-select-required>
+                                                <ui-select-match placeholder="">{{$item.regionDesc}} </ui-select-match>
+                                                <ui-select-choices repeat="uRfRegion._id as uRfRegion in uRfRegions | propsFilter: { regionDesc: $select.search} ">
+                                                    <div ng-bind-html="uRfRegion.regionDesc | highlight: $select.search"></div>
+                                                </ui-select-choices>
+                                            </ui-select>
+                                            <p class="help-block" ng-if="addAdminuserForm.regions.$invalid">Region(s) is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br>
+                                <button type="submit" class="btn btn-primary" access="user_mgnt.write">Add</button>
+                                <a ui-sref="administration.view_user" class="btn btn-warning">Cancel</a>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

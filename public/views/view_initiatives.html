@@ -1,0 +1,57 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-4 col-sm-3">
+        <h2>Munission SSP Initiatives</h2>
+    </div>
+    <div class="col-lg-8 col-sm-9">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Munission SSP Initiatives</a>
+            </li>
+            <li class="active">
+                <strong>View Munission SSP Initiatives</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight" ng-init="getGDSources()">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title-title">
+                    <div class="row">
+                        <div class="col-md-6 col-xs-12 col-lg-4 col-sm-5">
+                            <h5>View Munission SSP Initiatives</h5>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-xs-12 title-action col-sm-7" access="initiatives.write">
+                            <a ui-sref="programming.add_new_initiative" class="btn btn-primary">Add Initiative</a>
+                            <a ng-click="resetInitAttchmt()" class="btn btn-primary"> Attachments</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="ibox-content h-scroll">
+                    <table datatable="" dt-options="dtOptionsRI" dt-columns="dtColumnsRI" dt-instance="dtInstanceRICall"
+                        dt-column-defs="dtColumnDefs"
+                        class="table table-striped table-bordered table-hover dataTables-example" id="view-initiative-table">
+                        <tfoot>
+                            <tr>
+                                <th>Service Type</th>
+                                <th>Initiative</th>
+                                <th>Partner</th>
+                                <th>Track</th>
+                                <th>Service Contact Phone</th>
+                                <th> <span tooltip-placement="top" tooltip="Service Contact Email Address">Service Contact Email Address</span></th>
+                                <th>Service Regions</th>
+                                <th>Cost per Client</th>
+                                <th>Capacity</th>
+                                <th></th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

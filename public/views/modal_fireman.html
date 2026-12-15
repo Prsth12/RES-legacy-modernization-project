@@ -1,0 +1,23 @@
+<div class="signup-modal">
+    <div class="modal-header">
+        <button type="button" ng-click="closeModal()" class="close"><i class="fa fa-times"></i></button>
+        <h2 class="text-center">Fireman Login</h2>
+    </div>
+    <div class="wrapper-content" ng-init="user.userID = clientDetails[1]; user.password = ''; user.client = clientDetails[0]">
+        <div class="row">
+            <div class="col-lg-12">
+                <form role="form" name="fireman_form" ng-submit="updateFiremanDetails(fireman_form)" novalidate>
+                    <div class="animated fadeInDown">
+                        <h3 text-align="center">Are you sure want to login as fireman for this client? </h3>
+                        <span text-align="center"><b>Client Name :</b>  {{clientDetails[2]}}</span>
+                    </div>
+                    <hr>
+                    <div class="pull-right">
+                        <button type="submit" class="btn btn-primary">Login</button>
+                        <button type="button" class="btn btn-warning" ng-click="closeModal()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

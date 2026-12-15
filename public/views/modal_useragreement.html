@@ -1,0 +1,36 @@
+<div class="signup-modal" ng-init="userAgreementFlag = true">
+    <div class="modal-header">
+        <button type="button" ng-click="closeModal()" class="close"><i class="fa fa-times"></i></button>
+        <h2 class="text-center">End User License Agreement </h2>
+    </div>
+    <div class="wrapper-content">
+        <div class="row">
+            <div class="col-lg-12">
+                <fieldset ng-form name="signup_form" novalidate>
+                    <div class="animated fadeInDown">
+                        <!--
+                                                <h3 text-align="center">The 'End User License Agreement' has been updated. In order to access  software resources, you must accept the latest license agreement. </h3>
+                        -->
+                        <h3 text-align="center">Your End User License Agreement has been updated, Please select “Terms
+                            and Conditions” below to review the document. To continue use of the application, you must
+                            accept the terms to proceed. </h3>
+                        <br>
+                        <div class="form-group">
+                            <div class="form-group" show-errors>
+                                <input type="checkbox" icheck ng-model="terms" name="terms" value="iagree"
+                                       ng-required="true" ng-disabled="userAgreementFlag"> I agree to the <a ng-click="createUserAgreementPDF()">Terms
+                                and Conditions</a>
+                                <p class="help-block" ng-if="signup_form.terms.$error.required">You must
+                                    agree with the Terms and Conditions</p>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                </fieldset>
+                <div class="pull-right">
+                    <button type="submit" class="btn btn-primary" ng-click="reAcceptUsrAgr(signup_form)">Submit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

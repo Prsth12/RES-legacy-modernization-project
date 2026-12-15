@@ -1,0 +1,78 @@
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-6">
+        <h2>Case Management</h2>
+    </div>
+    <div class="col-lg-6 col-sm-6">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Case Management</a>
+            </li>
+            <li class="active">
+                <strong>RNR Toolkit </strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Risk-Needs-Responsivity Toolkit</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-md-12 col-lg-12 col-sm-12">
+                            <h3>Home Page</h3>
+                            <p>Select action below:</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12 col-xs-12 col-md-12 text-center">
+                            <div class="box-container">
+                                <a ui-sref="assessments.participant_riskanalysis" ng-click="resetRiskForm()">
+                                    <div class="box gray2-bg">
+                                        <h2>Generate Recidivism Risk Analysis Only</h2>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="box-container">
+                                <a ui-sref="assessments.participant_needanalysis" ng-click="resetNeedForm()">
+                                    <div class="box green-bg">
+                                        <h2 >Generate Needs and Responsivity Analysis</h2>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="box-container disabled">
+                                <a ui-sref="assessments.participant_rnranalysis" ng-click="resetRnrForm()">
+                                    <div class="box green2-bg">
+                                        <h2 >Generate Full Risk-Needs-Responsivity Analysis</h2>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12 col-xs-12 col-md-12 text-center">
+                            <div class="box-container">
+                                <a ui-sref="assessments.participant_riskanalyses">
+                                <div class="box yellow-bg">
+                                    <h2>Review Prior <br> Analyses</h2>
+                                </div></a>
+                            </div>
+                            <div class="box-container disabled">
+                                <div class="box orange-bg">
+                                    <h2>Run Reports</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

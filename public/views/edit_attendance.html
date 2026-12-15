@@ -1,0 +1,98 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-xs-12 col-sm-6">
+        <h2>Attendance</h2>
+    </div>
+    <div class="col-lg-6 col-xs-12 col-sm-6">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="programming.view_attendances">Attendance</a>
+            </li>
+            <li class="active">
+                <strong>Edit Attendance</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn" ng-init="resetValues()">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Edit Attendance</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-6 col-xs-12 col-sm-6">
+                            <div class="col-md-3 col-sm-4 col-xs-5"><label>Client </label><span class="pull-right">:</span></div><div class="col-md-9 col-sm-8 col-xs-7"> {{editAttendanceData.firstname}} {{editAttendanceData.lastname}} </div>
+                        </div>
+                        <div class="col-lg-6 col-xs-12 col-sm-6">
+                            <div class="col-md-3 col-sm-4 col-xs-5"><label>Initiative </label><span class="pull-right">:</span></div><div class="col-md-9 col-sm-8 col-xs-7"> {{editAttendanceData.initiative}} </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6 col-xs-12 col-sm-6">
+                            <div class="col-md-3 col-sm-4 col-xs-5"><label>Partner </label><span class="pull-right">:</span></div><div class="col-md-9 col-sm-8 col-xs-7"> {{editAttendanceData.supplier}} </div>
+                        </div>
+                        <div class="col-lg-6 col-xs-12 col-sm-6">
+                            <div class="col-md-3 col-sm-4 col-xs-5"><label>Track </label><span class="pull-right">:</span></div><div class="col-md-9 col-sm-8 col-xs-7">{{viewAttendance.track}}</div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6 col-xs-12 col-sm-6" >
+                            <div class="col-md-3 col-sm-4 col-xs-5"><label>Date Range </label><span class="pull-right">:</span></div><div class="col-md-9 col-sm-8 col-xs-7">{{viewAttendance.startDate}} - {{viewAttendance.endDate}} </div>
+                        </div>
+                        <div class="col-lg-6 col-xs-12 col-sm-6" >
+                            <div class="col-md-3 col-sm-4 col-xs-5"><label>Service Region </label><span class="pull-right">:</span></div><div class="col-md-9 col-sm-8 col-xs-7">{{viewAttendance.region}}</div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-6 m-b-md rsp-d" access="attendances.write">
+                            <div class="col-md-3"><label>Select Option</label><span class="pull-right">:</span></div>
+                            <span class="col-md-3 col-xs-12 col-sm-4"><input type="radio" value="update" icheck ng-model="action" ng-change="chooseAction('update')"> Update</span>
+                            <span class="col-md-3 col-xs-12 col-sm-4" ng-if="administratorDelete"><input type="radio" value="delete" icheck ng-model="action" ng-change="chooseAction('delete')"> Delete</span>
+                            <span class="col-md-3 col-xs-12 col-sm-4" ng-if="administratorDelete"><input type="radio" ng-if="administratorDelete" value="deleteAll" icheck ng-model="action" ng-change="chooseAction('deleteAll')"> Delete All</span>
+                        </div>
+                    </div>
+                        <form role="form" name="attendanceEditForm" class="p-m" confirm-on-exit novalidate>
+                            <label class="edit_pm">Attendance Detail</label>
+                            <br/>
+                            <div class="row">
+                                <div class="m-b-md edit-label">
+                                    <div class="col-md-3 col-sm-3 col-xs-12"><label>Date</label></div>
+                                    <div class="col-md-1 col-sm-2 col-xs-12"><label>Status</label></div>
+                                    <div class="col-md-6 col-sm-7 col-xs-12"><label>Case Notes</label></div>
+                                </div>
+                            </div>
+                                <!--using orderBy filter is view dates asending order-->
+                                <div class="m-b-md" ng-repeat="log in editAttendanceData.log | orderBy: 'date':reverse">
+                                <div class="row">
+                                    <div class="col-md-3 col-xs-12 col-sm-3"><label><span ng-if="delete"><input icheck id="{{log._id}}" type="checkbox" ng-checked="false" ng-model="log.selected" /></span>
+                                        <span ng-if="deleteAll"><input icheck id="" type="checkbox" ng-model="log.deleteAll" ng-checked="true" ng-disabled="true" />  </span>
+                                        {{log.date }}</label> ({{log.date | date : 'EEE'}})</div>
+                                    <div class="col-md-1 col-xs-12 col-sm-2" >
+                                        <select ng-model="log.status" ng-change="log.status = log.status" ng-disabled="log.status == 'NA'">
+                                            <option value="NIL">NIL</option>
+                                            <option value="PRE">PRE</option>
+                                            <option value="AB">AB</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 col-xs-12  col-sm-7 rsp-space">
+                                        <input name="caseNotes" class="form-control" ng-model="log.caseNotes"/>
+                                    </div>
+                                </div>
+                                </div>
+                           
+                            <button class="btn btn-info" ng-click="updateAttendance()" access="attendances.write" ng-if="update">Update</button>
+                            <button class="btn btn-danger" ng-click="deleteAttendance()" access="attendances.write" ng-if="delete">Delete</button>
+                            <button class="btn btn-danger" ng-click="deleteAllAttendance(editAttendanceData._id)" access="attendances.write" ng-if="deleteAll">DeleteAll</button>
+                            <button class="btn btn-warning" ng-click="cancelAttendance()">Cancel</button>
+                        </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

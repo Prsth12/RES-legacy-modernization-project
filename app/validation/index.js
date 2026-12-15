@@ -1,0 +1,33 @@
+var mongoose = require('mongoose');
+
+module.exports = {
+    requiredvalidation : [true,'{PATH} is required'],
+    regexpName : [/^.+$/, '{VALUE} of {PATH} is not in correct format'],
+    regexpOrgName : [/^.+$/, '{VALUE} of {PATH} is not in correct format'],
+    namelength : [60, '{PATH} length within {MAXLENGTH}'],
+    regexpSSN : [/^[0-9]{3}\-[0-9]{2}\-[0-9]{4}$/, '{VALUE} of {PATH} is not in correct format'],
+    addresslength : [50, '{PATH} length within {MAXLENGTH}'],
+    address1length : [255, '{PATH} length within {MAXLENGTH}'],
+    citylength : [20, '{PATH} length within {MAXLENGTH}'],
+    regexpPhone : [/^[0-9]{3}[/-][0-9]{3}[/-][0-9]{4}$/, '{VALUE} of {PATH} is not in correct format'],
+    regexpEmail : [/^[^\s@]+\@[^\s@]+\.[^\s@]{2,}$/, '{VALUE} of {PATH} is not in correct format'],
+    emaillength : [40, '{PATH} length within {MAXLENGTH}'],
+    noteslength : [200, '{PATH} length within {MAXLENGTH}'],
+    noteslengthhealth : [300, '{PATH} length within {MAXLENGTH}'],
+    additionalnoteslength : [500, '{PATH} length within {MAXLENGTH}'],
+    noteslengthclient : [1000, '{PATH} length within {MAXLENGTH}'],
+    length2k : [2000, '{PATH} length within {MAXLENGTH}'],
+    /*locationlength : [50, '{PATH} length within {MAXLENGTH}'],*/
+    regexpLookup : [/^.+$/, '{VALUE} of {PATH} is not in correct format'],
+    lookuplength : [75, '{PATH} length within {MAXLENGTH}'],
+    lookupprogramlength : [100, '{PATH} length within {MAXLENGTH}'],
+    passwordlength : [20, '{PATH} length within {MAXLENGTH}'],
+    costlength : [9, '{PATH} length within {MAXLENGTH}'],
+    lengthfifteen : [15, '{PATH} length within {MAXLENGTH}'],
+    lengthThirty : [30, '{PATH} length within {MAXLENGTH}'],
+    lengthOneFifty : [150, '{PATH} length within {MAXLENGTH}'],
+    regexpRestrictSpecialChar : [/^[^\/]+$/, '{VALUE} of {PATH} is not in correct format'],
+    regexpZip : [/^[0-9]{5}$/, '{VALUE} of {PATH} is not in correct format'],
+    lengthFiveThousand : [5000, '{PATH} length within {MAXLENGTH}'],
+    lengthoneThousandFiveHundred : [1500, '{PATH} length within {MAXLENGTH}'],
+};

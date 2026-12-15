@@ -1,0 +1,8 @@
+<!-- Wrapper that ng-includes the real caseplan template chosen at runtime -->
+<div ng-if="caseplanTemplateUrl">
+    <div ng-include="caseplanTemplateUrl"></div>
+</div>
+<div ng-if="!caseplanTemplateUrl">
+    <!-- Template is being selected by controller; hide placeholder to avoid persistent text on refresh -->
+    <div style="min-height:18px;">&nbsp;</div>
+</div>

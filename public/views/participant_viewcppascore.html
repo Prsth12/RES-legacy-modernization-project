@@ -1,0 +1,57 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>Case Management</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Case Management</a>
+            </li>
+            <li>
+                <a ui-sref="assessments.view_assessments">Assessments</a>
+            </li>
+            <li class="active">
+                <strong>Client Periodical Progress Assessment -Accumulative Results</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeIn" ng-init="scrollOnTop()">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="col-lg-12 h-scroll" style="width: 50%" name="cppa-pnt-content-chart1">
+                    <highchart id="cppaChartgrapghLS" config="cppaLineChartConfigLS" class="span10"></highchart>
+                </div>
+                <div class="col-lg-12 h-scroll" style="width: 50%" name="cppa-pnt-content-chart2">
+                    <highchart id="cppaChartgrapghSW" config="cppaLineChartConfigSW" class="span10"></highchart>
+                </div>
+            </div>
+        </div>
+    </div>
+        <br>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="col-lg-12 h-scroll" style="width: 50%" name="cppa-pnt-content-chart3">
+                    <highchart id="cppaChartgrapghSF" config="cppaLineChartConfigSF" class="span10"></highchart>
+
+                </div>
+                <div class="col-lg-12 h-scroll" style="width: 50%" name="cppa-pnt-content-chart4">
+                    <highchart id="cppaChartgrapghCBT" config="cppaLineChartConfigCBT" class="span10"></highchart>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-lg-12">
+        <div class="col-lg-1 pull-right">
+            <button class="btn btn-warning" ng-click="cancelAssessmentGraph()">Cancel</button>
+        </div>
+        </div>
+    </div>
+    <br>
+</div>

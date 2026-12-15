@@ -1,0 +1,91 @@
+<div class="modal-body">
+        <form role="form" name="settings_form" ng-submit="importLookupSetting(settings_form)" novalidate ng-init="flag='true'">
+            <h4 class="text-center">Load Lookup Values</h4>
+            <p>Select below required fields to load the data by default. </p>
+            <hr>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-group" >
+                        <label class="control-label"> <input icheck type="checkbox" name="checkBox1" ng-model="importLookup.race" ng-required="demoGroup()"> Race </label>
+                        <!--<p class="help-block" ng-if="settings_form.checkBox1.$error.required">Any one field is required</p>-->
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label class="control-label"> <input icheck type="checkbox" name="checkBox2"  ng-model="importLookup.gender" ng-required="demoGroup()"> Gender </label>
+                       <!-- <p class="help-block" ng-if="settings_form.checkBox2.$error.required">Any one field is required</p>-->
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label> <input icheck type="checkbox" ng-model="importLookup.maritalStatus" ng-required="demoGroup()"> Marital Status </label>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label> <input icheck type="checkbox" ng-model="importLookup.residenceType" ng-required="demoGroup()"> Residence Type </label>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label> <input icheck type="checkbox" ng-model="importLookup.state" ng-required="demoGroup()"> States </label>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label> <input icheck type="checkbox" ng-model="importLookup.nativeLanguage" ng-required="demoGroup()"> Native Lauguage </label>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label > <input icheck type="checkbox" ng-model="importLookup.crimeOfConviction" ng-required="demoGroup()"> Crime Of Conviction </label>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label> <input icheck type="checkbox" ng-model="importLookup.assignmentStatus" ng-required="demoGroup()"> Assignment Status </label>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label> <input icheck type="checkbox" ng-model="importLookup.assessmentFrequency" ng-required="demoGroup()"> Assessment Frequency </label>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label> <input icheck type="checkbox" ng-model="importLookup.employmentType" ng-required="demoGroup()"> Employment Type </label>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label> <input icheck type="checkbox" ng-model="importLookup.jobCode" ng-required="demoGroup()"> Job Code </label>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label> <input icheck type="checkbox" ng-model="importLookup.programName" ng-required="demoGroup()"> Program Name </label>
+                    </div>
+                </div>
+            </div>
+           <div class="form-group">
+               <p style="color:#a94442;" ng-if="settings_form.$invalid && settings_form.$submitted">Any one field is required</p>
+           </div>
+            <hr>
+            <button type="submit" class="btn-primary btn-sm">Save</button>&nbsp;
+            <button  type="button" class="btn-warning btn-sm" ng-click="closeModal()">Cancel</button>
+        </form>
+    </div>
+</div>
+<!--
+<p ng-change="{has-error : 'settings_form.$invalid && settings_form.$submitted'}" class="" ng-if="settings_form.$invalid && settings_form.$submitted">Any one field is required</p>
+-->

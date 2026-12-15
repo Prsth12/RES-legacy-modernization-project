@@ -1,0 +1,644 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-4">
+        <h2>Case Management</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Case Management</a>
+            </li>
+            <li class="active">
+                <a ui-sref="assessments.participant_caseplan"> <strong>Case Plan (LINC)</strong></a>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content" ng-init="getAllImmediateDirectService()">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Case Plan (LINC)</h5>
+                </div>
+                <div class="ibox-content">
+                    <!-- Diagnostic init: call controller helper (safer than inline JS in expressions) -->
+                    <div ng-init="__debugLogCaseplan()"></div>
+                    <!-- Reuses same scope variables as participant_caseplan.html -->
+                    <form name="caseplanLINCForm" class="p-sm" novalidate>
+
+                        <!-- (diagnostic alerts removed to avoid showing previous save state when opening a new Case Plan) -->
+
+                        
+
+                        <!-- Participant / meta information (expanded from default Case Plan) -->
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label>Select Client *</label>
+                                    <ui-select name="participantid" ng-disabled="caseplanEdit" ng-model="caseplan.participantID"  sortable="true" ng-change="getParticipantInfo(caseplan.participantID, false)">
+                                        <ui-select-match placeholder="">{{$select.selected.firstname}} {{$select.selected.lastname}}</ui-select-match>
+                                        <ui-select-choices repeat="item._id as item in participants | propsFilter: {firstname: $select.search, lastname: $select.search, birthdate: $select.search}">
+                                            <div ng-bind-html="item.firstname+' '+item.lastname | highlight: $select.search"></div>
+                                            <small>
+                                                Date Of Birth: <span ng-bind-html="''+item.birthdate | dateFormat | highlight: $select.search"></span>
+                                            </small>
+                                        </ui-select-choices>
+                                    </ui-select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label>Client ID Number</label>
+                                    <input type="text" name="participantIDNumber" ng-disabled="caseplanEdit||caseplanSelect" class="form-control" ng-model="caseplan.participantIDNumber" />
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label>Birth Date</label>
+                                    <div class="input-group date">
+                                        <input type="text" ng-disabled="caseplanEdit||caseplanSelect" ng-model="caseplan.birthdate" reentrycurrentdatepicker class="form-control" name="birthdate" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-pattern=regexpDate>
+                                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-2">
+                                <div class="form-group">
+                                    <label>Age</label><br>
+                                    {{caseplan.age}} Year(s)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label>Admit Date</label>
+                                    <div class="input-group date">
+                                        <input type="text" ng-model="caseplan.admitDate" class="form-control" name="admitDate" ng-disabled="caseplanEdit||caseplanSelect">
+                                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label>Discharge Date</label>
+                                    <div class="input-group date">
+                                        <input type="text" ng-model="caseplan.dischargeDate" class="form-control" name="dischargeDate" ng-disabled="caseplanEdit||caseplanSelect">
+                                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label>Assigned </label>
+                                    <ui-select name="assignedTo" ng-disabled="caseplanEdit||caseplanSelect" ng-model="caseplan.assignedTo" theme="bootstrap">
+                                        <ui-select-match allow-clear="true" placeholder="Select">{{$select.selected.firstName+ ' '+$select.selected.lastName}} <span ng-if="$select.selected.role">({{$select.selected.role}})</span>  </ui-select-match>
+                                        <ui-select-choices repeat="user._id as user in usersRole | propsFilter: { firstName: $select.search,lastName: $select.search} ">
+                                            <div ng-bind-html="user.firstName+' '+user.lastName | highlight: $select.search"></div>
+                                            <small>
+                                                Role: <span ng-bind-html="user.role"></span>
+                                            </small>
+                                        </ui-select-choices>
+                                    </ui-select>
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label>Plan Creation Date <span class="text-danger">*</span></label>
+                                    <div class="input-group date">
+                                        <input type="text" ng-model="caseplan.creationDate" class="form-control" name="creationDate" reentrycurrentdatepicker ng-required="true" ng-disabled="viewCP" />
+                                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                    </div>
+                                    <p class="help-block" ng-show="caseplanLINCForm.creationDate.$error.required">Creation Date is required for LINC</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Strength Analysis & Client Concerns (moved below Plan Creation Date for LINC) -->
+                        <div class="row m-b-md">
+                            <div class="col-md-12">
+                                <h4>Strength Analysis & Client Concerns</h4>
+                            </div>
+
+                            <!-- Strength Analysis Statement on its own row -->
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Strength Analysis Statement</label>
+                                    <textarea class="form-control" ng-model="caseplan.sasComments" name="sasComments" ng-disabled="viewCP"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Client Identified Concerns and Response side-by-side under the Strength Analysis Statement -->
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Client Identified Concerns</label>
+                                    <textarea class="form-control" ng-model="caseplan.cicConcerns" name="cicConcerns" ng-disabled="viewCP"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Response</label>
+                                    <textarea class="form-control" ng-model="caseplan.cicResponse" name="cicResponse" ng-disabled="viewCP"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Plans table removed from here and will be rendered under the Action Plan input fields for LINC -->
+
+                        <hr />
+
+                        <!-- Immediate Direct Services (copied from participant_caseplan) -->
+                        <div class="row m-b-md">
+                            <div class="col-md-12 m-b-sm">
+                                <label>Immediate Direct Services Requirements </label> (Check all that apply)
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <input type="checkbox" ng-disabled="viewCP" icheck ng-model="idServices['Housing']" ng-change="toggleDirectServices('Housing')">&nbsp;Housing
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <input type="checkbox" ng-disabled="viewCP" icheck ng-model="idServices['Task Oriented Assistance']" ng-change="toggleDirectServices('Task Oriented Assistance')">&nbsp;Task Oriented Assistance
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <input type="checkbox" ng-disabled="viewCP" icheck ng-model="idServices['Income']" ng-change="toggleDirectServices('Income')">&nbsp;Income
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <input type="checkbox" ng-disabled="viewCP" icheck ng-model="idServices['Nutrition']" ng-change="toggleDirectServices('Nutrition')">&nbsp;Nutrition
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <input type="checkbox" ng-disabled="viewCP" icheck ng-model="idServices['Medical Services']" ng-change="toggleDirectServices('Medical Services')">&nbsp;Medical Services
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <input type="checkbox" ng-disabled="viewCP" icheck ng-model="idServices['Transportation']" ng-change="toggleDirectServices('Transportation')">&nbsp;Transportation
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <input type="checkbox" ng-disabled="viewCP" icheck ng-model="idServices['Personal Care Items']" ng-change="toggleDirectServices('Personal Care Items')">&nbsp;Personal Care Items
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <input type="checkbox" ng-disabled="viewCP" icheck ng-model="idServices['Documentation']" ng-change="toggleDirectServices('Documentation')">&nbsp;Documentation
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <input type="checkbox" ng-disabled="viewCP" icheck ng-model="idServices['Legal Services']" ng-change="toggleDirectServices('Legal Services')">&nbsp;Legal Services
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label>Other Immediate Direct Services Requirements</label>
+                                    <ui-select multiple name="otherDirectServices" ng-disabled="viewCP" ng-style="{'height' : otherDirectServicesisempty ? '35px':auto}" ng-model="caseplan.otherDirectServices" theme="bootstrap" ng-disabled="disabled" sortable="true" close-on-select="false" ui-select-required>
+                                        <ui-select-match placeholder="">{{$item.iDServiceDesc}} </ui-select-match>
+                                        <ui-select-choices repeat="iDService._id as iDService in iDServices | propsFilter: {iDServiceDesc: $select.search} ">
+                                            <div ng-bind-html="iDService.iDServiceDesc| highlight: $select.search"></div>
+                                        </ui-select-choices>
+                                    </ui-select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Goals (full form copied from participant_caseplan) -->
+                        <div class="row m-t-md m-b-md">
+                            <div class="col-lg-12">
+                                <h4>Goals</h4>
+                            </div>
+                        </div>
+                        <div ng-form="goalsForm"  access="case_plan.write">
+                        <fieldset ng-disabled="viewCP">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="form-group" show-errors>
+                                    <label>Goals *</label>
+                                    <select name="goals" ng-model="caseplan.goal.goalID" class="form-control" ng-options="gl._id as gl.goalDesc for gl in goals" ng-required="true" ng-disabled="goalView" ng-change="setOutcome()">
+                                        <option value="" ng-selected="true">-- Select --</option>
+                                    </select>
+                                    <p class="help-block" ng-if="goalsForm.goals.$error.required">Goals is required</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Measurables</label>
+                                    <textarea name="measurables" id="measurables" class="form-control" ng-disabled="goalView"  ng-model="caseplan.goal.measurables"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="form-group" show-errors>
+                                    <label>Timeline </label>
+                                    <input type="number" class="form-control" name="timelinenumber" ng-model="caseplan.goal.timelineNumber" step="1" ng-disabled="goalView"   ng-change="calculateDate()"  min="1" ng-maxlength="3" ng-pattern="regexpCost" />
+                                    <p class="help-block" ng-if="goalsForm.timelinenumber.$error.pattern">Only Integers allowed</p>
+                                    <p class="help-block" ng-if="goalsForm.timelinenumber.$error.maxlength">Only 3 digits allowed</p>
+                               </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <select name="timeline" class="form-control" id="timeline"ng-model="caseplan.goal.timeline" ng-disabled="goalView"ng-change="calculateDate()" >
+                                      <option value="">-- Select --</option>
+                                        <option value="Day(s)">Day(s)</option>
+                                        <option value="Week(s)">Week(s)</option>
+                                         <option value="Month(s)">Month(s)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group" show-errors>
+                                <label> Date</label>
+                                <div class="input-group date">
+                                    <input id="timelineDate" name="timelineDate" class="form-control" reentrydatepicker ng-model="caseplan.goal.timelineDate"  ng-disabled="goalView" mask="99-99-9999"   placeholder="mm-dd-yyyy"  ng-pattern="regexpDate" ng-change="clearDate()">
+                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                </div>
+                                <p class="help-block" ng-if="goalsForm.timelineDate.$error.pattern">Please enter valid date</p>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Outcomes</label>
+                                <select id="outcome" name="outcome"   ng-model="caseplan.goal.outcomeID" ng-disabled="goalView"  class="form-control"   ng-options="ot._id as ot.assignmentstatusDesc for ot in outcome" >
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <button type="submit" ng-if="(goalEdit === false) && (goalView === false)&& (viewCP === false)" access="case_plan.write" ng-click="addCasePlanGoal(goalsForm)" class="btn btn-primary" >Add</button>
+                                <button type="submit" ng-if="(goalEdit) && (viewCP === false)" access="case_plan.write" ng-click="updateCasePlanGoal(goalsForm)" class="btn btn-primary" >Update</button>
+                                <button type="button" ng-if="(goalEdit||goalView) && (viewCP === false)" ng-click="cancelGoal()" class="btn btn-warning">Cancel</button>
+                            </div>
+                        </div>
+                        </fieldset>
+                        </div>
+                        <div class="h-scroll row">
+                            <div class="col-md-12">
+                                <div class="m-t-md m-b-md"><h4>Goals </h4></div>
+                                <table class="table table-striped table-bordered">
+                                    <thead>
+                                    <tr>
+                                        <th>Goal</th>
+                                        <th>Measurables</th>
+                                        <th>Timeline</th>
+                                        <th>End Date</th>
+                                        <th>Outcome</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+
+                                    <tr ng-repeat="goal in caseplan.cplanGoals">
+                                        <td>
+                                            <span tooltip-placement="top" tooltip="">{{goal.goalDesc}}</span>
+                                        </td>
+                                        <td>
+                                            <span tooltip-placement="top" tooltip="">{{goal.measurables}}</span>
+                                        </td>
+                                        <td>
+                                        <span tooltip-placement="top" tooltip="">{{goal.timelineNumber}} {{goal.timeline}}</span>
+                                        </td>
+                                        <td>
+                                            <span tooltip-placement="top" tooltip="">{{goal.timelineDate}}</span>
+                                        </td>
+                                        <td>
+                                            <span tooltip-placement="top" tooltip="">{{goal.outcomeDesc}}</span>
+                                        </td>
+                                        <td>
+                                            <button type="button" ng-disabled="" class="btn btn-default btn-circle" tooltip-placement="top" tooltip="" onclick="angular.element(this).scope().getCasePlanGoal(this.value, 'view')" value="{{goal.goalID}}"><i class="glyphicon glyphicon-eye-open"></i></button>
+                                            <button type="button" ng-if="viewCP === false" ng-disabled="(goal.outcomeDesc=='Completed'|| goal.outcomeDesc=='Dropped') ? true : false" class="btn btn-warning btn-circle" tooltip-placement="top" tooltip="" onclick="angular.element(this).scope().getCasePlanGoal(this.value,'edit')" value="{{goal.goalID}}"><i class="glyphicon glyphicon-edit" access="case_plan.write"></i></button>
+                                            <button type="button" ng-if="viewCP === false" ng-disabled="goalEdit" class="btn btn-danger btn-circle" tooltip-placement="top" tooltip="" onclick="angular.element(this).scope().deleteCasePlanGoal(this.value)" value="{{goal.goalID}}"><i class="glyphicon glyphicon-remove" access="case_plan.write"></i> </button>
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <hr />
+                        <!-- Action Plan (Need + Action on one row, Comments below) -->
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h4>Action Plan</h4>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Need (associated goal)</label>
+                                    <!-- Use the goals added to this case plan (caseplan.cplanGoals) as the Need selector -->
+                                    <select class="form-control" ng-model="caseplan.actionPlan.need" ng-options="g.goalID as g.goalDesc for g in caseplan.cplanGoals" ng-disabled="actionPlanView || viewCP">
+                                        <option value="">-- Select Need --</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Action</label>
+                                    <input type="text" class="form-control" ng-model="caseplan.actionPlan.action" ng-disabled="actionPlanView || viewCP" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row m-t-sm">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Comments</label>
+                                    <textarea class="form-control" ng-model="caseplan.actionPlan.comments" ng-disabled="actionPlanView || viewCP"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-12 m-t-sm">
+                                <div>
+                                    <!-- Show Add when not editing; show Update/Cancel when editing -->
+                                    <button type="button" class="btn btn-primary" ng-if="(!actionPlanEdit) && (actionPlanView === false) && (viewCP === false)" ng-click="addActionPlan()" ng-disabled="lincRequiresGoals()" tooltip-placement="top" tooltip="{{ lincRequiresGoals() ? 'Add a Goal first' : '' }}">Add</button>
+                                    <button type="button" class="btn btn-primary" ng-if="actionPlanEdit && !actionPlanView" ng-click="updateActionPlan()" access="case_plan.write">Update</button>
+                                    <!-- Show Cancel when editing/viewing an action plan (keep hidden in page-level view mode) -->
+                                    <button type="button" class="btn btn-warning" ng-if="(actionPlanEdit || actionPlanView) && (viewCP === false)" ng-click="cancelAction()">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Plans table (placed directly under Action Plan inputs for LINC) -->
+                        <div class="h-scroll row">
+                            <div class="col-md-12">
+                                <div class="m-t-md m-b-md"><h4>Action Plans</h4></div>
+                                <table class="table table-striped table-bordered">
+                                    <thead>
+                                    <tr>
+                                        <th>Need</th>
+                                        <th>Action</th>
+                                        <th>Comments</th>
+                                        <th>Action</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr ng-repeat="actionplan in caseplan.actionPlans">
+                                        <td>
+                                            <!-- Show human readable goal description when possible; fall back to stored value -->
+                                            <span tooltip-placement="top" tooltip="">{{ (caseplan.cplanGoals | filter:{goalID: actionplan.need})[0].goalDesc || actionplan.need }}</span>
+                                        </td>
+                                        <td>
+                                            <span tooltip-placement="top" tooltip="">{{actionplan.action}}</span>
+                                        </td>
+                                        <td>
+                                            <span tooltip-placement="top" tooltip="">{{actionplan.comments}}</span>
+                                        </td>
+                                        <td>
+                                            <button type="button" ng-disabled="" class="btn btn-default btn-circle" tooltip-placement="top" tooltip="" onclick="angular.element(this).scope().getActionPlan(this.value, 'view')" value="{{actionplan._id}}"><i class="glyphicon glyphicon-eye-open"></i></button>
+                                            <button type="button" ng-if="viewCP === false" ng-disabled="" class="btn btn-warning btn-circle" tooltip-placement="top" tooltip="" onclick="angular.element(this).scope().getActionPlan(this.value,'edit')" value="{{actionplan._id}}"><i class="glyphicon glyphicon-edit" access="case_plan.write"></i></button>
+                                            <button type="button" ng-if="viewCP === false" ng-disabled="" class="btn btn-danger btn-circle" tooltip-placement="top" tooltip="" onclick="angular.element(this).scope().deleteActionPlan(this.value)" value="{{actionplan._id}}"><i class="glyphicon glyphicon-remove" access="case_plan.write"></i> </button>
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <hr />
+
+                        <!-- LINC Follow-up Notes (multi-entry timestamped notes) -->
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h4>Follow-up Notes</h4>
+                            </div>
+                            <div class="col-md-6" ng-form="followUpForm">
+                                <div class="form-group">
+                                    <!-- Follow-up note modes: mutually-exclusive blocks
+                                         Use ng-if with explicit precedence so only one textarea is rendered
+                                         even if controller flags are inconsistent. -->
+                                    <!-- Edit mode has precedence if both flags are set -->
+                                    <div ng-if="noteEdit" show-errors>
+                                        <label>Note</label>
+                                        <textarea class="form-control" name="editFollowUpNote" ng-model="caseplan.followUpNote.note" placeholder="Edit follow-up note" ng-required="true" ng-disabled="viewCP"></textarea>
+                                        <div class="m-t-sm">
+                                            <button type="button" class="btn btn-primary" ng-click="updateFollowUpNote()" ng-disabled="viewCP || !caseplan.followUpNote.note || lincRequiresGoals()">Update</button>
+                                            <button type="button" class="btn btn-warning" ng-click="cancelNoteAction()">Cancel</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- View mode (only when not editing) -->
+                                    <div ng-if="!noteEdit && noteView">
+                                        <label>Note</label>
+                                        <textarea class="form-control" ng-model="caseplan.followUpNote.note" ng-disabled="true"></textarea>
+                                        <div class="m-t-sm" ng-if="viewCP === false">
+                                            <button type="button" class="btn btn-warning" ng-click="cancelNoteAction()">Cancel</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Add mode (only when not editing or viewing) -->
+                                    <div ng-if="!noteEdit && !noteView" show-errors>
+                                        <label>Note</label>
+                                        <textarea class="form-control" name="newFollowUpNote" ng-model="newFollowUpNote" placeholder="Enter note" ng-required="true" ng-disabled="viewCP"></textarea>
+                                        <p class="help-block text-danger" ng-if="!caseplan.participantID">Participant is required.</p>
+                                        <p class="help-block text-danger" ng-if="followUpForm.newFollowUpNote.$error.required && followUpForm.$submitted">Note is required.</p>
+                                        <div class="help-block text-muted" ng-if="showFollowUpDebug">
+                                            Model: <code>{{newFollowUpNote}}</code>
+                                            &nbsp;|&nbsp; len: <strong>{{(newFollowUpNote||'').length}}</strong>
+                                            &nbsp;|&nbsp; trimmed len: <strong>{{(newFollowUpNote||'').toString().trim().length}}</strong>
+                                            &nbsp;|&nbsp; submitted: <strong>{{followUpForm.$submitted}}</strong>
+                                            &nbsp;|&nbsp; errors: <code>{{followUpForm.newFollowUpNote.$error | json}}</code>
+                                        </div>
+                                        <div class="m-t-sm">
+                                            <button type="button" class="btn btn-primary" ng-click="addFollowUpNote(followUpForm)" ng-disabled="viewCP || isSavingNote || lincRequiresGoals()" tooltip-placement="top" tooltip="{{ lincRequiresGoals() ? 'Add a Goal first' : '' }}">
+                                                <span ng-if="!isSavingNote">Add</span>
+                                                <span ng-if="isSavingNote"><i class="fa fa-spinner fa-spin"></i> Saving...</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                    <div class="col-md-12">
+                                <label class="m-b-sm">Follow-up Notes</label>
+                                <table class="table table-striped table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Note</th>
+                                            <th>Created By</th>
+                                            <th>Date &amp; Time</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="note in caseplan.followUpNotes">
+                                            <td>{{note.note}}</td>
+                                            <td>{{note.createdBy}}</td>
+                                            <td>{{ (note.createdAt || note.date) | date:'MM-dd-yyyy hh:mm:ss a' }}</td>
+                                            <td>
+                                                <!-- Match the Follow-Up Logs action icon style: view / edit / delete circular buttons -->
+                                                <button type="button" class="btn btn-default btn-circle" tooltip-placement="top" tooltip="" ng-click="getFollowUpNote(note._id, 'view')"><i class="glyphicon glyphicon-eye-open"></i></button>
+                                                <button type="button" ng-show="viewCP === false" class="btn btn-warning btn-circle" tooltip-placement="top" tooltip="" ng-click="getFollowUpNote(note._id,'edit')"><i class="glyphicon glyphicon-edit" access="case_plan.write"></i></button>
+                                                <button type="button" ng-show="viewCP === false" class="btn btn-danger btn-circle" tooltip-placement="top" tooltip="" ng-click="deleteFollowUpNote(note._id)"><i class="glyphicon glyphicon-remove" access="case_plan.write"></i></button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <hr />
+
+                        <div class="row">
+                            <div class="col-md-12 m-b-sm">
+                                <h4>Release Plan and Outcome Statement</h4>
+                            </div>
+                        </div>
+                        <fieldset ng-disabled="">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Comments</label>
+                                        <textarea name="rpoComments" ng-disabled="viewCP" ng-model="caseplan.rpoComments" class="form-control"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                            <!-- Follow-Up Log section removed as requested -->
+
+                        <div class="row">
+                            <div class="col-md-12 m-t-md m-b-sm">
+                                <h4>Budget Requirements</h4>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    <label>Do areas of this case plan require financial support?</label>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="form-group">
+                                        <input type="radio" ng-disabled="viewCP" name="isFinSupportReq" icheck ng-model="caseplan.isFinSupportReq" ng-value="true"> Yes
+                                    </div>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="form-group">
+                                        <input type="radio" ng-disabled="viewCP" name="isFinSupportReq" icheck ng-model="caseplan.isFinSupportReq" ng-value="false"> No
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div ng-if="(caseplan.isFinSupportReq === true) || (finNeedEdit === true) || (finNeedView === true)">
+                            <div class="ib-contents">
+                                <div class="row">
+                                    <div class="col-md-6 col-lg-6">
+                                        <div class="form-group">
+                                            <label>Amount needed</label>
+                                            <input type="text" name="amountNeed" ng-disabled="finNeedView" class="form-control" ng-model="caseplan.financialNeed.amountNeed"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-lg-6">
+                                        <div class="form-group">
+                                            <label>Reason</label>
+                                            <input type="text" name="reason" ng-disabled="finNeedView" class="form-control" ng-model="caseplan.financialNeed.reason"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 col-lg-6">
+                                        <div class="form-group">
+                                            <label>Source</label>
+                                            <input type="text" name="source" ng-disabled="finNeedView" class="form-control" ng-model="caseplan.financialNeed.source"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6 col-lg-6">
+                                        <div class="form-group">
+                                            <label>Date</label>
+                                            <input type="text" name="date" ng-disabled="finNeedView" reentrycurrentdatepicker class="form-control" ng-model="caseplan.financialNeed.date"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                                <div class="col-md-12">
+                                <button type="button" ng-if="(finNeedEdit === false) && (finNeedView === false) && (viewCP === false)" ng-click="addFinancialNeed()" ng-disabled="lincRequiresGoals()" class="btn btn-primary" access="case_plan.write" tooltip-placement="top" tooltip="{{ lincRequiresGoals() ? 'Add a Goal first' : '' }}">Add</button>
+                                <button type="button" ng-if="(finNeedEdit) && (viewCP === false)" ng-click="updateFinancialNeed()" class="btn btn-primary" access="case_plan.write">Update</button>
+                                <button type="button" ng-if="(finNeedEdit || finNeedView) && (viewCP === false)" ng-click="cancelAction()" class="btn btn-warning">Cancel</button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="m-t-md m-b-md">
+                                    <div class="row">
+                                        <div class="col-md-6"><h4>Financial Support Needs</h4></div>
+                                        <div class="col-md-6 text-right">
+                                            <div class="btn-group">
+                                                <button type="button" class="btn btn-default btn-sm" ng-click="exportFinancialNeeds('CSV')">
+                                                    CSV
+                                                </button>
+                                                <button type="button" class="btn btn-default btn-sm" ng-click="exportFinancialNeeds('Excel')">
+                                                    Excel
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <table class="table table-striped table-bordered">
+                                    <thead>
+                                    <tr>
+                                        <th>Amount</th>
+                                        <th>Reason</th>
+                                        <th>Source</th>
+                                        <th>Date</th>
+                                        <th>Action</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr ng-repeat="finlNeed in caseplan.financialNeeds">
+                                        <td>
+                                            <span tooltip-placement="top" tooltip="">{{finlNeed.amountNeed}}</span>
+                                        </td>
+                                        <td>
+                                            <span tooltip-placement="top" tooltip="">{{finlNeed.reason}}</span>
+                                        </td>
+                                        <td>
+                                            <span tooltip-placement="top" tooltip="">{{finlNeed.source}}</span>
+                                        </td>
+                                        <td>
+                                            <span tooltip-placement="top" tooltip="">{{finlNeed.date| dateFormat}}</span>
+                                        </td>
+                                        <td>
+                                            <button type="button" ng-disabled="" class="btn btn-default btn-circle" tooltip-placement="top" tooltip="" onclick="angular.element(this).scope().getFinancialNeed(this.value ,'view')" value="{{finlNeed._id}}"><i class="glyphicon glyphicon-eye-open"></i></button>
+                                            <button type="button" ng-show="viewCP === false" ng-disabled="" class="btn btn-warning btn-circle" tooltip-placement="top" tooltip="" onclick="angular.element(this).scope().getFinancialNeed(this.value, 'edit')" value="{{finlNeed._id}}" access="case_plan.write"><i class="glyphicon glyphicon-edit"></i></button>
+                                            <button type="button" ng-show="viewCP === false" ng-disabled="" class="btn btn-danger btn-circle" tooltip-placement="top" tooltip="" onclick="angular.element(this).scope().deleteFinancialNeed(this.value)" value="{{finlNeed._id}}" access="case_plan.write"><i class="glyphicon glyphicon-remove"></i> </button>
+
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        </fieldset>
+                        <div class="row m-t-md">
+                            <div class="col-md-6">
+                                <!-- Save/Update button: name should reflect whether editing an existing Case Plan -->
+                                <button type="button" class="btn btn-success" ng-click="saveCasePlan(caseplanLINCForm)" ng-if="!viewCP && !caseplanEdit" access="case_plan.write">Save</button>
+                                <span tooltip-placement="top" tooltip="{{ !caseplanLINCForm.$dirty ? 'Make changes before updating.' : '' }}">
+                                    <button type="button" class="btn btn-success" ng-click="saveCasePlan(caseplanLINCForm)" ng-if="!viewCP && caseplanEdit" ng-disabled="!caseplanLINCForm.$dirty" access="case_plan.write">Update</button>
+                                </span>
+                                <a ui-sref="assessments.view_caseplan" class="btn btn-warning">Cancel</a>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

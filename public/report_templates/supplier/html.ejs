@@ -1,0 +1,85 @@
+<html>
+    <body>
+        <div class="container">
+            <div id="pageHeader" class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <h4 class="text-center">Partner Report</h4>
+            </div>
+            <br>
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <h3><%= arr.name %></h3>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                        <label>Phone :</label>
+                        <!--<%= arr.phone %>-->
+
+                        <%
+                        var pPhone = -1;
+                        %>
+                        <%
+                        var sPhone = -1;
+                        %>
+
+                        <% if (arr.phone && arr.phone.length > 0) { %>
+                            <% for(var i = 0; i < arr.phone.length; i++) { %>
+                                <% if (arr.phone[i].phoneType == 'Primary') { %>
+                                    <% pPhone = i %>
+                                <% } else if (arr.phone[i].phoneType == 'Secondary') { %>
+                                    <% sPhone = i %>
+                                <% } %>
+                            <% } %>
+
+                            <%if(pPhone > -1){ %>
+                                <%= arr.phone[pPhone].phoneNum %>
+                            <% } else if (((sPhone == 0) && (arr.phone.length === 1)) || (sPhone !== 0)) { %>
+                                <%= arr.phone[0].phoneNum %>
+                            <% } else { %>
+                                <%= arr.phone[1].phoneNum %>
+                            <% } %>
+                        <% } %>
+                    </div>
+
+                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                        <label>Email :</label>
+                        <%= arr.email %>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <%
+                        for(var i=0; i < arr.services.length; i++) {
+                        %>
+                        <h4><%= arr.services[i].serviceName %></h4>
+                        <table class="table table-bordered">
+                            <thead>
+                            <tr>
+                                <th>Initiative</th>
+                                <th>Track</th>
+                                <th>Cost/Client</th>
+                                <th>Capacity</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <%
+                            for(var j=0; j < arr.services[i].initiatives.length; j++) {
+                            %>
+                            <tr>
+                                <td><%= arr.services[i].initiatives[j].initiativeName %></td>
+                                <td><%= arr.services[i].initiatives[j].track %></td>
+                                <td>$<%= arr.services[i].initiatives[j].cost %></td>
+                                <td><%= arr.services[i].initiatives[j].capacity %></td>
+                            </tr>
+                            <% }%>
+                            </tbody>
+                        </table>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
+

@@ -1,0 +1,137 @@
+<div class="row wrapper border-bottom white-bg page-heading" xmlns="http://www.w3.org/1999/html">
+    <div class="col-lg-6 col-sm-4">
+        <h2>Munission SSP Reports</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Reports</a>
+            </li>
+            <li>
+                <a>Case Management</a>
+            </li>
+            <li class="active">
+                <strong>View Attendance By Initiative Report</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight" ng-init="getAllInitiativeLookups();resetForm()">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <div class="col-lg-4">
+                        <div class="row">
+                            <h5>View Attendance By Initiative Report</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <form name="attendanceByInitiativeReport" class="p-lg" ng-submit="getAttandanceByInitiative(attendanceByInitiativeReport)"  novalidate>
+                            <div class="row">
+                                <div class="col-lg-4 col-sm-6">
+                                    <div class="form-group" show-errors>
+                                        <label>Select Initiative *</label>
+                                        <select name="initiative" ng-model="attendanceInitiative.initiative" ng-change="getAttendanceSupplier(attendanceInitiative.initiative)"
+                                                class="form-control" ng-required="true"
+                                                ng-options="init._id as init.initiative for init in attendanceInitiatives">
+                                            <option value="" ng-selected="true">-- Select --</option>
+                                        </select>
+                                        <p class="help-block" ng-if="attendanceByInitiativeReport.initiative.$error.required">Initiative is required</p>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Partner</label>
+                                        <select select2 name="supplier" ng-model="attendanceInitiative.supplier" ng-change="getAttendanceInitiativeTracks(attendanceInitiative.initiative,attendanceInitiative.supplier)"
+                                                class="form-control"
+                                                ng-options="supplier._id as supplier.name for supplier in attendanceSuppliers">
+                                            <option value="" ng-selected="true">-- Select --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Track</label>
+                                        <select select2 name="track" ng-model="attendanceInitiative.track" ng-change="resetAttendanceTrack()"
+                                                class="form-control"
+                                                ng-options="track.track as track.track for track in attendanceTracks">
+                                            <option value="" ng-selected="true">-- Select --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                                <div class="row">
+                                    <div class="col-lg-4">
+                                        <div class="form-group" show-errors>
+                                            <label>Start Date *</label>
+                                            <div class="input-group date">
+                                            <input type="text" ng-model="attendanceInitiative.startDate" reentrydatepicker class="form-control" name="startDate"
+                                                    mask="99-99-9999" placeholder="mm-dd-yyyy" ng-required="true"
+                                                   ng-pattern=regexpDate ng-change="attendancedateValidator(attendanceByInitiativeReport)">
+                                            <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                            <p class="help-block" ng-if="attendanceByInitiativeReport.startDate.$error.required">Start
+                                                date is required</p>
+                                            <p class="help-block" ng-if="attendanceByInitiativeReport.startDate.$error.pattern">Please enter valid date</p>
+                                            <p class="help-block" ng-if="attendanceByInitiativeReport.startDate.$error.attendanceStartDate">Start date should comes before End date</p>
+                                            <p class="help-block" ng-if="attendanceByInitiativeReport.startDate.$error.invaliddates">Start date and End date difference upto 90 days</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="form-group" show-errors>
+                                            <label>End Date *</label>
+                                            <div class="input-group date">
+                                            <input type="text" reentrydatepicker class="form-control" name="endDate" reentrycurrentdatepicker
+                                                   ng-model="attendanceInitiative.endDate" mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                   ng-pattern=regexpDate ng-required="true"
+                                                   ng-change="attendancedateValidator(attendanceByInitiativeReport)">
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                            <p class="help-block" ng-if="attendanceByInitiativeReport.endDate.$error.required">End date is
+                                                required</p>
+                                            <p class="help-block" ng-if="attendanceByInitiativeReport.endDate.$error.pattern">Please enter valid date</p>
+<!--                                            <p class="help-block" ng-if="attendanceByInitiativeReport.endDate.$error.invaliddates">End date should comes within 3 months from Start date</p>-->
+                                            <p class="help-block" ng-if="attendanceByInitiativeReport.endDate.$error.attendanceEndDate">End date
+                                                should come after Start date</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-sm-6">
+                                        <div class="form-group assess-btn">
+                                            <button type="submit"  class="btn btn-primary">Show</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            <div class="h-scroll" ng-if="showInitiativeReport">
+                                <table datatable="" dt-options="dtOptionsATI" dt-columns="dtColumnsATI" dt-instance="dtInstanceATI" dt-column-defs="dtColumnDefs"
+                                       class="table table-striped table-bordered" id="attendance-by-initiative-table">
+                                    <tfoot>
+                                    <tr>
+                                        <th>Client Name</th>
+                                        <th>Initiative</th>
+                                        <th>Partner</th>
+                                        <th>Track</th>
+<!--                                        <th>Service Region</th>-->
+                                        <th>No. of Days Present</th>
+                                        <th>No. of Days Absent</th>
+                                        <th>Recorded By</th>
+                                        <th></th>
+                                    </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                          </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>

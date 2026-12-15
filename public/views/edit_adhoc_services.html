@@ -1,0 +1,223 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <h2>Adhoc Services</h2>
+    </div>
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="programming.view_adhoc_services">Adhoc Services</a>
+            </li>
+            <li class="active">
+                <strong>Edit Adhoc Services</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Edit Adhoc Services</h5>
+                </div>
+                <div class="ibox-content wizard">
+                    <div class="wizard">
+                        <div class="content">
+                            <form role="form" ng-submit="UpdateAdhocService(editAdhocForm)" name="editAdhocForm"
+                                  class="p-lg"
+                                  confirm-on-exit novalidate>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Select Client *</label>
+                                            <ui-select multiple name="participantid" ng-model="editAdhocServiceedit.participantID" theme="bootstrap" ng-disabled="disabled" sortable="true" close-on-select="false" ui-select-required>
+                                                <ui-select-match placeholder="">{{$item.firstname+' '+$item.lastname}}</ui-select-match>
+                                                <ui-select-choices repeat="user._id as user in serviceAllParticipants | propsFilter: { firstname: $select.search,lastname: $select.search} ">
+                                                    <div ng-bind-html="user.firstname+' '+user.lastname | highlight: $select.search"></div>
+                                                    <small>
+                                                        Date Of Birth: <span ng-bind-html="''+user.birthdate | dateFormat | highlight: $select.search"></span>
+                                                    </small>
+                                                </ui-select-choices>
+                                            </ui-select>
+                                            <p class="help-block" ng-if="editAdhocForm.participantid.$invalid">Client is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Service Regions *</label>
+                                            <ui-select multiple name="sRegions" ng-model="editAdhocServiceedit.serviceRegions" ng-change="selectAll('edit')" theme="bootstrap" ng-disabled="disabled" sortable="true" close-on-select="false" ui-select-required>
+                                                <ui-select-match placeholder="">{{$item.regionDesc}}</ui-select-match>
+                                                <ui-select-choices repeat="region._id as region in serviceRegions | propsFilter: { regionDesc: $select.search} ">
+                                                    <div ng-bind-html="region.regionDesc | highlight: $select.search"></div>
+                                                </ui-select-choices>
+                                            </ui-select>
+                                            <p class="help-block" ng-if="editAdhocForm.sRegions.$invalid">Service Regions is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6" >
+                                        <div class="form-group" show-errors>
+                                            <label>Services *</label>
+                                            <select id="services" name="services" ng-model="editAdhocServiceedit.services" class="form-control" ng-options="serice._id as serice.serviceType for serice in serviceTypes" ng-required="true">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                            </select>
+                                            <!--<ui-select multiple name="services" ng-model="editAdhocServiceedit.services" ng-change="selectAll('add')" theme="bootstrap" ng-disabled="disabled" sortable="true" close-on-select="false" ui-select-required>
+                                                <ui-select-match placeholder="">{{$item.services}}</ui-select-match>
+                                                <ui-select-choices repeat="service.services as service in services | propsFilter: { services: $select.search} ">
+                                                    <div ng-bind-html="service.services | highlight: $select.search"></div>
+                                                </ui-select-choices>
+                                            </ui-select>-->
+                                            <!-- <select name="services" class="form-control" ng-model="editAdhocServiceedit.services" ng-required="true">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                                <option value="Bus Ticket Issue">Bus Ticket Issue</option>
+                                                <option value="Health Kit Issue">Health Kit Issue</option>
+                                                <option value="Food Cupouns">Food Cupouns</option>
+                                            </select> -->
+                                            <p class="help-block" ng-if="editAdhocForm.services.$error.required">Services is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors >
+                                            <label>Issued by</label>
+                                            <ui-select  name="issuedBy" multiple ng-model="editAdhocServiceedit.issuedBy" ng-required="true" theme="bootstrap" sortable="true" close-on-select="false">
+                                                <ui-select-match placeholder="">{{$item.firstName+' '+$item.lastName}}</ui-select-match>
+                                                <ui-select-choices repeat="user._id as user in userTypes | propsFilter: { firstName: $select.search,lastName: $select.search,role: $select.search,userType: $select.search} ">
+                                                    <div ng-bind-html="user.firstName+' '+user.lastName | highlight: $select.search"></div>
+                                                    <small>
+                                                        <!-- Role: <span  class="roles-option" ng-bind-html="user.userType == 'User-Account' ? user.roles : user.roles.join(',')| highlight: $select.search"></span> -->
+                                                        Usertype : <span  class="roles-option" ng-bind-html="user.userType| highlight: $select.search"></span>
+                                                    </small>
+                                                </ui-select-choices>
+                                            </ui-select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-3">
+                                        <div class="form-group" show-errors>
+                                            <label>Date *</label>
+                                            <div class="input-group date">
+                                                <input type="text" ng-model="editAdhocServiceedit.serviceIssueDate" reentrycurrentdatepicker
+                                                       class="form-control" name="issuedate" mask="99-99-9999"
+                                                       placeholder="mm-dd-yyyy" ng-required="true" ng-pattern=regexpDate>
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                            <p class="help-block" ng-if="editAdhocForm.issuedate.$error.required">Date is
+                                                required</p>
+                                            <p class="help-block" ng-if="editAdhocForm.issuedate.$error.pattern">Please enter
+                                                valid date</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="form-group" show-errors>
+                                            <label>From Time </label>
+                                            <input name="startTime" ng-model="editAdhocServiceedit.startTime"
+                                                   class="form-control" type="text"
+                                                   placeholder="hh:mm" ui-timepicker
+                                                   ng-change="checkEventTime(editAdhocForm, editAdhocServiceedit.startTime, editAdhocServiceedit.endTime)">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="form-group" show-errors>
+                                            <label>End Time </label>
+                                            <input name="endTime" ng-model="editAdhocServiceedit.endTime" class="form-control" type="text"
+                                                   placeholder="hh:mm" ui-timepicker   ng-change="checkEventTime(editAdhocForm, editAdhocServiceedit.startTime, editAdhocServiceedit.endTime)">
+                                            <p class="help-block" ng-if="editAdhocForm.endTime.$error.invalidEventTime">
+                                                End time should be comes after Start time </p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="form-group" show-errors>
+                                            <label>Total Cost</label>
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="fa fa-usd"></i></span>
+                                                <input type="text" class="form-control" name="totalCost"
+                                                       ng-model="editAdhocServiceedit.totalCost" disabled="disabled"
+                                                       ng-maxlength="9">
+                                            </div>
+                                            <!-- <p class="help-block" ng-if="editAdhocForm.totalCost.$error.maxlength">
+                                                 Total Cost allowed upto 9 digits</p>
+                                                 <p style="color:#a94442" ng-if="editAdhocForm.totalCost.$error.cost">Invalid input! Cost does not match total cost.</p>-->
+                                        </div>
+                                    </div>
+                                    <!--<div class="col-lg-2">
+                                        <div class="form-group" show-errors>
+                                            <label>Total Cent</label>
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><img alt="cent" class="" src="img/cent.png"></span>
+                                                <input type="text" class="form-control" name="totalCent"
+                                                       ng-model="editAdhocServiceedit.totalCent" disabled="disabled"
+                                                       ng-maxlength="9">
+                                            </div>
+                                        </div>
+                                    </div>-->
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div class="row">
+                                            <div class="col-lg-4">
+                                                <label>Cost Type *</label>
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <label>Cost *</label>
+                                            </div>
+                                        </div>
+                                        <div data-ng-repeat="cst in allCosts">
+                                            <div ng-form name="innerForm">
+                                                <div class="row">
+                                                    <div class="col-lg-4 form-group" >
+                                                        <div class="form-group" show-errors>
+                                                            <input type="text" name="costType" class="form-control" ng-model="cst.costType" wi class="form-control" ng-required="true">
+                                                            <p class="help-block" ng-if="innerForm.costType.$error.required">Cost Type is required</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-3 form-group">
+
+                                                        <div class="form-group" show-errors>
+                                                            <div class="input-group">
+                                                                <span class="input-group-addon"><i class="fa fa-usd"></i></span>
+                                                                <input type="text" name="cost" ng-model="cst.cost" ng-change="updateTotalCost()" class="form-control" ng-pattern="regDouble" required ng-maxlength="9">
+                                                            </div>
+                                                            <p class="help-block" ng-if="innerForm.cost.$error.required">Cost is required</p>
+                                                            <p class="help-block" ng-if="innerForm.cost.$error.pattern">Valid Cost is required</p>
+                                                            <p class="help-block" ng-if="innerForm.cost.$error.maxlength">Cost allowed upto 9 digits</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-lg-2">
+                                                        <div style="padding-bottom: 10px">
+                                                            <button class="btn btn-primary glyphicon glyphicon-plus btn-sm"
+                                                                    tooltip="Add Cost"
+                                                                    type="button" ng-if="$last"
+                                                                    ng-click="addCostType(cst,innerForm)"></button>
+                                                            <button class="btn btn-danger glyphicon glyphicon-minus btn-sm "
+                                                                    tooltip="Delete Cost"
+                                                                    ng-click="removeCost($index)"></button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="row">
+                                    <button type="submit" class="btn btn-primary" ng-click="submitted"
+                                            access="adhoc_services.write">Update
+                                    </button>
+                                    <a ui-sref="programming.view_adhoc_services" class="btn btn-warning">Cancel</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,688 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-4">
+        <h2>Case Management</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Case Management</a>
+            </li>
+            <li class="active">
+                <a ui-sref="assessments.view_ind_service_plan"> <strong>Individualized Service Plan</strong></a>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Individualized Service Plan</h5>
+                </div>
+                <div class="ibox-content">
+                    <form name="indServicePlanForm" class="p-sm" novalidate confirm-on-exit>
+                        <fieldset ng-disabled="(indServicePlan.formAction !== 'Initial')||(indServicePlan.page !== 1)">
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <div class="form-group" show-errors>
+                                        <label>Select Client *</label>
+                                        <ui-select name="participantid" ng-model="indServicePlan.participantID"
+                                                   sortable="true" ng-required="true" ng-disabled="(indServicePlan.isViewOpt)"
+                                                   ng-change="getParticipantInfo(indServicePlan.participantID, true)">
+                                            <ui-select-match placeholder="">{{$select.selected.firstname}}
+                                                {{$select.selected.lastname}}
+                                            </ui-select-match>
+                                            <ui-select-choices
+                                                    repeat="item._id as item in participants | propsFilter: {firstname: $select.search, lastname: $select.search, birthdate: $select.search}">
+                                                <div ng-bind-html="item.firstname+' '+item.lastname | highlight: $select.search"></div>
+                                                <small>
+                                                    Date Of Birth: <span
+                                                        ng-bind-html="''+item.birthdate | dateFormat | highlight: $select.search"></span>
+                                                </small>
+                                            </ui-select-choices>
+                                        </ui-select>
+                                        <p class="help-block" ng-if="indServicePlanForm.participantid.$error.required">Client is required</p>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <label>Client ID Number</label>
+                                        <input type="text" name="participantIDNumber"
+                                               ng-disabled="true" class="form-control"
+                                               ng-model="indServicePlan.participantIDNumber"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <div class="col-lg-6">
+                            <div class="row">
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-lg-4">
+                                            <div class="form-group">
+                                                <input type="radio" icheck value="Initial" name="formAction"
+                                                       ng-disabled="(indServicePlan.formAction === 'Update') || (indServicePlan.isViewOpt)"
+                                                       ng-model="indServicePlan.formAction">&nbsp;Initial
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="form-group">
+                                                <input type="radio" icheck value="Update" name="formAction"
+                                                       ng-disabled="(indServicePlan.formAction === 'Initial') || (indServicePlan.isViewOpt)"
+                                                       ng-model="indServicePlan.formAction">&nbsp;Update
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="row">
+                                <div class="form-group">
+                                    <div class="col-lg-4">
+                                        <div class="form-group">
+                                            <input type="radio" icheck value="In Person" name="contactType"
+                                                   ng-disabled="(indServicePlan.isViewOpt)" ng-model="indServicePlan.contactType">&nbsp;In Person
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="form-group">
+                                            <input type="radio" icheck value="Phone" name="contactType"
+                                                   ng-disabled="(indServicePlan.isViewOpt)" ng-model="indServicePlan.contactType">&nbsp;Phone
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div ng-switch="indServicePlan.page">
+                            <div ng-switch-when="1" ng-init="scrollOnTop">
+                                <div>
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <h4>Parenting Skills Development</h4>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-9">
+                                            <label>The goal I am working on is.....</label>
+                                            <textarea name="goal" class="form-control" rows="3"  ng-disabled="(indServicePlan.isViewOpt)"
+                                                      ng-model="indServicePlan.parentSkillDev.goal"></textarea>
+                                        </div>
+                                        <div class="col-lg-3">
+                                            <label>To be completed by</label>
+                                            <div class="input-group date">
+                                                <input type="text" reentrycurrentdatepicker class="form-control"
+                                                       ng-model="indServicePlan.parentSkillDev.toBeCompletedBy"
+                                                       name="completedDate" mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                       ng-pattern=regexpDate  ng-disabled="(indServicePlan.isViewOpt)">
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="ib-contents">
+                                        <div class="row">
+                                            <div class="col-lg-4">
+                                                <label>The steps I need to take to complete the goal are…..</label>
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <label>The things I will need help with to achieve this step
+                                                    are.....</label>
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <label>Progress towards Completing Step:</label>
+                                            </div>
+                                        </div>
+                                        <div data-ng-repeat="step in indServicePlan.parentSkillDev.steps track by $index">
+                                            <div ng-form name="innerForm">
+                                                <div class="row">
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="text" class="form-control" name="need"
+                                                                   ng-disabled="(indServicePlan.isViewOpt)" ng-model="step.need"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="text" class="form-control" name="help"
+                                                                   ng-disabled="(indServicePlan.isViewOpt)"  ng-model="step.help"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="text" class="form-control" name="progress"
+                                                                   ng-disabled="(indServicePlan.isViewOpt)"  ng-model="step.progress"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row" ng-if="($last) && (!indServicePlan.isViewOpt)">
+                                                        <div class="col-lg-12">
+                                                            <div class="btns-multiple">
+                                                                <button type="button"
+                                                                        ng-click="addIndServicePlanStep('parentSkillDev',$index)">
+                                                                    +
+                                                                </button>
+                                                                <button type="button"
+                                                                        ng-click="removeIndServicePlanStep('parentSkillDev',$index)">
+                                                                    -
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <h4>Effective Co-Parenting With the Child’s Guardian</h4>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-9">
+                                            <label>The goal I am working on is.....</label>
+                                            <textarea name="effectiveCoParentGoal" class="form-control" rows="3"
+                                                      ng-disabled="(indServicePlan.isViewOpt)"  ng-model="indServicePlan.effectiveCoParent.goal"></textarea>
+                                        </div>
+                                        <div class="col-lg-3">
+                                            <label>To be completed by</label>
+                                            <div class="input-group date">
+                                                <input type="text" reentrycurrentdatepicker class="form-control"
+                                                       ng-model="indServicePlan.effectiveCoParent.toBeCompletedBy"
+                                                       name="effectiveCoParentToBeComplete" mask="99-99-9999"
+                                                       placeholder="mm-dd-yyyy"  ng-disabled="(indServicePlan.isViewOpt)"
+                                                       ng-pattern=regexpDate>
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="ib-contents">
+                                        <div class="row">
+                                            <div class="col-lg-4">
+                                                <label>The steps I need to take to complete the goal are…..</label>
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <label>The things I will need help with to achieve this step
+                                                    are.....</label>
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <label>Progress towards Completing Step:</label>
+                                            </div>
+                                        </div>
+                                        <div data-ng-repeat="step in indServicePlan.effectiveCoParent.steps track by $index">
+                                            <div ng-form name="innerForm">
+                                                <div class="row">
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="text" class="form-control" name="need"
+                                                                   ng-disabled="(indServicePlan.isViewOpt)" ng-model="step.need"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="text" class="form-control" name="help"
+                                                                   ng-disabled="(indServicePlan.isViewOpt)"  ng-model="step.help"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="text" class="form-control" name="progress"
+                                                                   ng-disabled="(indServicePlan.isViewOpt)"  ng-model="step.progress"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row" ng-if="($last) && (!indServicePlan.isViewOpt)">
+                                                        <div class="col-lg-12">
+                                                            <div class="btns-multiple">
+                                                                <button type="button"
+                                                                        ng-click="addIndServicePlanStep('effectiveCoParent',$index)">
+                                                                    +
+                                                                </button>
+                                                                <button type="button"
+                                                                        ng-click="removeIndServicePlanStep('effectiveCoParent',$index)">
+                                                                    -
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <h4>Employment</h4>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-9">
+                                            <label>The goal I am working on is.....</label>
+                                            <textarea name="employmentGoal" class="form-control" rows="3"
+                                                      ng-disabled="(indServicePlan.isViewOpt)" ng-model="indServicePlan.employment.goal"></textarea>
+                                        </div>
+                                        <div class="col-lg-3">
+                                            <label>To be completed by</label>
+                                            <div class="input-group date">
+                                                <input type="text" reentrycurrentdatepicker class="form-control"
+                                                       ng-model="indServicePlan.employment.toBeCompletedBy"
+                                                       name="effectiveCoParentToBeComplete" mask="99-99-9999"
+                                                       placeholder="mm-dd-yyyy"  ng-disabled="(indServicePlan.isViewOpt)"
+                                                       ng-pattern=regexpDate>
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="ib-contents">
+                                        <div class="row">
+                                            <div class="col-lg-4">
+                                                <label>The steps I need to take to complete the goal are…..</label>
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <label>The things I will need help with to achieve this step
+                                                    are.....</label>
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <label>Progress towards Completing Step:</label>
+                                            </div>
+                                        </div>
+                                        <div data-ng-repeat="step in indServicePlan.employment.steps track by $index">
+                                            <div ng-form name="innerForm">
+                                                <div class="row">
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="text" class="form-control" name="need"
+                                                                   ng-disabled="(indServicePlan.isViewOpt)" ng-model="step.need"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="text" class="form-control" name="help"
+                                                                   ng-disabled="(indServicePlan.isViewOpt)"  ng-model="step.help"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="text" class="form-control" name="progress"
+                                                                   ng-disabled="(indServicePlan.isViewOpt)"  ng-model="step.progress"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row" ng-if="($last) && (!indServicePlan.isViewOpt)">
+                                                        <div class="col-lg-12">
+                                                            <div class="btns-multiple">
+                                                                <button type="button"
+                                                                        ng-click="addIndServicePlanStep('employment',$index)">
+                                                                    +
+                                                                </button>
+                                                                <button type="button"
+                                                                        ng-click="removeIndServicePlanStep('employment',$index)">
+                                                                    -
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <h4>Education</h4>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-9">
+                                            <label>The goal I am working on is.....</label>
+                                            <textarea name="employmentGoal" class="form-control" rows="3"
+                                                      ng-disabled="(indServicePlan.isViewOpt)" ng-model="indServicePlan.education.goal"></textarea>
+                                        </div>
+                                        <div class="col-lg-3">
+                                            <label>To be completed by</label>
+                                            <div class="input-group date">
+                                                <input type="text" reentrycurrentdatepicker class="form-control"
+                                                       ng-model="indServicePlan.education.toBeCompletedBy"
+                                                       name="effectiveCoParentToBeComplete" mask="99-99-9999"
+                                                       placeholder="mm-dd-yyyy"  ng-disabled="(indServicePlan.isViewOpt)"
+                                                       ng-pattern=regexpDate>
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="ib-contents">
+                                        <div class="row">
+                                            <div class="col-lg-4">
+                                                <label>The steps I need to take to complete the goal are…..</label>
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <label>The things I will need help with to achieve this step
+                                                    are.....</label>
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <label>Progress towards Completing Step:</label>
+                                            </div>
+                                        </div>
+                                        <div data-ng-repeat="step in indServicePlan.education.steps track by $index">
+                                            <div ng-form name="innerForm">
+                                                <div class="row">
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="text" class="form-control" name="need"
+                                                                   ng-disabled="(indServicePlan.isViewOpt)"  ng-model="step.need"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="text" class="form-control" name="help"
+                                                                   ng-disabled="(indServicePlan.isViewOpt)"   ng-model="step.help"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="text" class="form-control" name="progress"
+                                                                   ng-disabled="(indServicePlan.isViewOpt)" ng-model="step.progress"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row" ng-if="($last) && (!indServicePlan.isViewOpt)">
+                                                        <div class="col-lg-12">
+                                                            <div class="btns-multiple">
+                                                                <button type="button"
+                                                                        ng-click="addIndServicePlanStep('education',$index)">
+                                                                    +
+                                                                </button>
+                                                                <button type="button"
+                                                                        ng-click="removeIndServicePlanStep('education',$index)">
+                                                                    -
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="pull-right">
+                                    <button type="button" class="btn btn-primary" ng-click="addIndServicePlan(indServicePlanForm)"
+                                            ng-if="!indServicePlan.isViewOpt" access="indserviceplan.write">
+                                        Save & Next
+                                    </button>
+                                    <button type="button" class="btn btn-primary" ng-click="nextIndServicePlan()"
+                                            ng-if="indServicePlan.isViewOpt">
+                                        Next
+                                    </button>
+                                    <button type="button" class="btn btn-warning" ng-click="cancelIndServicePlan()"
+                                    >
+                                        Cancel
+                                    </button>
+                                </div>
+                                <br/>
+                                <br/>
+                            </div>
+                            <div ng-switch-when="2" ng-init="scrollOnTop()">
+                                <div>
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <h4>Domestic Violence</h4>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-9">
+                                            <label>The goal I am working on is.....</label>
+                                            <textarea name="goal" class="form-control" rows="3"
+                                                      ng-disabled="(indServicePlan.isViewOpt)"  ng-model="indServicePlan.domesticViolence.goal"></textarea>
+                                        </div>
+                                        <div class="col-lg-3">
+                                            <label>To be completed by</label>
+                                            <div class="input-group date">
+                                                <input type="text" reentrycurrentdatepicker class="form-control"
+                                                       ng-model="indServicePlan.domesticViolence.toBeCompletedBy"
+                                                       name="completedDate" mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                       ng-pattern=regexpDate  ng-disabled="(indServicePlan.isViewOpt)">
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="ib-contents">
+                                        <div class="row">
+                                            <div class="col-lg-4">
+                                                <label>The steps I need to take to complete the goal are…..</label>
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <label>The things I will need help with to achieve this step
+                                                    are.....</label>
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <label>Progress towards Completing Step:</label>
+                                            </div>
+                                        </div>
+                                        <div data-ng-repeat="step in indServicePlan.domesticViolence.steps track by $index">
+                                            <div ng-form name="innerForm">
+                                                <div class="row">
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="text" class="form-control" name="need"
+                                                                   ng-disabled="(indServicePlan.isViewOpt)"  ng-model="step.need"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="text" class="form-control" name="help"
+                                                                   ng-disabled="(indServicePlan.isViewOpt)"  ng-model="step.help"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="text" class="form-control" name="progress"
+                                                                   ng-disabled="(indServicePlan.isViewOpt)" ng-model="step.progress"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row" ng-if="($last) && (!indServicePlan.isViewOpt)">
+                                                        <div class="col-lg-12">
+                                                            <div class="btns-multiple">
+                                                                <button type="button"
+                                                                        ng-click="addIndServicePlanStep('domesticViolence',$index)">
+                                                                    +
+                                                                </button>
+                                                                <button type="button"
+                                                                        ng-click="removeIndServicePlanStep('domesticViolence',$index)">
+                                                                    -
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <h4>Child Support</h4>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-9">
+                                            <label>The goal I am working on is.....</label>
+                                            <textarea name="chilSupportGoal" class="form-control" rows="3"
+                                                      ng-disabled="(indServicePlan.isViewOpt)"  ng-model="indServicePlan.childSupport.goal"></textarea>
+                                        </div>
+                                        <div class="col-lg-3">
+                                            <label>To be completed by</label>
+                                            <div class="input-group date">
+                                                <input type="text" reentrycurrentdatepicker class="form-control"
+                                                       ng-model="indServicePlan.childSupport.toBeCompletedBy"
+                                                       name="childSupportToBeComplete" mask="99-99-9999"
+                                                       placeholder="mm-dd-yyyy"  ng-disabled="(indServicePlan.isViewOpt)"
+                                                       ng-pattern=regexpDate>
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="ib-contents">
+                                        <div class="row">
+                                            <div class="col-lg-4">
+                                                <label>The steps I need to take to complete the goal are…..</label>
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <label>The things I will need help with to achieve this step
+                                                    are.....</label>
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <label>Progress towards Completing Step:</label>
+                                            </div>
+                                        </div>
+                                        <div data-ng-repeat="step in indServicePlan.childSupport.steps track by $index">
+                                            <div ng-form name="innerForm">
+                                                <div class="row">
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="text" class="form-control" name="need"
+                                                                   ng-disabled="(indServicePlan.isViewOpt)" ng-model="step.need"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="text" class="form-control" name="help"
+                                                                   ng-disabled="(indServicePlan.isViewOpt)" ng-model="step.help"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="text" class="form-control" name="progress"
+                                                                   ng-disabled="(indServicePlan.isViewOpt)"  ng-model="step.progress"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row" ng-if="($last) && (!indServicePlan.isViewOpt)">
+                                                        <div class="col-lg-12">
+                                                            <div class="btns-multiple">
+                                                                <button type="button"
+                                                                        ng-click="addIndServicePlanStep('childSupport',$index)">
+                                                                    +
+                                                                </button>
+                                                                <button type="button"
+                                                                        ng-click="removeIndServicePlanStep('childSupport',$index)">
+                                                                    -
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-outline btn-primary"
+                                        ng-click="previousIndServicePlan()">
+                                    Previous
+                                </button>
+                                <div class="pull-right">
+                                    <button type="button" class="btn btn-primary" ng-click="addIndServicePlan(indServicePlanForm)"
+                                            ng-if="!indServicePlan.isViewOpt" access="indserviceplan.write">
+                                        Save & Next
+                                    </button>
+                                    <button type="button" class="btn btn-primary" ng-click="nextIndServicePlan()"
+                                            ng-if="indServicePlan.isViewOpt">
+                                        Next
+                                    </button>
+                                    <button type="button" class="btn btn-warning" ng-click="cancelIndServicePlan()"
+                                    >
+                                        Cancel
+                                    </button>
+                                </div>
+                            </div>
+                            <div ng-switch-when="3" ng-init="scrollOnTop()">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <label>For Office Use Only</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <label>Form Completed By</label>
+                                        <input type="text" class="form-control" name="completedBy"
+                                               ng-disabled="indServicePlan.isViewOpt" ng-model="indServicePlan.officeData.completedBy">
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors="">
+                                            <label>Date Completed</label>
+                                            <div class="input-group date">
+                                                <input type="text" ng-model="indServicePlan.officeData.completedDate"
+                                                       reentrycurrentdatepicker class="form-control"
+                                                       name="birthdate" ng-disabled="indServicePlan.isViewOpt"
+                                                       mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                       ng-pattern=regexpDate>
+                                                <span class="input-group-addon"><i
+                                                        class="fa fa-calendar"></i></span>
+                                            </div>
+                                            <p class="help-block"
+                                               ng-if="indServicePlanForm.completedDate.$error.pattern">Please enter
+                                                valid date</p>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <div class="form-group">
+                                                <div class="col-lg-12">
+                                                    <label>If update, please indicate timeframe</label>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" icheck value="30 Day" name="timeFrame"
+                                                               ng-disabled="indServicePlan.isViewOpt" ng-model="indServicePlan.officeData.timeFrame">&nbsp;30
+                                                        Day
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" icheck value="60 Day" name="timeFrame"
+                                                               ng-disabled="indServicePlan.isViewOpt" ng-model="indServicePlan.officeData.timeFrame">&nbsp;60
+                                                        Day
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" icheck value="90 Day" name="timeFrame"
+                                                               ng-disabled="indServicePlan.isViewOpt" ng-model="indServicePlan.officeData.timeFrame">&nbsp;90
+                                                        Day
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" icheck value="180 Day" name="timeFrame"
+                                                               ng-disabled="indServicePlan.isViewOpt" ng-model="indServicePlan.officeData.timeFrame">&nbsp;180
+                                                        Day
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-outline btn-primary"
+                                        ng-click="previousIndServicePlan()">
+                                    Previous
+                                </button>
+                                <div class="pull-right">
+                                    <button type="button" class="btn btn-primary" ng-if="!indServicePlan.isViewOpt"
+                                            ng-click="addIndServicePlan(indServicePlanForm)" access="indserviceplan.write">
+                                        Save & Submit
+                                    </button>
+                                    <button type="button" class="btn btn-warning"
+                                            ng-click="cancelIndServicePlan()">
+                                        Cancel
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

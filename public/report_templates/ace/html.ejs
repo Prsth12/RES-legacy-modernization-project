@@ -1,0 +1,137 @@
+<html>
+<body>
+<div class="container">
+    <div id="pageHeader" class="col-xs-12">
+        <h6 class="text-center"><b>ACE Analysis</b></h6>
+    </div>
+    <br>
+    <div class="col-xs-12">
+        <div class="row">
+            <div class="col-xs-6">
+                <b>Name:</b> <%= arr.firstname %> <%= arr.lastname %><br>
+                <b>Birth Date:</b> <%= moment(arr.birthdate).isValid() ? moment(arr.birthdate).format('MM-DD-YYYY') : ""%>
+            </div>
+            <div class="col-xs-6">
+                <b>Date of Assessment:</b> <%= arr.assessmentDate%><br>
+                <b>Administrator:</b> <%= arr.user %>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+               <br><label style="text-align:center;margin-left:30%;font-weight:bold">ACE SCORE (Total "Yes" answers)</label>    : <span style="display: inline-block; border-bottom: 1px solid black; width: 30px"><label><strong style="color: #000;">&nbsp;<%= arr.aceAnalysis[0].totAnswerPoints %></strong></label></span><br><br>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="text-justify">
+                    <label><p>This Questionnaire will be asking you some questions about events that happened during your childhood;
+                            specifically the first 18 years of your life. The information you provide by answering these questions will allow
+                            us to better understand problems that may have occurred early in your life and allow us to explore how those problems
+                            may be impacting the challenges you are experiencing today. This can be very helpful in the success of your treatment.
+                            <br><br>While you were growing up, during your first 18 years of life:</p></label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <% for(var j = 0; j < arr.aceQuestAns.length; j++) { %>
+              <h5 class="text-center"><b><%= arr.aceQuestAns[j].category%></b></h5>
+                    <% for(var k = 0; k < arr.aceQuestAns[j].questions.length; k++) { %>
+                        <div style="display: inline-block; width: 100%">
+                            <div class="row">
+                                <div class="col-xs-12">
+                                    <div class="form-group">
+                                        <br>
+                                        <label><%= k+1 %>.&nbsp;<%= arr.aceQuestAns[j].questions[k].question.split("Q1")[0] %></label><br><br>
+                                        <% if(arr.aceQuestAns[j].questions[k].question.indexOf("Q1")>0){%>
+                                            <label style='margin-left:15px'><%= arr.aceQuestAns[j].questions[k].question.split('Q1')[1]%></label><br>
+                                            <label style="margin: 0 auto; width: 40%;text-align: center;font-weight: bold"><strong style="color: #000;">Or</strong></label><br>
+                                            <label style='margin-left:15px'><%= arr.aceQuestAns[j].questions[k].question.split('Q1')[2]%></label><br>
+                                        <%}%>
+                                        <% if(arr.aceQuestAns[j].questions[k].question.split('Q1')[3]!=undefined){%>
+                                            <label style="margin: 0 auto; width: 40%;text-align: center;font-weight: bold"><strong style="color: #000;">Or</strong></label><br>
+                                            <label style='margin-left:15px'><%= arr.aceQuestAns[j].questions[k].question.split('Q1')[3]%></label><br>
+                                        <%}%>
+                                    </div>
+                                </div>
+                                <% for(var l = 0; l < arr.aceQuestAns[j].questions[k].answer.length; l++) { %>
+                                    <% if(l%3 == 0){%>
+                                        <br>
+                                    <%}%>
+                                    <div class="col-xs-4" style='margin-left:18px'>
+                                        <%if(arr.aceQuestAns[j].questions[k].answer[l].answered){%>
+                                            <input  type="radio" checked > &nbsp;<%= arr.aceQuestAns[j].questions[k].answer[l].name%>
+                                        <% } else { %>
+                                            <input type="radio" > &nbsp;<%= arr.aceQuestAns[j].questions[k].answer[l].name%>
+                                        <% } %>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </div>
+                    <% } %>
+                <% } %>
+            </div>
+        </div>
+        <div style="page-break-before: always;display: inline-block;">
+            <div class="row" >
+                <div class="col-lg-12">
+                    <div class="text-justify">
+                        <br><br>
+                        <label><strong style="color: #000;"><u>PROVIDER INSTRUCTIONS</u> (Revised April 11, 2019)</strong></label><br>
+                        <label><p>Beginning June 1, 2019, the ACE Questionnaire shall be given to all adults
+                                ages 18 and older* who are seeking behavioral health services from the ODMHSAS and the
+                                OHCA (SoonerCare/Medicaid); with minimal exception**. The ACE score shall be reported on
+                                all CDC/PA 23 (admissions) and CDC/PA 42 (6-month updates/extensions).
+                                The questionnaire only has to be given once per person, per provider- but the score must
+                                be reported/carried forward on all subsequent CDCs like some of the other CDC responses
+                                (ex: gender and race are typically reported/carried forward on each CDC and rarely
+                                change). Valid ACE Scores should be entered on the CDC in one of the following formats:
+                                00 to 10 or 0 to 10 (00 to 10, double digits, is preferred). For currently admitted/open
+                                adult clients, the ACE Questionnaire shall be given at the next 6-month treatment update
+                                and reported on the CDC/PA 42 (6-month update/extension)</p>
+                        </label>
+                        <br> <label><strong style="color: #000;">*<u>Note:</u></strong>
+                            This questionnaire should only be given to adults ages 18 and older; it should
+                            not be given to children or youth under the age of 18.</label>
+                        <br><br><label><strong style="color: #000;">**<u>Exceptions:</u></strong>
+                            Due to the nature of some levels of care and program types, there are
+                            circumstances in which the ACE Questionnaire shall not be required. They are as
+                            follows:</label><br>
+                        <ul>
+                            <li><label>Community Living (CL) Level of Care (ex: Homeless, Housing,
+                                    Residential
+                                    Care)</label></li>
+                            <li><label>
+                               Service Focus- 11 (Homeless, Housing, Residential Care); 23 (Day
+                                    School); 24
+                                    Medication Clinic Only;
+                                    and 26 Mobile Crisis.
+                            </label></li></ul>
+                        <strong style="color: #000;"><label style="text-align: center;display: block">GIVING THE ACE
+                                QUESTIONNAIRE</label> </strong><br>
+                        <p><label>The ACE Questionnaire is to be given at the time of clinical assessment (at
+                                initial clinical assessment for new clients, and for currently admitted/open
+                                clients- at clinical assessment update completed as a part of the service plan
+                                update process at 6-month treatment update). This is to ensure ready access to a
+                                therapist should one be needed to address any issue that might arise from revisiting
+                                childhood trauma.</label></p>
+                        <p><label>It is a self-administered instrument and shall be completed by the individual
+                                seeking services without intervention from staff (ex: staff may not reframe the
+                                question or give explanation regarding the intent of the question). The only
+                                assistance that staff may provide is with regard to literacy or vision challenges,
+                                and in that instance the introduction statement and questions must be read aloud to
+                                the individual exactly as written on the questionnaire. To ensure a trauma informed
+                                process, it is important that the introduction statement on the questionnaire is
+                                either read by the client or read to the client.</label></p>
+                        <p><label>Due to the sensitive nature of the questions, the individual completing the
+                                ACE Questionnaire should be given a confidential space in which to complete it. They
+                                may choose to have someone with them in the room for support (ex: Peer Support
+                                Specialist, family, friend).</label></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

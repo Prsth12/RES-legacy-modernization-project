@@ -1,0 +1,281 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-4">
+        <h2>Clients</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Clients</a>
+            </li>
+            <li class="active">
+                <strong>Follow-Up</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn" ng-init="getFollowup();" >
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Client Name : {{participantName}}</h5>
+                </div>
+                <div class="row">
+                    <div class="demohraphic">
+                        <div class="help-tip">
+                            <p>Logic Rules for Follow Up data entry: (Rule in BOLD, further explanation in regular type)<br>
+                                1. There must be a program exit date before any follow up data is entered. You cannot have follow-up data if the person hasn’t exited.<br>
+                                2. When completing a follow up Q, the first three data elements are mandatory (for example, 1st Q. are mandatory). You need always to include whether the person was employed, the type of employment, and the earnings.<br>
+                                3. If any "Yes" is entered for "Employed in X Quarter after Exit Quarter" than "Type of Employment Match..." must be completed using one of the first four data codes. If the person is employed, you need to answer the type of employment from the dropdown menu.<br>
+                                4. If "Employed in X Quarter after Exit Quarter" is blank than "Type of Employment Match...." must be blank. If you left the employed question blank you need to leave the type of employment question blank.<br>
+                                5. If "Employed in X Quarter after Exit Quarter" is "No" than "Type of Employment Match...." must be "Not Employed" If you answered no to whether the person was employed, you need to answer not employed to the type of employment question.<br>
+                                6. If "Employed in X Quarter after Exit Quarter" is "Information not available yet" than "Type of Employment Match...." must be "Information not available yet" If you don’t know whether the person was employed you cannot know what type of employment they have.<br>
+                                7. For Q1, if the exit date + 3 quarters is less than the reporting quarter, the "Employed in 1st Quarter after Exit Quarter" cannot be "Information not available yet", Say a person reaches the point of being exited for 3 months in time for your September report. You can report in your September report that the person’s Q1 employment information is not available, and when it’s time for your December report that the person you can still report that the person’s Q1 employment information is not available yet. But when it’s time for your March report you can no longer use the excuse that the Q1 information is not available yet. In other words, you have 9 months to find out this information.<br>
+                                **for Q2 the same rule applies, timeframe is exit date + 4 quarters Similarly, as explained above, you have 9 months to find out the Q2 employment data and after that you can no loner use the excuse that it is not available yet.<br>
+                                **for Q3 the same rule applies, timeframe is exit date + 5 quarters Similarly, you have 9 months to find out the Q3 data.<br>
+                                **for Q4 the same rule apples, timeframe is exit date + 6 quarters. Similarly, you have 9 months to find out the Q4 data.<br>
+                                7. When "Employed in X Quarter after Exit Quarter “is not "No" or "Information not Available Yet" then "Wages X Quarter After Exit Quarter " must be > 0 and not = 999999.99 If the person is employed you have to report their wages.<br>
+                                8. When "Employed in X Quarter after Exit Quarter “is "No” then "Wages X Quarter After Exit Quarter " must be "0". If a person is not employed there wages must be zero.<br>
+                                9. When "Employed in X Quarter after Exit Quarter" is "Information not available yet" than use 999999.99 for quarterly wage (note that while it will be rounded on screen the 999999.99 will be uploaded on your .CSV file.)responding: "Date Attained...." data block.<br>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <form name="partFollowUpForm">
+                    <div class="ibox-content wizard">
+                        <div class="wizard">
+                            <div class="content">
+                                <div class="ibox-title">
+                                    <h5>LINC - Followup</h5>
+                                </div>
+                                <div class="p-lg">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Employed in 1st Quarter After Exit Quarter</label>
+                                                <select name="employedIn1stQ" class="form-control" ng-model="custFollowup.employedIn1stQ" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No" >No</option>
+                                                    <option value="Yes">Yes</option>
+                                                    <option value="Yes, Registered Apprenticeship">Yes, Registered Apprenticeship</option>
+                                                    <option value="Yes, Military">Yes, Military</option>
+                                                    <option value="Information not yet available">Information not yet available</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Type of Employment Match 1st Q  After Exit Q.</label>
+                                                <select name="typeOfEmployment1stQ" class="form-control" ng-model="custFollowup.typeOfEmployment1stQ" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="Not Employed">Not Employed</option>
+                                                    <option value="UI Wage Data">UI Wage Data</option>
+                                                    <option value="Federal Employment Records (OPM, USPS)">Federal Employment Records (OPM, USPS)</option>
+                                                    <option value="Military Employment Records (DOD)">Military Employment Records (DOD)</option>
+                                                    <option value="Non UI verification">Non UI verification</option>
+                                                    <option value="Information not yet available">Information not yet available</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Total Earnings 1st Q.</label>
+                                                <div class="input-group">
+                                                <span class="input-group-addon"><i class="fa fa-usd"></i></span>
+                                                <input  name="totalWages1stQ"  type="text" class="form-control"  ng-model="custFollowup.totalWages1stQ" ng-pattern="regexpCost" ng-maxlength="15" ng-disabled="viewparticipant">
+                                            </div>
+                                                <p class="help-block" ng-if="partFollowUpForm.totalWages1stQ.$error.pattern">Wages should contain Numbers only</p>
+                                                <p class="help-block" ng-if="partFollowUpForm.totalWages1stQ.$error.maxlength">Wages maximum allow 15 digits only</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+<!--                                            <div class="form-group">-->
+<!--                                                <label>Industry Code of Employment 1st Q. After Exit Quarter</label>-->
+<!--                                                <input  name="industryCodeofEmploymentQ"  type="text" class="form-control" >-->
+<!--                                            </div>-->
+                                        </div>
+                                    </div>
+                                    <hr/>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Employed in 2nd  Quarter After Exit Quarter</label>
+                                                <select name="employedIn2ndQ" class="form-control" ng-model="custFollowup.employedIn2ndQ" ng-disabled="viewparticipant"  ng-change="checkFollowupQ2andQ4()">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                    <option value="Yes, Registered Apprenticeship">Yes, Registered Apprenticeship</option>
+                                                    <option value="Yes, Military">Yes, Military</option>
+                                                    <option value="Information not yet available">Information not yet available</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Type of Employment Match 2nd Q After Exit</label>
+                                                <select name="typeOfEmployment2ndQ" class="form-control" ng-model="custFollowup.typeOfEmployment2ndQ" ng-disabled="viewparticipant" ng-change="checkFollowupQ2andQ4()">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="Not Employed">Not Employed</option>
+                                                    <option value="UI Wage Data">UI Wage Data</option>
+                                                    <option value="Federal Employment Records (OPM, USPS)">Federal Employment Records (OPM, USPS)</option>
+                                                    <option value="Military Employment Records (DOD)">Military Employment Records (DOD)</option>
+                                                    <option value="Non UI verification">Non UI verification</option>
+                                                    <option value="Information not yet available">Information not yet available</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Total Earnings 2nd Q.</label>
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="fa fa-usd"></i></span>
+                                            <input  name="totalWages2ndQ"  ng-maxlength="15" type="text" class="form-control" ng-model="custFollowup.totalWages2ndQ"  ng-pattern="regexpCost" ng-disabled="viewparticipant" ng-change="checkFollowupQ2andQ4()">
+                                            </div>
+                                            <p class="help-block" ng-if="partFollowUpForm.totalWages2ndQ.$error.pattern">Wages should contain Numbers only</p>
+                                            <p class="help-block" ng-if="partFollowUpForm.totalWages2ndQ.$error.maxlength">Wages maximum allow 15 digits only</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+<!--                                        <div class="form-group">-->
+<!--                                            <label> Occupational Code (if available)</label>-->
+<!--                                            <input  name="occupationalCodeSecondQ"  type="text" class="form-control" >-->
+<!--                                        </div>-->
+                                    </div>
+                                </div>
+                                    <hr/>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Employed in 3rd  Quarter After Exit Quarter</label>
+                                                <select name="employedIn3rdQ" class="form-control" ng-model="custFollowup.employedIn3rdQ" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No" >No</option>
+                                                    <option value="Yes">Yes</option>
+                                                    <option value="Yes, Registered Apprenticeship">Yes, Registered Apprenticeship</option>
+                                                    <option value="Yes, Military">Yes, Military</option>
+                                                    <option value="Information not yet available">Information not yet available</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Type of Employment Match 3rd Q  After Exit Q.</label>
+                                                <select name="typeOfEmployment3rdQ" class="form-control" ng-model="custFollowup.typeOfEmployment3rdQ" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="Not Employed">Not Employed</option>
+                                                    <option value="UI Wage Data">UI Wage Data</option>
+                                                    <option value="Federal Employment Records (OPM, USPS)">Federal Employment Records (OPM, USPS)</option>
+                                                    <option value="Military Employment Records (DOD)">Military Employment Records (DOD)</option>
+                                                    <option value="Non UI verification">Non UI verification</option>
+                                                    <option value="Information not yet available">Information not yet available</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Total Earnings 3rd  Q.</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i class="fa fa-usd"></i></span>
+                                                <input  name="totalWages3rdQ"  type="text" class="form-control" ng-model="custFollowup.totalWages3rdQ" ng-pattern="regexpCost" ng-maxlength="15" ng-disabled="viewparticipant">
+                                                </div>
+                                                    <p class="help-block" ng-if="partFollowUpForm.totalWages3rdQ.$error.pattern">Wages should contain Numbers only</p>
+                                                <p class="help-block" ng-if="partFollowUpForm.totalWages3rdQ.$error.maxlength">Wages should allow 15 digits only</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+<!--                                            <div class="form-group">-->
+<!--                                                <label>Industry Code of Employment 3rd Q. After Exit Quarter</label>-->
+<!--                                                <input  name="industryCodeofEmploymentthirdQ"  type="text" class="form-control" >-->
+<!--                                            </div>-->
+                                        </div>
+                                    </div>
+                               <hr/>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Employed in 4th  Quarter After Exit Quarter</label>
+                                                <select name="employedIn4thQ" class="form-control" ng-model="custFollowup.employedIn4thQ"  ng-disabled="viewparticipant" ng-change="checkFollowupQ2andQ4()">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No" >No</option>
+                                                    <option value="Yes">Yes</option>
+                                                    <option value="Yes, Registered Apprenticeship">Yes, Registered Apprenticeship</option>
+                                                    <option value="Yes, Military">Yes, Military</option>
+                                                    <option value="Information not yet available">Information not yet available</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Type of Employment Match 4th  Q  After Exit Q.</label>
+                                                <select name="typeOfEmployment4thQ" class="form-control" ng-model="custFollowup.typeOfEmployment4thQ" ng-disabled="viewparticipant"  ng-change="checkFollowupQ2andQ4()">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="Not Employed">Not Employed</option>
+                                                    <option value="UI Wage Data">UI Wage Data</option>
+                                                    <option value="Federal Employment Records (OPM, USPS)">Federal Employment Records (OPM, USPS)</option>
+                                                    <option value="Military Employment Records (DOD)">Military Employment Records (DOD)</option>
+                                                    <option value="Non UI verification<">Non UI verification</option>
+                                                    <option value="Information not yet available">Information not yet available</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Total Earnings 4th   Q.</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i class="fa fa-usd"></i></span>
+                                                <input  name="totalWages4thQ"  ng-maxlength="15" type="text" class="form-control" ng-model="custFollowup.totalWages4thQ"  ng-pattern="regexpCost" ng-disabled="viewparticipant"  ng-change="checkFollowupQ2andQ4()">
+                                                </div>
+                                                    <p class="help-block" ng-if="partFollowUpForm.totalWages4thQ.$error.pattern">Wages should contain Numbers only</p>
+                                                <p class="help-block" ng-if="partFollowUpForm.totalWages4thQ.$error.maxlength">Wages maximum allow 15 digits only</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Retention with the same employer in the 2nd Quarter and the 4th Quarter</label>
+                                                <select name="retentionWith2nd4thQ" class="form-control" ng-model="custFollowup.retentionWith2nd4thQ" ng-required="secondand4thQuarter" ng-disabled="viewparticipant||viewSecondand4thQuarter">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No" >No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                                <p class="help-block" ng-if="partFollowUpForm.retentionWith2nd4thQ.$error.required">Retention with 2nd Quarter and the 4th Quarter is required</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+<!--                                            <div class="form-group">-->
+<!--                                                <label>Industry Code of Employment 4th Q. After Exit Quarter</label>-->
+<!--                                                <input  name="industryCodeofEmploymentFourthQ"  type="text" class="form-control" >-->
+<!--                                            </div>-->
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <button type="button"  ng-click="addFollowup(partFollowUpForm);" class="btn btn-primary" ng-disabled="viewparticipant"  access="followup.write" ng-show="addCustomPage">Save</button>
+                                            <button type="button"  ng-click="addFollowup(partFollowUpForm);" class="btn btn-primary"  ng-disabled="viewparticipant" access="followup.write" ng-show="editCustomPage">Update</button>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                    <div class="pull-right">
+                                        <a ng-click="savePage(['outcome_exit.read','outcome_exit.write','emp_edu_credentials.read','emp_edu_credentials.write','training_services.read','training_services.write','core_services.write','core_services.read','WIOA_criminal_justice.read','WIOA_criminal_justice.write','emp_edu_public_assistance.read','emp_edu_public_assistance.write','new_participant.write','new_participant.read','core_services.write','core_services.read','prerelease_contact.write','prerelease_contact.read','medical_mental_health.write','medical_mental_health.read','employment.write','employment.read','education.write','education.read','residential_info.write','residential_info.read'], partFollowUpForm,'custFollowup')" class="btn btn-outline btn-primary">Back</a>
+                                        <a  ng-click="savePage(['part_assessments.read','part_assessments.write','notes.write','notes.read'],partFollowUpForm,'custFollowup')" class="btn btn-outline btn-primary">Next</a>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

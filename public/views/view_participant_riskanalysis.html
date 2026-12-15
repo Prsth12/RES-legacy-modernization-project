@@ -1,0 +1,95 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6">
+        <h2>Case Management</h2>
+    </div>
+    <div class="col-lg-6">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Case Management</a>
+            </li>
+            <li>
+                <a ui-sref="assessments.rnr_toolkit">RNR Toolkit</a>
+            </li>
+            <li class="active">
+                <a ui-sref="assessments.view_rnr"><strong>Risk</strong></a>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Risks & Goal</h5>
+                    <span class="pull-right">
+                        <a ng-click="generateRNRPdf('rnrRisk-pnt-content','Risk Analysis')" class="export-link"><i
+                                class="glyphicon glyphicon-download-alt"></i> <u>Export as PDF</u></a>
+                    </span>
+                </div>
+                <div name="rnrRisk-pnt-content" class="ibox-content">
+                   <!--<img alt="RNR Toolkit" class="img-responsive" src="img/rnr/RNRToolKit1.png">-->
+                    <div class="row">
+                        <div class="col-lg-6" style="margin-top: 5%" >
+                            <div style="width:70px;margin:auto;display:inline-block">
+                                <i class="fa fa-user fa-4x" style="color: #1cb394;"></i>
+                            </div>
+                            <div style="display:inline-block;text-align: left;vertical-align: middle;max-width:295px;" name="rnrRisk-pnt-content-prcnt">
+                                <h3> Name: {{riskAssessmentDet.firstname}} {{riskAssessmentDet.lastname}}</h3>
+                                <h4 class="margin-top:5px"> Birth Date: {{riskAssessmentDet.birthdate | date:'MM/dd/yyyy'}} </h4>
+                                <h4 class="margin-top:5px"> Status: <span ng-if="riskAssessmentDet.isActive">Active</span><span ng-if="riskAssessmentDet.isActive=== false">InActive</span></h4>
+                                <span ng-if="RNRLINC && riskAssessmentDet.riskLevel"
+                                      ng-style="{
+                                                  'display': 'inline-block',
+                                                  'padding': '4px 10px',
+                                                  'border-radius': '10px',
+                                                  'font-size': '12px',
+                                                  'font-weight': '600',
+                                                  'color': '#fff',
+                                                  'text-transform': 'capitalize',
+                                                  'background-color': riskAssessmentDet.riskLevel.trim().toLowerCase() === 'high' ? '#d9534f' : (riskAssessmentDet.riskLevel.trim().toLowerCase() === 'moderate' ? '#f0ad4e' : '#5cb85c')
+                                              }">{{riskAssessmentDet.riskLevel}} Risk</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="h-scroll">
+                                <div class="col-lg-6" name="rnrRisk-pnt-content-chart-type">
+                                    <highchart style="width: 500px;height: 250px; " id="riskAnalysisChart" config="riskAnalysisChartConfig"></highchart>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="row" ng-if="riskAssessmentDet.saved === false">
+                                <div class="col-md-12" >
+                                    <div class="form-group top-space">
+                                        <input type="checkbox" icheck ng-value="'yes'" ng-model="riskResultSave" name="riskResultSave"> Would you like to save the results of this analysis?
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <input ng-disabled="riskResultSave != true" type="button" class="btn btn-primary" ng-click="saveAnalysis(riskAssessmentDet._id)" value="Save">
+                                            <a ui-sref="assessments.rnr_toolkit" class="btn btn-warning">Cancel</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6" >
+                            <div class="row" ng-if="riskAssessmentDet.saved === true">
+                                <div class="col-md-12 text-right">
+                                    <a ui-sref="assessments.participant_riskanalyses" class="btn btn-primary">Back</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

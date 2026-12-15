@@ -1,0 +1,301 @@
+<html>
+<body>
+<div class="container">
+    <div id="pageHeader" class="col-xs-12">
+        <h6 class="text-center"><b>URICA Analysis</b></h6>
+    </div>
+    <br>
+
+    <%
+    var uricaReadForChg = {
+        cCont: 0,
+        cAct: 0,
+        cMaint: 0,
+        cPreCont: 0,
+        cWithoutPC: 0,
+        uricaAvg: 0};
+    %>
+    <% var precontemplationObj = {
+        analysis: []};
+    %>
+    <% var contemplationObj = {
+        analysis: []};
+    %>
+    <% var actionObj = {
+        analysis: []};
+    %>
+    <% var maintenanceObj = {
+        analysis: []};
+    %>
+    <% if (arr.uricaAnalysis && arr.uricaAnalysis.length > 0) { %>
+    <% for(var i = 0; i < arr.uricaAnalysis.length; i++) { %>
+    <% if (arr.uricaAnalysis[i].category == 'Pre-Contemplation') { %>
+    <%  uricaReadForChg.cPreCont = Math.round(arr.uricaAnalysis[i].categoryPer * 100)/100
+        precontemplationObj = arr.uricaAnalysis[i]; %>
+    <% } else { %>
+    <% uricaReadForChg.cWithoutPC += Math.round(arr.uricaAnalysis[i].categoryPer * 100)/100;
+        switch (arr.uricaAnalysis[i].category){
+            case 'Contemplation':
+                uricaReadForChg.cCont = Math.round(arr.uricaAnalysis[i].categoryPer * 100)/100;
+                contemplationObj = arr.uricaAnalysis[i];
+                break;
+            case 'Action':
+                uricaReadForChg.cAct = Math.round(arr.uricaAnalysis[i].categoryPer * 100)/100;
+                actionObj = arr.uricaAnalysis[i];
+                break;
+            case 'Maintenance':
+                uricaReadForChg.cMaint = Math.round(arr.uricaAnalysis[i].categoryPer * 100)/100;
+                maintenanceObj = arr.uricaAnalysis[i];
+                break;
+        }
+    %>
+    <% } %>
+    <% } %>
+    <%  uricaReadForChg.uricaAvg = Math.round((uricaReadForChg.cWithoutPC - uricaReadForChg.cPreCont) * 100) / 100;%>
+    <% } %>
+
+    <div class="col-xs-12">
+        <div class="row">
+            <div class="col-xs-6">
+                <b>Name:</b> <%= arr.firstname %> <%= arr.lastname %><br>
+                <b>Birth Date:</b> <%= moment(arr.birthdate).isValid() ? moment(arr.birthdate).format('MM-DD-YYYY') : ""%>
+            </div>
+            <div class="col-xs-6">
+                <b>Date of Assessment:</b> <%= arr.assessmentDate%><br>
+                <b>Administrator:</b> <%= arr.user %>
+            </div>
+        </div>
+        <br><br><br>
+        <div class="row">
+            <div class="col-xs-12">
+                <label>URICA Scoring</label><br>
+                <div class="row">
+                    <div class="col-xs-3" >
+                        <table class="table table-striped table-bordered">
+                            <thead>
+                            <tr>
+                                <th><%= precontemplationObj.category%></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <% for(var j = 0; j < precontemplationObj.analysis.length; j++) { %>
+                            <tr>
+                                <td>
+                                    <%= precontemplationObj.analysis[j].questNo%>. <u><b><%= precontemplationObj.analysis[j].ansPoint%></b></u>
+                                </td>
+                            </tr>
+                            <% } %>
+                            <tr>
+                                <td>
+                                    Total = <u><b><%= precontemplationObj.totAnswerPoints%></b></u><br>
+                                    Average: <%= precontemplationObj.totAnswerPoints+'/'+precontemplationObj.cLength+' = ' %> <u><b><%= Math.round(precontemplationObj.categoryPer * 100)/100 %></b></u>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="col-xs-3" >
+                        <table class="table table-striped table-bordered">
+                            <thead>
+                            <tr>
+                                <th><%= contemplationObj.category%></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <% for(var j = 0; j < contemplationObj.analysis.length; j++) { %>
+                            <tr>
+                                <td>
+                                    <%= contemplationObj.analysis[j].questNo%>. <u><b><%= contemplationObj.analysis[j].ansPoint%></b></u>
+                                </td>
+                            </tr>
+                            <% } %>
+                            <tr>
+                                <td>
+                                    Total = <u><b><%= contemplationObj.totAnswerPoints%></b></u><br>
+                                    Average: <%= contemplationObj.totAnswerPoints+'/'+contemplationObj.cLength+' = ' %> <u><b><%= Math.round(contemplationObj.categoryPer * 100)/100 %></b></u>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="col-xs-3" >
+                        <table class="table table-striped table-bordered">
+                            <thead>
+                            <tr>
+                                <th><%= actionObj.category%></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <% for(var j = 0; j < actionObj.analysis.length; j++) { %>
+                            <tr>
+                                <td>
+                                    <%= actionObj.analysis[j].questNo%>. <u><b><%= actionObj.analysis[j].ansPoint%></b></u>
+                                </td>
+                            </tr>
+                            <% } %>
+                            <tr>
+                                <td>
+                                    Total = <u><b><%= actionObj.totAnswerPoints%></b></u><br>
+                                    Average: <%= actionObj.totAnswerPoints+'/'+actionObj.cLength+' = ' %> <u><b><%= Math.round(actionObj.categoryPer * 100)/100 %></b></u>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="col-xs-3" >
+                        <table class="table table-striped table-bordered">
+                            <thead>
+                            <tr>
+                                <th><%= maintenanceObj.category%></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <% for(var j = 0; j < maintenanceObj.analysis.length; j++) { %>
+                            <tr>
+                                <td>
+                                    <%= maintenanceObj.analysis[j].questNo%>. <u><b><%= maintenanceObj.analysis[j].ansPoint%></b></u>
+                                </td>
+                            </tr>
+                            <% } %>
+                            <tr>
+                                <td>
+                                    Total = <u><b><%= maintenanceObj.totAnswerPoints%></b></u><br>
+                                    Average: <%= maintenanceObj.totAnswerPoints+'/'+maintenanceObj.cLength+' = ' %> <u><b><%= Math.round(maintenanceObj.categoryPer * 100)/100 %></b></u>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-6">
+                <div class="form-group">
+                    <label>Readiness for Change</label><br><br><br>
+                    (Avg C + Avg A + Avg M) – Avg PC = Overall Readiness For Change Score<br><br><br><br>
+                    <%= '('+uricaReadForChg.cCont+'+ '+uricaReadForChg.cAct+'+ '+uricaReadForChg.cMaint+') - '+uricaReadForChg.cPreCont%> = <u><b><%= uricaReadForChg.uricaAvg%></b></u><br><br>
+                </div>
+            </div>
+            <div class="col-xs-6">
+                <label>Compare the Readiness for Change score to the following group means. Choose the stage whose group average is closest to the computed Readiness Score:</label>
+                <table class="table table-striped table-bordered">
+                    <thead>
+                    <tr>
+                        <th>Stage</th>
+                        <th>Group Average</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>
+                            <%= precontemplationObj.category%>
+                        </td>
+                        <td>
+                            <%= Math.round(precontemplationObj.categoryPer * 100)/100%>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <%= contemplationObj.category%>
+                        </td>
+                        <td>
+                            <%= Math.round(contemplationObj.categoryPer * 100)/100%>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <%= actionObj.category%>
+                        </td>
+                        <td>
+                            <%= Math.round(actionObj.categoryPer * 100)/100%>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <%= maintenanceObj.category%>
+                        </td>
+                        <td>
+                            <%= Math.round(maintenanceObj.categoryPer * 100)/100%>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <p>In the <b>PRE-CONTEMPLATION</b> stage, the client has little or no current interest in
+                    considering change in the foreseeable future or is unable to change. Being uninformed or
+                    under informed about the consequences of one’s behavior may cause a person to be in the
+                    Pre-Contemplation stage. During this stage effective strategies to promote motivation
+                    and movement along the change process include raising awareness of the problem behavior,
+                    considering different perspectives and consequences of the behavior. </p>
+                <p>In the <b>CONTEMPLATION</b> stage, the client sees the possibility and potential benefit
+                    of change but they may be ambivalent, nervous, or uncertain to take the next step. Also
+                    known as the risk-reward analysis stage, the client is more aware of the pros of
+                    changing, but is also acutely aware of the cons. The primary task during this stage is
+                    to resolve their ambivalence, engage them in risk-reward thinking, and help them choose
+                    change. </p>
+                <p>In the <b>ACTION</b> stage, the client is taking specific steps to implement behavioral
+                    change, but they may not yet be stabilized in this process. Actions viewed within the
+                    lens of this model tend to refer to actions that are sufficient to reduce risk of
+                    disease or risk of relapse into the behavior. During this stage the primary strategy is
+                    to help the client implement change strategies toward long-term change, and to
+                    learn to eliminate potential relapses into the problem behavior. </p>
+                <p>In the <b>MAINTENANCE</b> stage, the client has achieved their goals and made specific
+                    overt modifications to their behavior, and they are actively working to maintain change.
+                    At this stage the new behavior becomes normative, the client is less tempted to
+                    relapse, and they grow increasingly confident that they can continue their changes.
+                    Throughout this process, the primary responsibility is to continue developing and
+                    adapting new skills for maintaining recovery. </p>
+
+            </div>
+        </div>
+        <div style="page-break-after:always;"></div>
+        <div class="row">
+            <div class="col-xs-12">
+                <% for(var j = 0; j < arr.uricaQuestAns.length; j++) { %>
+                <h5 class="text-center"><b><%= arr.uricaQuestAns[j].category%></b></h5>
+                <% for(var k = 0; k < arr.uricaQuestAns[j].questions.length; k++) { %>
+                <div style="display: inline-block; width: 100%">
+                    <div class="row">
+                        <!--<% if(arr.uricaQuestAns[j].questions[k].heading){%>
+                                <div class="col-xs-12">
+                                    <div class="form-group">
+                                        <h5><%= arr.uricaQuestAns[j].questions[k].heading%></h5>
+                                    </div>
+                                </div>
+                                <%}%>-->
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <br>
+                                <label><%= k+1 %>.&nbsp;<%= arr.uricaQuestAns[j].questions[k].question %></label>
+                            </div>
+                        </div>
+                        <% for(var l = 0; l < arr.uricaQuestAns[j].questions[k].answer.length; l++) { %>
+                        <% if(l%3 == 0){%>
+                        <br>
+                        <%}%>
+                        <div class="col-xs-4">
+                            <%if(arr.uricaQuestAns[j].questions[k].answer[l].answered){%>
+                            <input type="radio" checked> &nbsp;<%= arr.uricaQuestAns[j].questions[k].answer[l].name%>
+                            <% } else { %>
+                            <input type="radio"> &nbsp;<%= arr.uricaQuestAns[j].questions[k].answer[l].name%>
+                            <% } %>
+                        </div>
+                        <% } %>
+                    </div>
+                </div>
+                <% } %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+

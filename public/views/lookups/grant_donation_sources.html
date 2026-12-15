@@ -1,0 +1,98 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-xs-12 col-sm-3">
+        <h2>Lookup Settings</h2>
+    </div>
+    <div class="col-lg-6 col-xs-12 col-sm-9">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Administration</a>
+            </li>
+            <li>
+                <a>Lookup Settings</a>
+            </li>
+            <li class="active">
+                <strong>Grant and Donations Sources</strong>
+            </li>
+        </ol>
+    </div>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight" ng-init="getGDSources()">
+    <div class="row" access="lookup.write">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{{gdSourceedit ? 'Edit Grant and Donations Sources' : 'Add New Grant and Donations Sources'}}</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <form role="form" name="lookupGDSourcesForm" novalidate>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label for="grantDonations" class="sr-only">Grant and Donations Sources</label>
+                                            <input type="text" placeholder="Grant and Donations Sources" id="grantDonations" name="grantDonations" ng-model="gdSource.gdSourceDesc" class="form-control" ng-required="true" ng-pattern="regExpLookups" ng-maxlength="75">
+                                            <span class="help-block" ng-if="lookupGDSourcesForm.grantDonations.$error.required">Grant and Donations Sources is required</span>
+                                            <span class="help-block" ng-if="lookupGDSourcesForm.grantDonations.$error.pattern">Field should contain only [a-z,A-Z,0-9,-,&,',/,.]</span>
+                                            <span class="help-block" ng-if="lookupGDSourcesForm.grantDonations.$error.maxlength">Field should be less than 75 characters</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="form-group" access="lookup.write">
+                                            <button class="btn btn-primary" type="submit" ng-if="!gdSourceedit" ng-click="addGDSource(lookupGDSourcesForm)">Add</button>
+                                            <button class="btn btn-success" type="submit" ng-if="gdSourceedit" ng-click="updateGDSource(lookupGDSourcesForm)">Update</button>
+                                            <button class="btn btn-warning" type="button" ng-if="gdSourceedit" ng-click="cancelGDSourceUpdate()">Cancel</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <p class=" text-danger"><i>  Editing lookup values will affect existing records</i></p>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>All Grant and Donations Sources</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-12 h-scroll">
+                            <table datatable="ng" dt-options="dtOptionsRgds" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered" id="grand-table">
+                                <thead>
+                                <tr>
+                                    <!--<th>State Code</th>-->
+                                    <th>Grant and Donations Sources</th>
+                                    <th>Action</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr ng-repeat="gdSource in gdSources">
+                                    <!-- <td>{{ state.stateCode }}</td>-->
+                                    <td>{{ gdSource.gdSourceDesc }}</td>
+                                    <td>
+                                        <button type="button" access="lookup.write" class="btn btn-warning btn-circle" tooltip-placement="top" tooltip="Edit Grant and Donations Sources" ng-disabled="gdSourceedit" onclick="angular.element(this).scope().getGDSourceByID(this.value)" value="{{gdSource._id}}"><i class="glyphicon glyphicon-edit"></i></button>
+                                        <button type="button" access="lookup.write" class="btn btn-danger btn-circle" tooltip-placement="top" tooltip="Delete Grant and Donations Sources" ng-disabled="gdSourceedit" onclick="angular.element(this).scope().deleteGDSource(this.value)" value="{{gdSource._id}}"><i class="glyphicon glyphicon-remove"></i></button>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

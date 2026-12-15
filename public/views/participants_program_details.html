@@ -1,0 +1,136 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>Basic Form</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Participants</a>
+            </li>
+            <li class="active">
+                <strong>Participants Program Details</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight">
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Participants Program Details</h5>
+                </div>
+                <div class="ibox-content">
+                    <div>
+                        <table class="table table-striped table-bordered table-hover">
+                            <thead>
+                            <tr>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>NYSID</th>
+                                <th>AKA</th>
+                                <th>DIN</th>
+                                <th>Phone</th>
+                                <th>Crime Of Conviction</th>
+                                <th>Assigned Parole Officer</th>
+                                <th>Assigned Case Manager</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr ng-repeat-start="participant in participants">
+                                <td>
+                                    <a href="#" ng-click="isCollapsed1 = !isCollapsed1">{{participant.firstname}}</a>
+                                </td>
+
+                                <td>
+                                    {{participant.lastname}}
+                                </td>
+                                <td>
+                                    {{participant.nysid}}
+                                </td>
+                                <td>
+                                    {{participant.aka}}
+                                </td>
+                                <td>
+                                    {{participant.din}}
+                                </td>
+                                <td>
+                                    {{participant.cellphone}}
+                                </td>
+                                <td>
+                                    {{participant.crimeofconviction}}
+                                </td>
+                                <td>
+                                    {{participant.assignedparoleofficer}}
+                                </td>
+                                <td>
+                                    {{participant.assignedcasemanager}}
+                                </td>
+                            </tr>
+                            <tr collapse="isCollapsed1" >
+                                <td colspan="9">
+                                    <table class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                        <tr>
+                                            <th>Program Name</th>
+                                            <th>Start Date</th>
+                                            <th>End Date</th>
+                                            <th>Track</th>
+                                            <th>Description</th>
+                                            <th>Created Date</th>
+                                            <th>Updated Date</th>
+                                            <th>Action</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr ng-repeat="program in participant.programs">
+                                            <td>
+                                                {{program.programname}}
+                                            </td>
+                                            <td>
+                                                {{program.startdate}}
+                                            </td>
+                                            <td>
+                                                {{program.enddate}}
+                                            </td>
+                                            <td>
+                                                {{program.track}}
+                                            </td>
+                                            <td>
+                                                {{program.desc}}
+                                            </td>
+                                            <td>
+                                                {{program.createddate}}
+                                            </td>
+                                            <td>
+                                                {{program.updateddate}}
+                                            </td>
+                                            <td class="text-right">
+                                                <button type="button" class="btn btn-warning btn-circle" tooltip-placement="top" tooltip="Edit Program" ng-click="editAssignedProgram(program.programID)"><i class="glyphicon glyphicon-edit"></i></button>
+                                                <button type="button" class="btn btn-danger btn-circle" tooltip-placement="top" tooltip="Delete Program" ng-click="deleteAssignedProgram(program.programID)"><i class="glyphicon glyphicon-remove"></i> </button>
+                                            </td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                            <tr  ng-repeat-end="">
+
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+

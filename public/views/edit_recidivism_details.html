@@ -1,0 +1,63 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6">
+        <h2>Munission SSP Criminal Justice Info</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+            <li>
+                <a>Recidivism Details Info</a>
+            </li>
+            <li class="active">
+                <strong>Add Recidivism Details Info</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Add Recidivism Details</h5>
+                </div>
+                <div class="ibox-content wizard">
+                    <div class="wizard">
+                        <div class="content">
+                            <form role="form" name="addRecidivismdetailsEdit_form" ng-submit="updateRecidivismDetails()" class="p-lg" novalidate>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" >
+                                            <label>Date </label>
+                                            <div class="input-group date">
+                                                <input type="text" ng-model="recidivismdetailsedit.date" reentrydatepicker class="form-control" name="date" >
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>New Arrest</label>
+                                            <div ><label > <input type="radio" checked="" class="newradio" value="Felony"   name="newarrest" ng-model="recidivismdetailsedit.newarrest">Felony</label> <label> <input type="radio" value="Misdemeanor"  class="newradio" name="newarrest" ng-model="recidivismdetailsedit.newarrest">Misdemeanor</label></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>New Conviction</label>
+                                            <div ><label > <input type="radio" checked="" class="newradio" value="Felony"   name="newconviction" ng-model="recidivismdetailsedit.newconviction">Felony</label> <label> <input type="radio" value="Misdemeanor"  class="newradio" name="newconviction" ng-model="recidivismdetailsedit.newconviction">Misdemeanor</label></div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">Submit</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

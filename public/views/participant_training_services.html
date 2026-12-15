@@ -1,0 +1,282 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-4">
+        <h2>Clients</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Clients</a>
+            </li>
+            <li class="active">
+                <strong>Training Services</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn" ng-init="getTrainingService();">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Client Name : {{participantName}}</h5>
+                </div>
+                <form  role="form" name="partTrainingservicesForm">
+                    <div class="ibox-content wizard">
+                        <div class="wizard">
+                            <div class="content">
+                                <div class="ibox-title">
+                                    <h5>LINC - Training Services</h5>
+                                </div>
+                                <div  class="p-lg" >
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Received Training #1</label>
+                                                <select name="receivedTraining1" class="form-control" ng-model="custTrainingService.receivedTraining1" ng-disabled="viewparticipant" ng-change="receivedTrainingChange()">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Date Entered Training #1</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custTrainingService.dateOfEnteredtTng1"
+                                                           reentrydatepicker class="form-control" name="dateOfEnteredtTng1"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy" ng-disabled="viewparticipant||training1"
+                                                           ng-pattern=regexpDate ng-required="custTrainingService.receivedTraining1=='Yes'" >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partTrainingservicesForm.dateOfEnteredtTng1.$error.required">Date Entered Training is required</p>
+                                                <p class="help-block" ng-if="partTrainingservicesForm.dateOfEnteredtTng1.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Type of Training Service #1</label>
+                                                <select name="typeofTraining1" ng-model="custTrainingService.typeofTraining1" ng-disabled="viewparticipant||training1" class="form-control" ng-required="custTrainingService.receivedTraining1=='Yes'" >
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No Training Service">No Training Service</option>
+                                                    <option value="On the Job Training (non-WIOA Youth)">On the Job Training (non-WIOA Youth)</option>
+                                                    <option value="Skill Upgrading">Skill Upgrading</option>
+                                                    <option value="Entrepreneurial Training (non-WIOA Youth)">Entrepreneurial Training (non-WIOA Youth)</option>
+                                                    <option value="ABE or ESL (contextualized or other) in conjunction with Training">ABE or ESL (contextualized or other) in conjunction with Training</option>
+                                                    <option value="Customized Training">Customized Training</option>
+                                                    <option value="Occupational Skills Training (non-WIOA Youth)">Occupational Skills Training (non-WIOA Youth)</option>
+                                                    <option value="ABE or ESL (contextualized or other) NOT in conjunction with training (funded by Trade Adjustment Assistance only)">ABE or ESL (contextualized or other) NOT in conjunction with training (funded by Trade Adjustment Assistance only)</option>
+                                                    <option value="Prerequisite Training">Prerequisite Training</option>
+                                                    <option value="Registered Apprenticeship">Registered Apprenticeship</option>
+                                                    <option value="Youth Occupational Skills Training">Youth Occupational Skills Training</option>
+                                                    <option value="Other Non-Occupational-Skills Training">Other Non-Occupational-Skills Training</option>
+                                                    <option value="Job Readiness Training in conjunction with other training">Job Readiness Training in conjunction with other training</option>
+                                                </select>
+                                                <p class="help-block" ng-if="partTrainingservicesForm.typeofTraining1.$error.required">Type of Training Service is required</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Occup. Skills Tng. Code </label>
+                                                <input  name="occupSkillsTngCode1"  type="text" class="form-control" ng-model="custTrainingService.occupSkillsTngCode1" ng-maxlength="15" ng-disabled="viewparticipant">
+                                                <p class="help-block" ng-if="partTrainingservicesForm.occupSkillsTngCode1.$error.maxlength">Occup. Skills Tng. Code maximum allow 15 digits only</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Training Completed #1</label>
+                                                <select name="trainingCompleted1" class="form-control" ng-model="custTrainingService.trainingCompleted1" ng-disabled="viewparticipant" ng-change="changeTraining1()">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No" >No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Date Completed or Withdrew #1</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custTrainingService.dateOfCompleted1"  ng-required="custTrainingService.trainingCompleted1=='Yes'||custTrainingService.trainingCompleted1=='No'"
+                                                           reentrydatepicker class="form-control" name="dateOfCompleted1" ng-disabled="viewparticipant||trainingCompleted1||custTrainingService.trainingCompleted1==''"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy" ng-pattern=regexpDate >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partTrainingservicesForm.dateOfCompleted1.$error.required">Date Completed or Withdrew is required</p>
+                                                <p class="help-block" ng-if="partTrainingservicesForm.dateOfCompleted1.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <hr/>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label> Date Entered Training #2</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custTrainingService.dateOfEnteredtTng2"
+                                                           reentrydatepicker class="form-control" name="dateOfEnteredtTng2"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy" ng-disabled="viewparticipant"
+                                                           ng-pattern=regexpDate ng-change="dateEntered2Change()">
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Type of Training Service #2</label>
+                                                <select name="typeofTraining2" class="form-control" ng-model="custTrainingService.typeofTraining2" ng-disabled="viewparticipant||typeTraining2" ng-required="training2" ng-change="typeofTrainingChange2()">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No Training Service">No Training Service</option>
+                                                    <option value="On the Job Training (non-WIOA Youth)">On the Job Training (non-WIOA Youth)</option>
+                                                    <option value="Skill Upgrading">Skill Upgrading</option>
+                                                    <option value="Entrepreneurial Training (non-WIOA Youth)">Entrepreneurial Training (non-WIOA Youth)</option>
+                                                    <option value="ABE or ESL (contextualized or other) in conjunction with Training">ABE or ESL (contextualized or other) in conjunction with Training</option>
+                                                    <option value="Customized Training">Customized Training</option>
+                                                    <option value="Occupational Skills Training (non-WIOA Youth)">Occupational Skills Training (non-WIOA Youth)</option>
+                                                    <option value="ABE or ESL (contextualized or other) NOT in conjunction with training (funded by Trade Adjustment Assistance only)">ABE or ESL (contextualized or other) NOT in conjunction with training (funded by Trade Adjustment Assistance only)</option>
+                                                    <option value="Prerequisite Training">Prerequisite Training</option>
+                                                    <option value="Registered Apprenticeship">Registered Apprenticeship</option>
+                                                    <option value="Youth Occupational Skills Training">Youth Occupational Skills Training</option>
+                                                    <option value="Other Non-Occupational-Skills Training">Other Non-Occupational-Skills Training</option>
+                                                    <option value="Job Readiness Training in conjunction with other training">Job Readiness Training in conjunction with other training</option>
+                                                </select>
+                                                <p class="help-block" ng-if="partTrainingservicesForm.typeofTraining2.$error.required">Type of Training Service is required</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Occup. Skills Tng. Code </label>
+                                                <input  name="occupSkillsTngCode2"  ng-model="custTrainingService.occupSkillsTngCode2"  ng-maxlength="15" ng-disabled="viewparticipant" type="text" class="form-control">
+                                                <p class="help-block" ng-if="partTrainingservicesForm.occupSkillsTngCode2.$error.maxlength">Occup. Skills Tng. Code maximum allow 15 digits only</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Training Completed #2</label>
+                                                <select name="trainingCompleted2" class="form-control" ng-model="custTrainingService.trainingCompleted2" ng-disabled="viewparticipant" ng-change="changeTraining2()">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No" >No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Date Completed or Withdrew #2</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custTrainingService.dateOfCompleted2"
+                                                           reentrydatepicker class="form-control" name="dateOfCompleted2"  ng-disabled="viewparticipant||trainingCompleted2||custTrainingService.trainingCompleted2==''" ng-required="custTrainingService.trainingCompleted2=='Yes'||custTrainingService.trainingCompleted2=='No'"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate  >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partTrainingservicesForm.dateOfCompleted2.$error.required">Date Completed or Withdrew is required</p>
+                                                <p class="help-block" ng-if="partTrainingservicesForm.dateOfCompleted2.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <hr/>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Date Entered Training #3</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custTrainingService.dateOfEnteredtTng3" ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control" name="dateOfEnteredtTng3"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy" ng-change="dateEntered3Change()"
+                                                           ng-pattern=regexpDate >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partTrainingservicesForm.dateOfEnteredtTng3.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Type of Training Service #3</label>
+                                                <select name="typeofTraining3"  ng-model="custTrainingService.typeofTraining3" class="form-control" ng-required="training3" ng-disabled="typeTraining3 || viewparticipant" ng-change="typeofTrainingChange3()">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No Training Service">No Training Service</option>
+                                                    <option value="On the Job Training (non-WIOA Youth)">On the Job Training (non-WIOA Youth)</option>
+                                                    <option value="Skill Upgrading">Skill Upgrading</option>
+                                                    <option value="Entrepreneurial Training (non-WIOA Youth)">Entrepreneurial Training (non-WIOA Youth)</option>
+                                                    <option value="ABE or ESL (contextualized or other) in conjunction with Training">ABE or ESL (contextualized or other) in conjunction with Training</option>
+                                                    <option value="Customized Training">Customized Training</option>
+                                                    <option value="Occupational Skills Training (non-WIOA Youth)">Occupational Skills Training (non-WIOA Youth)</option>
+                                                    <option value="ABE or ESL (contextualized or other) NOT in conjunction with training (funded by Trade Adjustment Assistance only)">ABE or ESL (contextualized or other) NOT in conjunction with training (funded by Trade Adjustment Assistance only)</option>
+                                                    <option value="Prerequisite Training">Prerequisite Training</option>
+                                                    <option value="Registered Apprenticeship">Registered Apprenticeship</option>
+                                                    <option value="Youth Occupational Skills Training">Youth Occupational Skills Training</option>
+                                                    <option value="Other Non-Occupational-Skills Training">Other Non-Occupational-Skills Training</option>
+                                                    <option value="Job Readiness Training in conjunction with other training">Job Readiness Training in conjunction with other training</option>
+                                                </select>
+                                                <p class="help-block" ng-if="partTrainingservicesForm.typeofTraining3.$error.required">Type of Training Service #3 is required</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Occup. Skills Tng. Code </label>
+                                                <input  name="occupSkillsTngCode3"  type="text" class="form-control" ng-maxlength="15" ng-model="custTrainingService.occupSkillsTngCode3" ng-disabled="viewparticipant">
+                                                <p class="help-block" ng-if="partTrainingservicesForm.occupSkillsTngCode3.$error.maxlength">Occup. Skills Tng. Code maximum allow 15 digits only</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Training Completed #3</label>
+                                                <select name="trainingCompleted3" class="form-control" ng-model="custTrainingService.trainingCompleted3" ng-disabled="viewparticipant" ng-change="changeTraining3()">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No" >No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Date Completed or Withdrew #3</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custTrainingService.dateOfCompleted3"
+                                                           reentrydatepicker class="form-control" name="dateOfCompleted3"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy" ng-disabled="viewparticipant ||trainingCompleted3|| custTrainingService.trainingCompleted3==''"
+                                                           ng-pattern=regexpDate ng-required="custTrainingService.trainingCompleted3=='Yes'||custTrainingService.trainingCompleted3=='No'">
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partTrainingservicesForm.dateOfCompleted3.$error.required">Date Completed or Withdrew is required</p>
+                                                <p class="help-block" ng-if="partTrainingservicesForm.dateOfCompleted3.$error.pattern">Please enter Valid date</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <button type="button"  ng-click="addTrainingService(partTrainingservicesForm)" ng-disabled="viewparticipant" class="btn btn-primary" access="training_services.write" ng-show="addCustomPage">Save</button>
+                                            <button type="button"  ng-click="addTrainingService(partTrainingservicesForm)"  ng-disabled="viewparticipant"  class="btn btn-primary" access="training_services.write" ng-show="editCustomPage">Update</button>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="pull-right">
+                                            <a ng-click="savePage(['core_services.write','core_services.read','WIOA_criminal_justice.read','WIOA_criminal_justice.write','emp_edu_public_assistance.read','emp_edu_public_assistance.write','new_participant.write','new_participant.read','prerelease_contact.write','prerelease_contact.read','medical_mental_health.write','medical_mental_health.read','employment.write','employment.read','education.write','education.read','residential_info.write','residential_info.read'], partTrainingservicesForm,'custTrainingService')" class="btn btn-outline btn-primary">Back</a>
+                                            <a  ng-click="savePage(['emp_edu_credentials.read','emp_edu_credentials.write','outcome_exit.read','outcome_exit.write','followup.read','followup.write','part_assessments.write','part_assessments.read','notes.write','notes.read'], partTrainingservicesForm,'custTrainingService')" class="btn btn-outline btn-primary">Next</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

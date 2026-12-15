@@ -1,0 +1,111 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-xs-12 col-sm-4">
+        <h2>Lookup Settings</h2>
+    </div>
+    <div class="col-lg-6 col-xs-12 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Administration</a>
+            </li>
+            <li>
+                <a>Lookup Settings</a>
+            </li>
+            <li class="active">
+                <strong>Religion </strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight" ng-init="getAllReligion()">
+    <div class="row" access="lookup.write">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{{religionedit ? 'Edit Religion' : 'Add New Religion'}}</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <form role="form" name="lookupReligionForm" novalidate>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label for="religionDesc" class="sr-only">Religion  Description</label>
+                                            <input type="text" placeholder="Religion" id="religionDesc" name="religionDesc"
+                                                   ng-model="religion.religionDesc" class="form-control" ng-required="true"
+                                                   ng-pattern="regExpLookups" ng-maxlength="75">
+                                            <span class="help-block"
+                                                  ng-if="lookupReligionForm.religionDesc.$error.required">Religion is
+                                                required</span>
+                                            <span class="help-block"
+                                                  ng-if="lookupReligionForm.religionDesc.$error.pattern">Religion  should contain
+                                                only [a-z,A-Z,0-9,-,&,',/,.]</span>
+                                            <span class="help-block"
+                                                  ng-if="lookupReligionForm.religionDesc.$error.maxlength">Religion  should be
+                                                less than 75 characters</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="form-group" access="lookup.write">
+                                            <button class="btn btn-primary" type="submit" ng-if="!religionedit"
+                                                    ng-click="addReligion(lookupReligionForm)">Add</button>
+                                            <button class="btn btn-success" type="submit" ng-if="religionedit"
+                                                    ng-click="updateReligion(lookupReligionForm)">Update</button>
+                                            <button class="btn btn-warning" type="button" ng-if="religionedit"
+                                                    ng-click="cancelReligionUpdate()">Cancel</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>All Religion</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-12 h-scroll">
+                            <table datatable="ng" dt-options="dtOptionsRelgis" dt-column-defs="dtColumnDefs"
+                                   class="table table-striped table-bordered" id="religion-table">
+                                <thead>
+                                <tr>
+                                    <th>Religion</th>
+                                    <th>Action</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr ng-repeat="religion in religionlist">
+                                    <td>{{ religion.religionDesc }}</td>
+                                    <td>
+                                        <button type="button" access="lookup.write"
+                                                class="btn btn-warning btn-circle" tooltip-placement="top"
+                                                tooltip="Edit Religion" ng-disabled="religionedit"
+                                                onclick="angular.element(this).scope().getReligionByID(this.value)"
+                                                value="{{religion._id}}"><i class="glyphicon glyphicon-edit"></i></button>
+                                        <button type="button" access="lookup.write"
+                                                class="btn btn-danger btn-circle" tooltip-placement="top"
+                                                tooltip="Delete Religion" ng-disabled="religionedit"
+                                                onclick="angular.element(this).scope().deleteReligion(this.value)"
+                                                value="{{religion._id}}"><i
+                                                class="glyphicon glyphicon-remove"></i></button>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,467 @@
+<style>
+    .remove{
+        background: #C76868;
+        color: #FFF;
+        font-weight: bold;
+        font-size: 21px;
+        border: 0;
+        cursor: pointer;
+        display: inline-block;
+        padding: 4px 9px;
+        vertical-align: top;
+        line-height: 100%;
+    }
+    .dependent #prcntID {
+        width: 230px;
+    }
+    .dependent input[type="text"] {
+        width: 230px;
+    }
+</style>
+
+<div class="modal-header">
+    <button type="button" ng-click="closeModal()" class="close"><i class="fa fa-times"></i> </button>
+    <h2 class="text-center">Event Info</h2>
+</div>
+<div class="wrapper-content" ng-init="getEventInfo();">
+    <div class="row">
+        <div class="col-lg-12">
+            <form role="form" class="form-horizontal p-lg" name="eventInfoForm" novalidate>
+                <fieldset>
+                    <div class="row">
+                        <label class="col-sm-2">Title *</label>
+                        <div class="col-sm-9">
+                            <div class="form-group" show-errors>
+                                <input name="name" ng-model="eventInfo.title" type="text" class="form-control input-md" ng-required="true" ng-maxlength="75">
+                                <p class="help-block" ng-if="eventInfoForm.name.$error.required">Event title is required </p>
+                                <p class="help-block" ng-if="eventInfoForm.name.$error.maxlength">Event title should be less than 75 characters </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div ng-if="eventInfo.type != 'todo'">
+                        <div ng-if="(eventInfo.type != 'Assignment' && eventInfo.type != 'Followup' && eventInfo.type != 'Litigation'&& eventInfo.type != 'Goals'&& eventInfo.type != 'OneTimeEvent')">
+                            <div class="row" ng-if="eventInfo.type != 'Initiative'">
+                                <label class="col-sm-2">Type *</label>
+                                <div class="col-sm-9">
+                                    <div class="form-group" show-errors>
+                                        <select name="type" ng-model="eventInfo.type" class="form-control" ng-required="true">
+                                            <option value="Event">Event</option>
+                                            <option value="Reminder">Reminder</option>
+                                            <option value="task">Task</option>
+                                        </select>
+                                        <p class="help-block" ng-if="eventInfoForm.type.$error.required">Event type is required </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" ng-if="eventInfo.enbleReptCntnt && eventInfo.type != 'Initiative'">
+                                <label class="col-sm-2"></label>
+                                <div class="col-sm-9">
+                                    <div class="form-group">
+                                        <input type="checkbox" name="occrencePttrn" ng-model="eventInfo.occrencePttrn" ng-change="eventInfo.occrencePttrn?eventInfo.updateCtry=true:eventInfo.updateCtry=false">
+                                        <label>Edit occurrence pattern</label>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <label class="col-sm-2">Date *</label>
+                                <div class="col-sm-9">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="form-group" show-errors>
+                                                <input reentrydatepicker name="startDate" ng-model="eventInfo.startDate" class="form-control" placeholder="mm-dd-yyyy" type="text" ng-required="required" mask="99-99-9999" ng-pattern=regexpDate
+                                                       ng-change="checkEvntStartDate(eventInfoForm, eventInfo.startDate); checkEvntEndDate(eventInfoForm, eventInfo.startDate, eventInfo.endDate)" ng-disabled="!eventInfo.occrencePttrn && (eventInfo.repeatCpy)">
+                                                <p class="help-block" ng-if="eventInfoForm.startDate.$error.required">Start date is required </p>
+                                                <p class="help-block" ng-if="eventInfoForm.startDate.$error.pattern">Valid date is required</p>
+                                                <p class="help-block" ng-if="eventInfoForm.startDate.$error.invalidEvntStartDate">Start date should be within 2 months from current date</p>
+                                                <!--<input name="startDate" ng-model="eventInfo.startDate" class="form-control" placeholder="mm-dd-yyyy" type="text" ng-required="true" ng-disabled="!eventInfo.occrencePttrn && (eventInfo.repeatCpy)">
+                                                <p class="help-block" ng-if="eventInfoForm.startDate.$error.required">Start date is required </p>-->
+                                            </div>
+                                        </div>
+                                        <div class="col-md-1"></div>
+                                        <div class="col-md-4">
+                                            <div class="form-group" show-errors>
+                                                <input reentrydatepicker name="endDate" ng-model="eventInfo.endDate" class="form-control" placeholder="mm-dd-yyyy" type="text" ng-required="required" mask="99-99-9999" ng-pattern=regexpDate
+                                                       ng-change="checkEvntEndDate(eventInfoForm, eventInfo.startDate, eventInfo.endDate)" ng-disabled="!eventInfo.occrencePttrn && (eventInfo.repeatCpy)">
+                                                <p class="help-block" ng-if="eventInfoForm.endDate.$error.required">End date is required </p>
+                                                <p class="help-block" ng-if="eventInfoForm.endDate.$error.pattern">Valid date is required</p>
+                                                <p class="help-block" ng-if="eventInfoForm.endDate.$error.invalidEndDate">End date should be equal to or after Start date</p>
+                                                <p class="help-block" ng-if="eventInfoForm.endDate.$error.invalidEvntEndDate">End date should be within 6 months from event start date</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+
+                            <div ng-if="eventInfo.repeat && eventInfo.repeatCpy || eventInfo.type == 'Assignment' || eventInfo.type == 'Followup' || eventInfo.type == 'Litigation' || eventInfo.type == 'Initiative' ||eventInfo.type == 'Goals'||eventInfo.type == 'OneTimeEvent'">
+                                <div class="row">
+                                    <label class="col-sm-2">This Event *</label>
+                                    <div class="col-sm-9">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <input reentrydatepicker name="start" ng-model="eventInfo.start" class="form-control" placeholder="mm-dd-yyyy" type="text" ng-required="true" mask="99-99-9999" ng-pattern=regexpDate
+                                                           ng-change="checkEditEvntStartDate(eventInfoForm, eventInfo.start); checkEditEvntEndDate(eventInfoForm, eventInfo.start, eventInfo.end)" ng-disabled="eventInfo.occrencePttrn">
+                                                    <p class="help-block" ng-if="eventInfoForm.start.$error.required">Start date is required </p>
+                                                    <p class="help-block" ng-if="eventInfoForm.start.$error.pattern">Valid date is required</p>
+                                                    <p class="help-block" ng-if="eventInfoForm.start.$error.invalidEvntStartDate">Start date should be within 2 months from current date</p>
+                                                    <!--<input name="start" ng-model="eventInfo.start" class="form-control" placeholder="mm-dd-yyyy" type="text" ng-required="true" ng-disabled="eventInfo.occrencePttrn">
+                                                    <p class="help-block" ng-if="eventInfoForm.start.$error.required">Start date is required </p>-->
+                                                </div>
+                                            </div>
+                                            <div class="col-md-1"></div>
+                                            <div class="col-md-4">
+                                                <div class="form-group" show-errors>
+                                                    <input reentrydatepicker name="end" ng-model="eventInfo.end" class="form-control" placeholder="mm-dd-yyyy" type="text" ng-required="true" mask="99-99-9999" ng-pattern=regexpDate
+                                                           ng-change="checkEditEvntEndDate(eventInfoForm, eventInfo.start, eventInfo.end)" ng-disabled="eventInfo.occrencePttrn">
+                                                    <p class="help-block" ng-if="eventInfoForm.end.$error.required">End date is required </p>
+                                                    <p class="help-block" ng-if="eventInfoForm.end.$error.pattern">Valid date is required</p>
+                                                    <p class="help-block" ng-if="eventInfoForm.end.$error.invalidEndDate">End date should be equal to or after Start date</p>
+                                                    <p class="help-block" ng-if="eventInfoForm.end.$error.invalidEditEvntEnd">End date should be equal to or after Start date</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <label class="col-sm-2">Time *</label>
+                                <div class="col-sm-9">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <input name="startTime" ng-model="eventInfo.startTime" ng-disabled="eventInfo.allday" class="form-control" type="text" placeholder="hh:mm" ui-timepicker ng-change="checkEventTime(eventInfoForm, eventInfo.startTime, eventInfo.endTime)">
+                                                <p class="help-block" ng-if="eventInfoForm.startTime.$error.required">Start time is required </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-1"></div>
+                                        <div class="col-md-4">
+                                            <div class="form-group" show-errors>
+                                                <input name="endTime" ng-model="eventInfo.endTime" ng-disabled="eventInfo.allday" class="form-control" type="text" placeholder="hh:mm" ui-timepicker ng-change="checkEventTime(eventInfoForm, eventInfo.startTime, eventInfo.endTime)">
+                                                <p class="help-block" ng-if="eventInfoForm.endTime.$error.required">End time is required </p>
+                                                <p class="help-block" ng-if="eventInfoForm.endTime.$error.invalidEventTime">End time should be comes after Start time </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div ng-if="eventInfo.type != 'Assignment' && eventInfo.type != 'Followup' && eventInfo.type != 'Litigation' && eventInfo.type != 'Initiative' && eventInfo.type != 'Goals'&& eventInfo.type != 'OneTimeEvent'">
+                            <div class="row">
+                                <label class="col-sm-2">Occurrence</label>
+                                <div class="col-sm-9">
+                                    <div class="form-group" show-errors>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <input type="checkbox" name="allday" ng-model="eventInfo.allDay" value="true"> All day
+                                            </div>
+                                        </div>
+                                        <div class="col-md-1"></div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <input type="checkbox" name="repeat" ng-model="eventInfo.repeat" value="true" ng-change="resetEditEvntRepts()" ng-disabled="(!eventInfo.occrencePttrn) && (eventInfo.repeatCpy)">&nbsp;Repeat
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" ng-show="eventInfo.repeat">
+                                <label class="col-sm-2">Repeats *</label>
+                                <div class="col-sm-9">
+                                    <div class="form-group" show-errors>
+                                        <select name="repeatType" ng-model="eventInfo.repeatType" class="form-control" ng-required="eventInfo.repeat" ng-change="resetEditEvntReptsSubCtry()" ng-disabled="!eventInfo.occrencePttrn && eventInfo.repeatCpy">
+                                            <option value="">-----Select-----</option>
+                                            <option value="Daily">Daily</option>
+                                            <option value="Weekly">Weekly</option>
+                                            <option value="Monthly">Monthly</option>
+                                        </select>
+                                        <p class="help-block" ng-if="eventInfoForm.repeatType.$error.required">Repeats is required</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" ng-show="eventInfo.repeat == true && eventInfo.repeatType == 'Daily'">
+                                <label class="col-sm-2">Daily *</label>
+                                <div class="col-sm-9">
+                                    <div class="form-group" show-errors>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <input type="radio" name="dailyOption" ng-model="eventInfo.dailyOption" value="days" ng-required="eventInfo.repeatType == 'Daily'" ng-disabled="!eventInfo.occrencePttrn && eventInfo.repeatCpy">&nbsp;Every
+                                                <select name="dailyFreq" ng-model="eventInfo.dailyFreq" ng-options="i for i in range(7)" ng-disabled="!eventInfo.occrencePttrn"></select> days
+                                            </div>
+                                        </div>
+                                        <div class="col-md-1"></div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <input type="radio" name="dailyOption" ng-model="eventInfo.dailyOption" value="weekday" ng-required="eventInfo.repeatType == 'Daily'" ng-disabled="!eventInfo.occrencePttrn && eventInfo.repeatCpy">&nbsp;Every weekday
+                                            </div>
+                                        </div>
+                                        <div class="col-md-10">
+                                            <div class="form-group">
+                                                <p class="help-block" ng-if="eventInfoForm.dailyOption.$error.required">Daily option is required</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" ng-show="eventInfo.repeat == true && eventInfo.repeatType == 'Weekly'">
+                                <label class="col-sm-2">Weekly *</label>
+                                <div class="col-sm-9">
+                                    <div class="form-group" show-errors>
+                                        <div class="row">
+                                            <div class="col-sm-3">
+                                                <input type="checkbox" name="weeklyOption" value="0"  ng-click="toggleEditEvntWekDay(eventInfoForm,'Sunday')" ng-model="eventInfo.weeklySunday" ng-disabled="!eventInfo.occrencePttrn && eventInfo.repeatCpy"> Sunday
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <input type="checkbox" name="weeklyOption" value="1" ng-click="toggleEditEvntWekDay(eventInfoForm,'Monday')" ng-model="eventInfo.weeklyMonday" ng-disabled="!eventInfo.occrencePttrn && eventInfo.repeatCpy"> Monday
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <input type="checkbox" name="weeklyOption" value="2" ng-click="toggleEditEvntWekDay(eventInfoForm,'Tuesday')" ng-model="eventInfo.weeklyTuesday" ng-disabled="!eventInfo.occrencePttrn && eventInfo.repeatCpy"> Tuesday
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <input type="checkbox" name="weeklyOption" value="3" ng-click="toggleEditEvntWekDay(eventInfoForm,'Wednesday')" ng-model="eventInfo.weeklyWednesday" ng-disabled="!eventInfo.occrencePttrn && eventInfo.repeatCpy"> Wednesday
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-3">
+                                                <input type="checkbox" name="weeklyOption" value="4" ng-click="toggleEditEvntWekDay(eventInfoForm,'Thursday')" ng-model="eventInfo.weeklyThursday" ng-disabled="!eventInfo.occrencePttrn && eventInfo.repeatCpy"> Thursday
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <input type="checkbox" name="weeklyOption" value="5" ng-click="toggleEditEvntWekDay(eventInfoForm,'Friday')" ng-model="eventInfo.weeklyFriday" ng-disabled="!eventInfo.occrencePttrn && eventInfo.repeatCpy"> Friday
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <input type="checkbox" name="weeklyOption" value="6" ng-click="toggleEditEvntWekDay(eventInfoForm,'Saturday')" ng-model="eventInfo.weeklySaturday" ng-disabled="!eventInfo.occrencePttrn && eventInfo.repeatCpy"> Saturday
+                                            </div>
+                                        </div>
+                                        <br />
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <p class="text-danger" ng-if="eventInfoForm.weeklyOption.$error.weeklyOptReq">Weekly option is required</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" ng-show="eventInfo.repeat == true && eventInfo.repeatType == 'Monthly'">
+                                <label class="col-sm-2">Monthly *</label>
+                                <div class="col-sm-9">
+                                    <div class="form-group" show-errors>
+                                        <div class="col-md-5">
+                                            <div class="form-group">
+                                                <input type="radio" name="monthlyOption" ng-model="eventInfo.monthlyOption" value="day" ng-required="eventInfo.repeatType == 'Monthly'" ng-disabled="!eventInfo.occrencePttrn && eventInfo.repeatCpy">&nbsp;Day
+                                                <select name="monthDay" ng-model="eventInfo.monthDay" ng-options="i for i in range(31)" ng-disabled="!eventInfo.occrencePttrn && eventInfo.repeatCpy"></select>of every month(s)
+                                            </div>
+                                        </div>
+                                        <div class="col-md-7">
+                                            <div class="form-group">
+                                                <input type="radio" name="monthlyOption" ng-model="eventInfo.monthlyOption" value="weekday" ng-required="eventInfo.repeatType == 'Monthly'"
+                                                       ng-disabled="!eventInfo.occrencePttrn && eventInfo.repeatCpy">&nbsp;The
+                                                <select name="monthWeek" ng-required="eventInfo.monthlyOption == 'weekday'" ng-model="eventInfo.monthWeek" ng-options="idx as p for (idx,p) in ['first','second','third','fourth']" ng-disabled="!eventInfo.occrencePttrn && eventInfo.repeatCpy"></select>
+                                                <select name="monthWeekDay" ng-model="eventInfo.monthWeekDay" ng-options="d for d in ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']" ng-disabled="!eventInfo.occrencePttrn && eventInfo.repeatCpy"></select>
+                                                of every month(s)
+                                            </div>
+                                        </div>
+                                        <div class="col-md-10">
+                                            <div class="form-group">
+                                                <p class="help-block" ng-if="eventInfoForm.monthlyOption.$error.required">Monthly occurrence is required</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <label class="col-sm-2">Privacy *</label>
+                                <div class="col-sm-9">
+                                    <div class="form-group" show-errors>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <input type="radio" name="privacy" ng-model="eventInfo.privacy" value="Public" ng-required="true">&nbsp;Public
+                                            </div>
+                                        </div>
+                                        <div class="col-md-1"></div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <input type="radio" name="privacy" ng-model="eventInfo.privacy" value="Private" ng-required="true" ng-change="resetEditEvntPrivacy()">&nbsp;Private
+                                            </div>
+                                        </div>
+                                        <div class="col-md-10">
+                                            <div class="form-group">
+                                                <p class="help-block" ng-if="eventInfoForm.privacy.$error.required">Privacy is required</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div ng-if="eventInfo.privacy == 'Public'">
+                                <div class="row">
+                                    <label class="col-sm-2">Users </label>
+                                    <div class="col-sm-9">
+                                        <div class="form-group">
+                                            <ui-select name="participantID"  multiple ng-model="eventInfo.usersList" theme="bootstrap" ng-disabled="disabled" sortable="true" close-on-select="false"  on-select="" on-remove="" >
+                                                <ui-select-match placeholder="Select user(s)">{{$item.firstName}} {{$item.lastName}} </ui-select-match>
+                                                <ui-select-choices repeat="user in users | propsFilter: {firstName: $select.search, lastName: $select.search, email: $select.search}">
+                                                    <div ng-bind-html="user.firstName+' '+user.lastName | highlight: $select.search"></div>
+                                                    <small>
+                                                        Email: <span ng-bind-html="user.email | highlight: $select.search"></span>
+                                                    </small>
+                                                </ui-select-choices>
+                                            </ui-select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <label class="col-sm-2">Clients </label>
+                                    <div class="col-sm-9">
+                                        <div class="dependent" data-ng-repeat="prcnt in prcntsList">
+                                            <div class="row">
+                                                <div class="col-md-5" ng-init="getParticipants()">
+                                                    <div class="form-group">
+                                                        <ui-select id="prcntID" name="prcntID" ng-model="prcnt.prcntID" theme="bootstrap" ng-disabled="disabled" sortable="true">
+                                                            <ui-select-match placeholder="Select client(s)">{{$select.selected.firstname}} {{$select.selected.lastname}}</ui-select-match>
+                                                            <ui-select-choices repeat="item._id as item in participants | propsFilter: {firstname: $select.search, lastname: $select.search, birthdate: $select.search}">
+                                                                <div ng-bind-html="item.firstname+' '+item.lastname | highlight: $select.search"></div>
+                                                                <small>
+                                                                    Date Of Birth: <span ng-bind-html="''+item.birthdate | date : 'MM-dd-yyyy' | highlight: $select.search"></span>
+                                                                </small>
+                                                            </ui-select-choices>
+                                                        </ui-select>
+                                                    </div>
+                                                </div>
+                                                <!--<div class="col-md-1"></div>-->
+                                                <div class="col-md-5">
+                                                    <div class="form-group">
+                                                        <input type="text" ng-model="prcnt.prcntEmail" name="prcntEmail" class="form-control" placeholder="Email address">
+                                                    </div>
+                                                </div>
+                                                <!--<div class="col-md-1"></div>-->
+                                                <div class="col-md-1">
+                                                    <div class="form-group">
+                                                        <button class="remove" ng-show="$last" ng-click="removePrcnt()">-</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <label class="col-sm-2"></label>
+                                    <div class="col-sm-9">
+                                        <div class="form-group">
+                                            <button class="btn btn-primary" type="button" ng-click="addNewPrcnt()">Add Another Client</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <label class="col-sm-2">Color </label>
+                                <div class="col-sm-9">
+                                    <div class="form-group">
+                                        <div ng-class="eventInfo.color == '#9400D3'?'color-selected color-box-violet':'color-box-violet'" ng-click="setColor('#9400D3')"></div>
+                                        <div ng-class="eventInfo.color == '#9ACD32'?'color-selected color-box-green':'color-box-green'" ng-click="setColor('#9ACD32')"></div>
+                                        <div ng-class="eventInfo.color == '#FF0000'?'color-selected color-box-red':'color-box-red'" ng-click="setColor('#FF0000')"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <label class="col-sm-2">Notes </label>
+                                <div class="col-sm-9">
+                                    <div class="form-group" show-errors>
+                                        <textarea name="notes" ng-model="eventInfo.notes" class="form-control" ng-maxlength="500"></textarea>
+                                        <p class="help-block" ng-if="eventInfoForm.notes.$error.maxlength">Event notes should be less than 500 characters </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <label class="col-sm-2">Reminder</label>
+                                <div class="col-sm-9">
+                                    <div class="form-group">
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <input type="radio" name="rmdrnftnemail" ng-model="eventInfo.isNftnEmail" ng-value="true" ng-change="resetNftnData()">&nbsp;Yes
+                                            </div>
+                                        </div>
+                                        <div class="col-md-1"></div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <input type="radio" name="rmdrnftnemail" ng-model="eventInfo.isNftnEmail" ng-value="false" ng-change="resetNftnData()">&nbsp;No
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" ng-if="eventInfo.isNftnEmail">
+                                <label class="col-sm-2">Notifications <br />
+                                    (Range: 1-30)
+                                </label>
+                                <div class="col-sm-9">
+                                    <div class="row" ng-repeat="nftn in nftnData">
+                                        <!--<div class="col-md-4">
+                                            <div class="form-group">
+                                                <select name="nftntype" class="form-control" ng-model="eventInfo.nftntype">
+                                                    <option value="notification" ng-selected="true">Notification</option>
+                                                    <option value="email">Email</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-1"></div>-->
+                                        <div class="col-md-2">
+                                            <div class="form-group">
+                                                <input type="number" name="nftnnumber" class="form-control" ng-model="nftn.nftnNumber" ng-min="1" ng-max="30"/>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-1"></div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <select name="nftnfrqncy" class="form-control" ng-model="nftn.nftnFrqncy">
+                                                    <option value="minutes">Minutes</option>
+                                                    <option value="hours">Hour(s)</option>
+                                                    <option value="days">Day(s)</option>
+                                                    <option value="weeks">Week(s)</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-1"></div>
+                                        <div class="col-md-1">
+                                            <button type="button" class="btn btn-default" ng-if="$last" ng-click="removeNftnData()">-</button>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <button type="button" class="btn btn-link" ng-click="addNftnData()" ng-disabled="nftnDataMaxLngth">Add Notification</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" ng-if="eventInfo.enbleReptCntnt">
+                                <label class="col-sm-2"></label>
+                                <div class="col-sm-5">
+                                    <div class="form-group">
+                                        <input type="checkbox" name="updateCtry" ng-model="eventInfo.updateCtry" ng-disabled="eventInfo.occrencePttrn">
+                                        <label>Update all occurrences</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-5">
+                                    <div class="form-group">
+                                        <input type="checkbox" name="updateCtry" ng-model="eventInfo.deleteCtry">
+                                        <label>Delete all occurrences</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br />
+                    <div class="row" ng-hide="eventInfo.isAutoGenerated">
+                        <label class="col-sm-2"></label>
+                        <div class="col-sm-9">
+                            <div class="form-group">
+                                <p class="text-danger" ng-if="eventInfoForm.$invalid">Only valid fields are allowed </p>
+                                <button type="button" class="btn btn-primary" ng-click="updateEvent(eventInfoForm)">Update</button>
+                                <button type="button" class="btn btn-danger" ng-click="deleteEvent(eventInfo.groupDateID,eventInfo._id,eventInfo.deleteCtry)">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </form>
+        </div>
+    </div>
+</div>

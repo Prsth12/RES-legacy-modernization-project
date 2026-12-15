@@ -1,0 +1,1154 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-4">
+        <h2>Case Management</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Case Management</a>
+            </li>
+            <li>
+                <a ui-sref="assessments.rnr_toolkit">RNR Toolkit</a>
+            </li>
+            <li class="active">
+                <a ui-sref="assessments.view_rnr"><strong>RNR Analysis</strong></a>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn" ng-init="resetRnrForm();getPrcntGedrAndRce()">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>RNR</h5>
+                </div>
+                <div class="ibox-content">
+                    <form name="prcntRnrAnalysisForm" novalidate>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <label>Select Client *</label>
+                                <div class="form-group" show-errors>
+                                    <ui-select name="participantid" ng-model="rnrAssmt.participantID" theme="bootstrap" ng-disabled="rnrAssmt.rnrAssmtSteps == 'rnranalysisStepTwo'" sortable="true" ng-required="true" on-select="getPrcntInfoForRnr('rnrAnalysis')">
+                                        <ui-select-match placeholder="">{{$select.selected.firstname}} {{$select.selected.lastname}}</ui-select-match>
+                                        <ui-select-choices repeat="item in allParticipants | propsFilter: {firstname: $select.search, lastname: $select.search, birthdate: $select.search}">
+                                            <div ng-bind-html="item.firstname+' '+item.lastname | highlight: $select.search"></div>
+                                            <small>
+                                                Date Of Birth: <span ng-bind-html="''+item.birthdate | dateFormat | highlight: $select.search"></span>
+                                            </small>
+                                        </ui-select-choices>
+                                    </ui-select>
+                                    <p class="help-block" ng-if="prcntRnrAnalysisForm.participantid.$error.required">Client is required</p>
+                                </div>
+                            </div>
+                        </div>
+                        <br />
+                        <div class="well">
+                            <div ng-switch="rnrAssmt.rnrAssmtSteps">
+                                <div ng-switch-when="rnrAnalysisStepOne">
+                                    <!--<div ng-form="rnrAnalysisRiskAssessment" novalidate>-->
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="form-group">
+                                                    <label>1.	What setting is the individual currently being or previously been released from?* </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="form-group res-check" show-errors>
+                                                <div class="col-lg-3 col-xs-12">
+                                                    <input type="radio" name="setting" icheck ng-model="rnrAssmt.setting" ng-change="resetRiskValues('rnrAnalysis')" ng-value="'stateFacility'" ng-required="true"> State or Local facility
+                                                </div>
+                                                <div class="col-lg-3 col-xs-12">
+                                                    <input type="radio" name="setting" icheck ng-model="rnrAssmt.setting" ng-change="resetRiskValues('rnrAnalysis')" ng-value="'federalFacility'" ng-required="true"> Federal facility
+                                                </div>
+                                                <div class="col-lg-3 col-xs-12">
+                                                    <input type="radio" name="setting" icheck ng-model="rnrAssmt.setting" ng-change="resetRiskValues('rnrAnalysis')" ng-value="'neither'" ng-required="true"> Neither
+                                                </div>
+                                                <div class="col-md-12 col-xs-12">
+                                                    <p class="help-block" ng-if="prcntRnrAnalysisForm.setting.$error.required">Setting is required</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row" ng-if="rnrAssmt.setting === 'neither'">
+                                            <div class="col-lg-12">
+                                                <div class="alert-message alert-message-notice">
+                                                    <p>*This tool is designed to forecast risk of recidivism for
+                                                        previously criminal justice involved citizens. If the individual
+                                                        has no prior criminal justice history then this analysis cannot
+                                                        be run. If they do, and the individual is not being released
+                                                        from one of these facility options, the tool will default to use
+                                                        statistics for those exiting state or local facilities.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <hr />
+
+                                        <div ng-if="rnrAssmt.setting == 'stateFacility' || rnrAssmt.setting == 'neither'">
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="form-group">
+                                                        <label>2.	How would you like to define recidivism for this individual?* </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group res-check" show-errors>
+                                                <div class="row">
+                                                    <div class="col-lg-3 col-xs-12">
+                                                        <input type="radio" name="recidivism" icheck ng-model="rnrAssmt.type" ng-value="'Rearrest_1'" ng-required="true"> 1-year rearrest
+                                                    </div>
+                                                    <div class="col-lg-3 col-xs-12">
+                                                        <input type="radio" name="recidivism" icheck ng-model="rnrAssmt.type" ng-value="'Rearrest_3'" ng-required="true"> 3-year rearrest
+                                                    </div>
+                                                </div>
+                                                <div class="row m-t-sm">
+                                                    <div class="col-lg-3 col-xs-12">
+                                                        <input type="radio" name="recidivism" icheck ng-model="rnrAssmt.type" ng-value="'Reconviction_1'" ng-required="true"> 1-year reconviction
+                                                    </div>
+                                                    <div class="col-lg-3 col-xs-12">
+                                                        <input type="radio" name="recidivism" icheck ng-model="rnrAssmt.type" ng-value="'Reconviction_3'" ng-required="true"> 3-year reconviction
+                                                    </div>
+                                                </div>
+                                                <div class="row m-t-sm">
+                                                    <div class="col-lg-3 col-xs-12">
+                                                        <input type="radio" name="recidivism" icheck ng-model="rnrAssmt.type" ng-value="'Reincarceration_1'" ng-required="true"> 1-year reincarceration
+                                                    </div>
+                                                    <div class="col-lg-3 col-xs-12">
+                                                        <input type="radio" name="recidivism" icheck ng-model="rnrAssmt.type" ng-value="'Reincarceration_3'" ng-required="true"> 3-year reincarceration
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12">
+                                                    <p class="help-block" ng-if="prcntRnrAnalysisForm.recidivism.$error.required">Recidivism definition required</p>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="form-group">
+                                                        <label>3.	Date of Birth</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-4">
+                                                    <div class="form-group">
+                                                        <input type="text" class="form-control" reentrycurrentdatepicker name="dob" icheck ng-model="rnrAssmt.dob">
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-12 col-md-12" ng-if="((participantInfoCopy.birthdate) && (participantInfoCopy.birthdate != rnrAssmt.dob))">
+                                                    <p class="text-danger">*This information does not match what is in the existing record for this client. Please verify this information as correct or update the client's data file.</p>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="form-group">
+                                                        <label>4.	Gender</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-4">
+                                                    <div class="form-group">
+                                                        <select id="gender" name="gender" ng-model="rnrAssmt.gender" class="form-control" ng-options="gen.genderDesc as gen.genderDesc for gen in genders">
+                                                            <option value="" ng-selected="true">-- Select --</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-12 col-md-12" ng-if="((participantInfoCopy.gender) && (participantInfoCopy.gender != rnrAssmt.gender))">
+                                                    <p class="text-danger">*This information does not match what is in the existing record for this client. Please verify this information as correct or update the client's data file.</p>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="form-group">
+                                                        <label>5. Race</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-4">
+                                                    <div class="form-group">
+                                                        <select id="race" name="race" ng-model="rnrAssmt.race" class="form-control">
+                                                            <option value="">--Select--</option>
+                                                            <option value="Black">Black</option>
+                                                            <option value="White">White</option>
+                                                            <option value="Other">Other</option>
+
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-12 col-md-12" ng-if="((participantInfoCopy.race) && (participantInfoCopy.race != rnrAssmt.race))">
+                                                    <p class="text-danger">*This information does not match what is in the existing record for this client. Please verify this information as correct or update the client's data file.</p>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="form-group">
+                                                        <label>6. Ethnicity</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-4">
+                                                    <div class="form-group">
+                                                        <select id="ethnicity" name="ethnicity" ng-model="rnrAssmt.ethnicity" class="form-control">
+                                                            <option value="">--Select--</option>
+                                                            <option value="Hispanic">Hispanic</option>
+                                                            <option value="NonHispanic">Non-Hispanic</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="form-group">
+                                                        <label>7. Does the individual being assessed fall into any special population?</label> (Check all that apply)
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="checkbox" name="specialPopulation" icheck ng-model="splPop['DUI Offender']" ng-change="toggleSplPopulation('rnrAnalysis', 'DUI Offender')"> DUI Offender
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="checkbox" name="specialPopulation" icheck ng-model="splPop['Domestic Violence Offender']" ng-change="toggleSplPopulation('rnrAnalysis', 'Domestic Violence Offender')"> Domestic Violence Offender
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="checkbox" name="specialPopulation" icheck ng-model="splPop['Drug Offender']" ng-change="toggleSplPopulation('rnrAnalysis', 'Drug Offender')"> Drug Offender
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="checkbox" name="specialPopulation" icheck ng-model="splPop['General Offender']" ng-change="toggleSplPopulation('rnrAnalysis', 'General Offender')"> General Offender
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="checkbox" name="specialPopulation" icheck ng-model="splPop['Habitual Offender']" ng-change="toggleSplPopulation('rnrAnalysis', 'Habitual Offender')"> Habitual Offender
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="checkbox" name="specialPopulation" icheck ng-model="splPop['Sex Offender']" ng-change="toggleSplPopulation('rnrAnalysis', 'Sex Offender')"> Sex Offender
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="checkbox" name="specialPopulation" icheck ng-model="splPop['Violent Offender']" ng-change="toggleSplPopulation('rnrAnalysis', 'Violent Offender')"> Violent Offender
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="checkbox" name="specialPopulation" icheck ng-model="splPop['Youthful Offender']" ng-change="toggleSplPopulation('rnrAnalysis', 'Youthful Offender')"> Youthful Offender
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="checkbox" name="specialPopulation" icheck ng-model="splPop['Other']" ng-change="toggleSplPopulation('rnrAnalysis', 'Other')"> Other
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="form-group">
+                                                        <label>8.	Most serious offense for which released*</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="offense" icheck ng-model="rnrAssmt.offense" ng-value="'violent'"> Violent offense
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="offense" icheck ng-model="rnrAssmt.offense" ng-value="'property'"> Property offense
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="offense" icheck ng-model="rnrAssmt.offense" ng-value="'drug'"> Drug offense
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="offense" icheck ng-model="rnrAssmt.offense" ng-value="'publicOrder'"> Public order offense
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3">
+                                                    <div class="form-group" show-errors>
+                                                        <input type="radio" name="offense" icheck ng-model="rnrAssmt.offense" ng-value="'none'" ng-required="true"> None of the above
+                                                        <p class="help-block" ng-if="prcntRnrAnalysisForm.offense.$error.required">Most serious offense is required</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div ng-switch="rnrAssmt.offense">
+                                                <div ng-switch-when="violent">
+                                                    <div class="col-lg-12 res-vio">
+                                                        <div class="row">
+                                                            <div class="col-lg-3">
+                                                                <div class="form-group">
+                                                                    <input type="radio" name="violentOffense" icheck ng-model="rnrAssmt.violentOffense.offenseDetail" ng-value="'homicide'"> Homicide
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-3">
+                                                                <div class="form-group">
+                                                                    <input type="radio" name="violentOffense" icheck ng-model="rnrAssmt.violentOffense.offenseDetail" ng-value="'kidnapping'"> Kidnapping
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-3">
+                                                                <div class="form-group">
+                                                                    <input type="radio" name="violentOffense" icheck ng-model="rnrAssmt.violentOffense.offenseDetail" ng-value="'rape'"> Rape
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-3">
+                                                                <div class="form-group">
+                                                                    <input type="radio" name="violentOffense" icheck ng-model="rnrAssmt.violentOffense.offenseDetail" ng-value="'otherSexualAssault'"> Other sexual assault
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-lg-3">
+                                                                <div class="form-group">
+                                                                    <input type="radio" name="violentOffense" icheck ng-model="rnrAssmt.violentOffense.offenseDetail" ng-value="'robbery'"> Robbery
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-3">
+                                                                <div class="form-group">
+                                                                    <input type="radio" name="violentOffense" icheck ng-model="rnrAssmt.violentOffense.offenseDetail" ng-value="'assault'"> Assault
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-3">
+                                                                <div class="form-group">
+                                                                    <input type="radio" name="violentOffense" icheck ng-model="rnrAssmt.violentOffense.offenseDetail" ng-value="'otherViolent'"> Other violent
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div ng-switch-when="property">
+                                                    <div class="col-lg-12">
+                                                        <div class="row">
+                                                            <div class="col-lg-3">
+                                                                <div class="form-group">
+                                                                    <input type="radio" name="propertyOffense" icheck ng-model="rnrAssmt.propertyOffense.offenseDetail" ng-value="'burglary'"> Burglary
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-3">
+                                                                <div class="form-group">
+                                                                    <input type="radio" name="propertyOffense" icheck ng-model="rnrAssmt.propertyOffense.offenseDetail" ng-value="'larcenyTheft'"> Larceny/Theft
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-3">
+                                                                <div class="form-group">
+                                                                    <input type="radio" name="propertyOffense" icheck ng-model="rnrAssmt.propertyOffense.offenseDetail" ng-value="'motorVehicleTheft'"> Motor vehicle theft
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-3">
+                                                                <div class="form-group">
+                                                                    <input type="radio" name="propertyOffense" icheck ng-model="rnrAssmt.propertyOffense.offenseDetail" ng-value="'arson'"> Arson
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-lg-3">
+                                                                <div class="form-group">
+                                                                    <input type="radio" name="propertyOffense" icheck ng-model="rnrAssmt.propertyOffense.offenseDetail" ng-value="'fraud'"> Fraud
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-3">
+                                                                <div class="form-group">
+                                                                    <input type="radio" name="propertyOffense" icheck ng-model="rnrAssmt.propertyOffense.offenseDetail" ng-value="'stolenProperty'"> Stolen property
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-3">
+                                                                <div class="form-group">
+                                                                    <input type="radio" name="propertyOffense" icheck ng-model="rnrAssmt.propertyOffense.offenseDetail" ng-value="'otherProperty'"> Other property
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div ng-switch-when="drug">
+                                                    <div class="col-lg-12">
+                                                        <div class="row">
+                                                            <div class="col-lg-3">
+                                                                <div class="form-group">
+                                                                    <input type="radio" name="drugOffense" icheck ng-model="rnrAssmt.drugOffense.offenseDetail" ng-value="'possession'"> Possession
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-3">
+                                                                <div class="form-group">
+                                                                    <input type="radio" name="drugOffense" icheck ng-model="rnrAssmt.drugOffense.offenseDetail" ng-value="'trafficking'"> Trafficking
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-3">
+                                                                <div class="form-group">
+                                                                    <input type="radio" name="drugOffense" icheck ng-model="rnrAssmt.drugOffense.offenseDetail" ng-value="'drugUnspecified'"> Other/unspecified
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div ng-switch-when="publicOrder">
+                                                    <div class="col-lg-12">
+                                                        <div class="row">
+                                                            <div class="col-lg-3">
+                                                                <div class="form-group">
+                                                                    <input type="radio" name="publicOffense" icheck ng-model="rnrAssmt.publicOffense.offenseDetail" ng-value="'weapons'"> Weapons
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-3">
+                                                                <div class="form-group">
+                                                                    <input type="radio" name="publicOffense" icheck ng-model="rnrAssmt.publicOffense.offenseDetail" ng-value="'drivingInfluence'"> Driving under the influence
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-3">
+                                                                <div class="form-group">
+                                                                    <input type="radio" name="publicOffense" icheck ng-model="rnrAssmt.publicOffense.offenseDetail" ng-value="'otherPublic'"> Other public-order
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="form-group">
+                                                        <label>9.	Number of prior arrests*</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="priorArrests" icheck ng-model="rnrAssmt.priorArrests" ng-value="'one'" ng-required="true"> 1
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="priorArrests" icheck ng-model="rnrAssmt.priorArrests" ng-value="'two'" ng-required="true"> 2
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="priorArrests" icheck ng-model="rnrAssmt.priorArrests" ng-value="'three'" ng-required="true"> 3
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="priorArrests" icheck ng-model="rnrAssmt.priorArrests" ng-value="'four'" ng-required="true"> 4
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="priorArrests" icheck ng-model="rnrAssmt.priorArrests" ng-value="'five'" ng-required="true"> 5
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="priorArrests" icheck ng-model="rnrAssmt.priorArrests" ng-value="'six'" ng-required="true"> 6
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="priorArrests" icheck ng-model="rnrAssmt.priorArrests" ng-value="'ten'" ng-required="true"> Between 7 and 10
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="priorArrests" icheck ng-model="rnrAssmt.priorArrests" ng-value="'fifteen'" ng-required="true"> Between 11 and 15
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="priorArrests" icheck ng-model="rnrAssmt.priorArrests" ng-value="'sixteen'" ng-required="true"> 16 or more
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="priorArrests" icheck ng-model="rnrAssmt.priorArrests" ng-value="'none'" ng-required="true"> None
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12">
+                                                    <div class="form-group" show-errors>
+                                                        <input type="hidden" name="priorArrests">
+                                                        <p class="help-block" ng-if="prcntRnrAnalysisForm.priorArrests.$error.required">Prior arrest is required</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row" ng-if="(!prcntInfoForRnr.priorArrstsCount) || (rnrAssmt.priorArrests == 'none')">
+                                                <div class="col-lg-12 col-md-12">
+                                                    <div class="alert-message alert-message-notice">
+                                                        <p class="text-danger">*This analysis can only be run for individuals
+                                                            with prior criminal justice history. If the individual does have
+                                                            prior criminal justice history, please update their record in the
+                                                            Criminal Justice History submodule to be able to run the
+                                                            analysis.</p>                                                                                    
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div ng-if="prcntInfoForRnr.priorArrstsCount">
+                                                <div class="row" ng-if="((participantInfoCopy.priorArrests) && (participantInfoCopy.priorArrests != rnrAssmt.priorArrests) && (rnrAssmt.priorArrests != 'none'))">
+                                                    <div class="col-lg-12 col-md-12">
+                                                        <p class="text-danger">*This information does not match what is in the existing record for this client. Please verify this information as correct or update the client's data file.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                        </div>
+                                        <div ng-if="rnrAssmt.setting == 'federalFacility'">
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="form-group">
+                                                        <label>2.	How would you like to define recidivism for this individual?*</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group" show-errors>
+                                                <div class="row">
+                                                    <div class="col-lg-3">
+                                                        <input type="radio" name="type" icheck ng-model="rnrAssmt.type" ng-value="'Rearrest_1'" ng-required="true"> 1-year rearrest
+                                                    </div>
+                                                    <div class="col-lg-3">
+                                                        <input type="radio" name="type" icheck ng-model="rnrAssmt.type" ng-value="'Rearrest_3'" ng-required="true"> 3-year rearrest
+                                                    </div>
+                                                    <div class="col-lg-3">
+
+                                                        <input type="radio" name="type" icheck ng-model="rnrAssmt.type" ng-value="'Rearrest_5'" ng-required="true"> 5-year rearrest
+                                                    </div>
+                                                    <div class="col-lg-3">
+
+                                                        <input type="radio" name="type" icheck ng-model="rnrAssmt.type" ng-value="'Rearrest_8'" ng-required="true"> 8-year rearrest
+                                                    </div>
+                                                </div>
+                                                <div class="row m-t-sm">
+                                                    <div class="col-lg-3">
+                                                        <input type="radio" name="type" icheck ng-model="rnrAssmt.type" ng-value="'Reconviction_1'" ng-required="true"> 1-year reconviction
+                                                    </div>
+                                                    <div class="col-lg-3">
+                                                        <input type="radio" name="type" icheck ng-model="rnrAssmt.type" ng-value="'Reconviction_3'" ng-required="true"> 3-year reconviction
+                                                    </div>
+                                                    <div class="col-lg-3">
+                                                        <input type="radio" name="type" icheck ng-model="rnrAssmt.type" ng-value="'Reconviction_5'" ng-required="true"> 5-year reconviction
+                                                    </div>
+                                                    <div class="col-lg-3">
+                                                        <input type="radio" name="type" icheck ng-model="rnrAssmt.type" ng-value="'Reconviction_8'" ng-required="true"> 8-year reconviction
+                                                    </div>
+                                                </div>
+                                                <div class="row m-t-sm">
+                                                    <div class="col-lg-3">
+                                                        <input type="radio" name="type" icheck ng-model="rnrAssmt.type" ng-value="'Reincarceration_1'" ng-required="true"> 1-year reincarceration
+                                                    </div>
+                                                    <div class="col-lg-3">
+                                                        <input type="radio" name="type" icheck ng-model="rnrAssmt.type" ng-value="'Reincarceration_3'" ng-required="true"> 3-year reincarceration
+                                                    </div>
+                                                    <div class="col-lg-3">
+                                                        <input type="radio" name="type" icheck ng-model="rnrAssmt.type" ng-value="'Reincarceration_5'" ng-required="true"> 5-year reincarceration
+                                                    </div>
+                                                    <div class="col-lg-3">
+                                                        <input type="radio" name="type" icheck ng-model="rnrAssmt.type" ng-value="'Reincarceration_8'" ng-required="true"> 8-year reincarceration
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12">
+                                                    <p class="help-block" ng-if="prcntRnrAnalysisForm.type.$error.required">Recidivism definition required</p>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="form-group">
+                                                        <label>3.	Date of Birth</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-4">
+                                                    <div class="form-group">
+                                                        <input type="text" class="form-control" reentrycurrentdatepicker name="dob" icheck ng-model="rnrAssmt.dob">
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-12 col-md-12" ng-if="((participantInfoCopy.birthdate) && (participantInfoCopy.birthdate != rnrAssmt.dob))">
+                                                    <p class="text-danger">*This information does not match what is in the existing record for this client. Please verify this information as correct or update the client's data file.</p>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="form-group">
+                                                        <label>4.	Gender</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-4">
+                                                    <div class="form-group">
+                                                        <select name="gender" ng-model="rnrAssmt.gender" class="form-control" ng-options="gen.genderDesc as gen.genderDesc for gen in genders">
+                                                            <option value="" ng-selected="true">-- Select --</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-12 col-md-12" ng-if="((participantInfoCopy.gender) && (participantInfoCopy.gender != rnrAssmt.gender))">
+                                                    <p class="text-danger">*This information does not match what is in the existing record for this client. Please verify this information as correct or update the client's data file.</p>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="form-group">
+                                                        <label>5.	Race/Ethnicity</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-4">
+                                                    <div class="form-group">
+                                                        <select id="raceF" name="race" ng-model="rnrAssmt.race" class="form-control">
+                                                            <option value="">-- Select --</option>
+                                                            <option value="Black">Black</option>
+                                                            <option value="White">White</option>
+                                                            <option value="Hispanic">Hispanic</option>
+                                                            <option value="Other">Other</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-12 col-md-12" ng-if="((participantInfoCopy.race) && (participantInfoCopy.race != rnrAssmt.race))">
+                                                    <p class="text-danger">*This information does not match what is in the existing record for this client. Please verify this information as correct or update the client's data file.</p>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="form-group">
+                                                        <label>6. Does the individual being assessed fall into any special population?</label> (Check all that apply)
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="checkbox" name="specialPopulationF" icheck ng-model="splPop['DUI Offender']" ng-change="toggleSplPopulation('rnrAnalysis', 'DUI Offender')"> DUI Offender
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="checkbox" name="specialPopulationF" icheck ng-model="splPop['Domestic Violence Offender']" ng-change="toggleSplPopulation('rnrAnalysis', 'Domestic Violence Offender')"> Domestic Violence Offender
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="checkbox" name="specialPopulationF" icheck ng-model="splPop['Drug Offender']" ng-change="toggleSplPopulation('rnrAnalysis', 'Drug Offender')"> Drug Offender
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="checkbox" name="specialPopulationF" icheck ng-model="splPop['General Offender']" ng-change="toggleSplPopulation('rnrAnalysis', 'General Offender')"> General Offender
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="checkbox" name="specialPopulationF" icheck ng-model="splPop['Habitual Offender']" ng-change="toggleSplPopulation('rnrAnalysis', 'Habitual Offender')"> Habitual Offender
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="checkbox" name="specialPopulationF" icheck ng-model="splPop['Sex Offender']" ng-change="toggleSplPopulation('rnrAnalysis', 'Sex Offender')"> Sex Offender
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="checkbox" name="specialPopulationF" icheck ng-model="splPop['Violent Offender']" ng-change="toggleSplPopulation('rnrAnalysis', 'Violent Offender')"> Violent Offender
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="checkbox" name="specialPopulationF" icheck ng-model="splPop['Youthful Offender']" ng-change="toggleSplPopulation('rnrAnalysis', 'Youthful Offender')"> Youthful Offender
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="checkbox" name="specialPopulationF" icheck ng-model="splPop['Other']" ng-change="toggleSplPopulation('rnrAnalysis', 'Other')"> Other
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="form-group">
+                                                        <label>7.   Federal offense</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="offense" icheck ng-model="rnrAssmt.offense" ng-value="'firearms'"> Firearms
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="offense" icheck ng-model="rnrAssmt.offense" ng-value="'robbery'"> Robbery
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="offense" icheck ng-model="rnrAssmt.offense" ng-value="'immigration'"> Immigration
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="offense" icheck ng-model="rnrAssmt.offense" ng-value="'drug'"> Drug Trafficking
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="offense" icheck ng-model="rnrAssmt.offense" ng-value="'larceny'"> Larceny
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="offense" icheck ng-model="rnrAssmt.offense" ng-value="'fraud'"> Fraud
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="offense" icheck ng-model="rnrAssmt.offense" ng-value="'otherOffense'"> Other
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="form-group">
+                                                        <label>8.   Criminal History Points</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="CHPoints" icheck ng-model="rnrAssmt.CHPoints" ng-value="'zero'"> 0
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="CHPoints" icheck ng-model="rnrAssmt.CHPoints" ng-value="'one'"> 1
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="CHPoints" icheck ng-model="rnrAssmt.CHPoints" ng-value="'two'"> 2
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="CHPoints" icheck ng-model="rnrAssmt.CHPoints" ng-value="'three'"> 3
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="CHPoints" icheck ng-model="rnrAssmt.CHPoints" ng-value="'four'"> 4
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="CHPoints" icheck ng-model="rnrAssmt.CHPoints" ng-value="'five'"> 5
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="CHPoints" icheck ng-model="rnrAssmt.CHPoints" ng-value="'six'"> 6
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="CHPoints" icheck ng-model="rnrAssmt.CHPoints" ng-value="'seven'"> 7
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="CHPoints" icheck ng-model="rnrAssmt.CHPoints" ng-value="'eight'"> 8
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="CHPoints" icheck ng-model="rnrAssmt.CHPoints" ng-value="'nine'"> 9
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="CHPoints" icheck ng-model="rnrAssmt.CHPoints" ng-value="'ten'"> 10
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="CHPoints" icheck ng-model="rnrAssmt.CHPoints" ng-value="'aboveTen'"> More than 10
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="form-group">
+                                                        <label>9.   Criminal History Category</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="CHCategory" icheck ng-model="rnrAssmt.CHCategory" ng-value="'one'"> I
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="CHCategory" icheck ng-model="rnrAssmt.CHCategory" ng-value="'two'"> II
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="CHCategory" icheck ng-model="rnrAssmt.CHCategory" ng-value="'three'"> III
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="CHCategory" icheck ng-model="rnrAssmt.CHCategory" ng-value="'four'"> IV
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="CHCategory" icheck ng-model="rnrAssmt.CHCategory" ng-value="'five'"> V
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="CHCategory" icheck ng-model="rnrAssmt.CHCategory" ng-value="'six'"> VI
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="form-group">
+                                                        <label>10.	Sentence Type</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="sentenceType" icheck ng-model="rnrAssmt.sentenceType" ng-value="'imprisonment'" ng-change="resetfederalFacilitySntnceType()"> Imprisonment
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <div class="form-group">
+                                                        <input type="radio" name="sentenceType" icheck ng-model="rnrAssmt.sentenceType" ng-value="'probation'" ng-change="resetfederalFacilitySntnceType()"> Probation
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                            <div ng-switch="rnrAssmt.sentenceType">
+                                                <div ng-switch-when="imprisonment">
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <div class="form-group">
+                                                                <label>11.  Length of Federal Sentence imposed</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-lg-3">
+                                                            <div class="form-group">
+                                                                <input type="radio" name="sentenceLength" icheck ng-model="rnrAssmt.sentenceLength" ng-value="'sixMonths'"> Up to 6 months
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3">
+                                                            <div class="form-group">
+                                                                <input type="radio" name="sentenceLength" icheck ng-model="rnrAssmt.sentenceLength" ng-value="'elevenMonths'"> 6-11 months
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3">
+                                                            <div class="form-group">
+                                                                <input type="radio" name="sentenceLength" icheck ng-model="rnrAssmt.sentenceLength" ng-value="'oneYear'"> 1 year
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3">
+                                                            <div class="form-group">
+                                                                <input type="radio" name="sentenceLength" icheck ng-model="rnrAssmt.sentenceLength" ng-value="'fourYear'"> 2-4 years
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-lg-3">
+                                                            <div class="form-group">
+                                                                <input type="radio" name="sentenceLength" icheck ng-model="rnrAssmt.sentenceLength" ng-value="'nineYear'"> 5-9 years
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3">
+                                                            <div class="form-group">
+                                                                <input type="radio" name="sentenceLength" icheck ng-model="rnrAssmt.sentenceLength" ng-value="'tenYear'"> 10 years or more
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <hr />
+                                                </div>
+                                                <div ng-switch-when="probation">
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <div class="form-group">
+                                                                <label>11.  Length of federal supervised release</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-lg-3">
+                                                            <div class="form-group">
+                                                                <input type="radio" name="supervisedRelease" icheck ng-model="rnrAssmt.supervisedRelease" ng-value="'zero'"> No supervised release
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3">
+                                                            <div class="form-group">
+                                                                <input type="radio" name="supervisedRelease" icheck ng-model="rnrAssmt.supervisedRelease" ng-value="'one'"> Less than 2 years
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3">
+                                                            <div class="form-group">
+                                                                <input type="radio" name="supervisedRelease" icheck ng-model="rnrAssmt.supervisedRelease" ng-value="'two'"> 2 years
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3">
+                                                            <div class="form-group">
+                                                                <input type="radio" name="supervisedRelease" icheck ng-model="rnrAssmt.supervisedRelease" ng-value="'three'"> 3 years
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-lg-3">
+                                                            <div class="form-group">
+                                                                <input type="radio" name="supervisedRelease" icheck ng-model="rnrAssmt.supervisedRelease" ng-value="'four'"> 4 years
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3">
+                                                            <div class="form-group">
+                                                                <input type="radio" name="supervisedRelease" icheck ng-model="rnrAssmt.supervisedRelease" ng-value="'nine'"> 5-9 years
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3">
+                                                            <div class="form-group">
+                                                                <input type="radio" name="supervisedRelease" icheck ng-model="rnrAssmt.supervisedRelease" ng-value="'ten'"> 10 or more years
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <hr />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="pull-right">
+                                                    <button type="button" class="btn btn-primary" ng-click="nextRnrAnalysis(prcntRnrAnalysisForm)" access="rnrtools.write">Next</button>
+                                                    <a ui-sref="assessments.rnr_toolkit" class="btn btn-warning">Cancel</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    <!--</div>-->
+                                </div>
+                                <div ng-switch-when="rnranalysisStepTwo" ng-init="getAssessmentDates('rnrAnalysis')">
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <div class="form-group">
+                                                <div class="alert-message alert-message-notice">
+                                                    <p>
+                                                        Please select the completed assessments to be included in the analysis.
+                                                        <br />
+                                                        <br />
+                                                        <i>*In order to generate a holistic needs breakdown for this client, all assessments (minus the Client Self-Assessment) must be completed
+                                                            in order to run the analysis.*</i>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-3">
+                                            <div class="form-group">
+                                                <label>Mental Health *</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="form-group" show-errors>
+                                                <select name="mentalHealth" class="form-control" ng-model="rnrAssmt.need.mentalHealth" ng-options="dates.date for dates in mentalHealthDates"
+                                                        ng-required="true"></select>
+                                                <p class="help-block" ng-if="prcntRnrAnalysisForm.mentalHealth.$error.required">Mental Health is required</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-3">
+                                            <div class="form-group">
+                                                <label>Social and Familial Influences *</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="form-group" show-errors>
+                                                <select name="socialAndFamilialInf" class="form-control" ng-model="rnrAssmt.need.socialAndFamilialInf" ng-options="dates.date for dates in socialAndFamilialInfDates"
+                                                        ng-required="true"></select>
+                                                <p class="help-block" ng-if="prcntRnrAnalysisForm.socialAndFamilialInf.$error.required">Social and Familial Influences is required</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-3">
+                                            <div class="form-group">
+                                                <label>Substance Use *</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="form-group" show-errors>
+                                                <select name="substanceUse" class="form-control" ng-model="rnrAssmt.need.substanceUse" ng-options="dates.date for dates in substanceUseDates"
+                                                        ng-required="true"></select>
+                                                <p class="help-block" ng-if="prcntRnrAnalysisForm.substanceUse.$error.required">Substance Use is required</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-3">
+                                            <div class="form-group">
+                                                <label>Direct Trauma Assessment *</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="form-group" show-errors>
+                                                <select name="directTraumaAssmnt" class="form-control" ng-model="rnrAssmt.need.directTraumaAssmnt" ng-options="dates.date for dates in directTraumaAssmntDates"
+                                                        ng-required="true"></select>
+                                                <p class="help-block" ng-if="prcntRnrAnalysisForm.directTraumaAssmnt.$error.required">Direct Trauma Assessment is required</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-3">
+                                            <div class="form-group">
+                                                <label>Life Stabilizers *</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="form-group" show-errors>
+                                                <select name="lifeStabilizer" class="form-control" ng-model="rnrAssmt.need.lifeStabilizer" ng-options="dates.date for dates in lifeStabilizerDates"
+                                                        ng-required="true"></select>
+                                                <p class="help-block" ng-if="prcntRnrAnalysisForm.lifeStabilizer.$error.required">Life Stabilizers is required</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-3">
+                                            <div class="form-group">
+                                                <label>Cognitive and Behavioral Thinking *</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="form-group" show-errors>
+                                                <select name="cognitiveAndBeh" class="form-control" ng-model="rnrAssmt.need.cognitiveAndBeh" ng-options="dates.date for dates in cognitiveAndBehDates"
+                                                        ng-required="true"></select>
+                                                <p class="help-block" ng-if="prcntRnrAnalysisForm.cognitiveAndBeh.$error.required">Cognitive and Behavioral Thinking is required</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-3">
+                                            <div class="form-group">
+                                                <label>Client Self Assessment</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="form-group">
+                                                <select name="selfAssessment" class="form-control" ng-model="rnrAssmt.need.selfAssessment" ng-options="dates.date for dates in selfAssessmentDates"></select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!--For VFFI Client Only-->
+                                    <div access="fmhprepostAssessment"><!--access/ ng-if condition-->
+                                        <div class="row">
+                                            <div class="col-lg-3">
+                                                <div class="form-group">
+                                                    <label>VFFI Assessment</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <div class="form-group">
+                                                    <select id="vffiAssessment" name="vffiAssessmentType" ng-model="rnrAssmt.need.vffiAssessmentType" class="form-control" ng-change="getVFFIAssessmentDates('rnrAnalysis',rnrAssmt.need.vffiAssessmentType)">
+                                                        <option value="">-- Select --</option>
+                                                        <option value="fatherhoodPreAssessment">Fatherhood Pre-Assessment</option>
+                                                        <option value="fatherhoodPostAssessment">Fatherhood Post-Assessment</option>
+                                                        <option value="motherhoodPreAssessment">Motherhood Pre-Assessment</option>
+                                                        <option value="motherhoodPostAssessment">Motherhood Post-Assessment</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <div class="form-group">
+                                                    <select name="vffiAssessmentDates" class="form-control" ng-model="rnrAssmt.need.vffiAssessmentDate" ng-options="vffiDate.date for vffiDate in vffiAssessmentDates"></select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="pull-left">
+                                                <button type="button" class="btn btn-default" ng-click="rnrAssmt.rnrAssmtSteps = 'rnrAnalysisStepOne';" access="rnrtools.write">Previous</button>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="pull-right">
+                                                <button type="button" class="btn btn-primary" ng-click="runRnrAnalysis(prcntRnrAnalysisForm)" access="rnrtools.write">Run RNR Analysis</button>
+                                                <a ui-sref="assessments.rnr_toolkit" class="btn btn-warning">Cancel</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,129 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-xs-12 col-sm-4">
+        <h2>Lookup Settings</h2>
+    </div>
+    <div class="col-lg-6 col-xs-12 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Administration</a>
+            </li>
+            <li>
+                <a>Lookup Settings</a>
+            </li>
+            <li class="active">
+                <strong>Race</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<!--<div class="col-lg-6">
+        <div class="title-action">
+        <button class="btn btn-primary" ng-click="raceModal()">Form in simple modal box</button>
+        </div>
+    </div>-->
+</div>
+<div class="wrapper wrapper-content animated fadeInRight" ng-init="getAllRaces()">
+    <div class="row" access="lookup.write">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{{raceedit ? 'Edit Race' : 'Add New Race'}}</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <form id="lookupRaceForm" role="form" name="lookupRaceForm" novalidate>
+                                <div class="row">
+                                    <!--<div class="col-lg-3">
+                                        <div class="form-group" show-errors>
+                                            <label for="racecode" class="sr-only">Race Code</label>
+                                            <input type="text" name="racecode" placeholder="Race Code" id="racecode" ng-model="race.raceCode" class="form-control" ng-required="true">
+                                            &lt;!&ndash;<span class="help-block" ng-if="lookupRaceForm.racecode.$error.required">Race Code is required</span>&ndash;&gt;
+                                        </div>
+                                    </div>-->
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label for="racedesc" class="sr-only">Race Description</label>
+                                            <input type="text" placeholder="Race" id="racedesc" name="racedesc"
+                                                ng-model="race.raceDesc" class="form-control" ng-required="true"
+                                                ng-pattern="regExpLookups" ng-maxlength="75">
+                                            <span class="help-block"
+                                                ng-if="lookupRaceForm.racedesc.$error.required">Race is required</span>
+                                            <span class="help-block" ng-if="lookupRaceForm.racedesc.$error.pattern">Race
+                                                should contain only [a-z,A-Z,0-9,-,&,',/,.]</span>
+                                            <span class="help-block"
+                                                ng-if="lookupRaceForm.racedesc.$error.maxlength">Race should be less
+                                                than 75 characters</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="form-group" access="lookup.write">
+                                            <button class="btn btn-primary" type="submit" ng-if="!raceedit"
+                                                ng-click="addRace(lookupRaceForm)">Add</button>
+                                            <button class="btn btn-success" type="submit" ng-if="raceedit"
+                                                ng-click="updateRace(lookupRaceForm)">Update</button>
+                                            <button class="btn btn-warning" type="button" ng-if="raceedit"
+                                                ng-click="cancelRaceUpdate()">Cancel</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <p class=" text-danger"><i> Editing lookup values will affect existing
+                                                records</i></p>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>All Races</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-12 h-scroll">
+                            <table datatable="ng" dt-options="dtOptionsRrr" dt-column-defs="dtColumnDefs"
+                                class="table table-striped table-bordered" id="race-table">
+                                <thead>
+                                    <tr>
+                                        <!--<th>Race Code</th>-->
+                                        <th>Race</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="race in races">
+                                        <!--<td>{{ race.raceCode }}</td>-->
+                                        <td>{{ race.raceDesc }}</td>
+                                        <td>
+                                            <button type="button" access="lookup.write"
+                                                class="btn btn-warning btn-circle" tooltip-placement="top"
+                                                tooltip="Edit Race" ng-disabled="raceedit"
+                                                onclick="angular.element(this).scope().getRaceByID(this.value)"
+                                                value="{{race._id}}"><i class="glyphicon glyphicon-edit"></i></button>
+                                            <button type="button" access="lookup.write"
+                                                class="btn btn-danger btn-circle" tooltip-placement="top"
+                                                tooltip="Delete Race" ng-disabled="raceedit"
+                                                onclick="angular.element(this).scope().deleteRace(this.value)"
+                                                value="{{race._id}}"><i class="glyphicon glyphicon-remove"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

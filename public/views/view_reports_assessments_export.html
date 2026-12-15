@@ -1,0 +1,76 @@
+<html>
+<head>
+    <script src="js/plugins/JSZipNew/JSZipNew.js"></script>
+</head>
+<body>
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-4">
+        <h2>Munission SSP Reports</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Reports</a>
+            </li>
+            <li>
+                <a>Case Management</a>
+            </li>
+            <li class="active">
+                <strong>View Export Assessment Reports</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox-title">
+                <h5>Export Assessment Reports</h5>
+            </div>
+            <div class="ibox-content">
+                <form name="assessmentExportReportFrm" novalidate>
+                    <div class="row">
+                        <div class="col-lg-2">
+                            <label>Select Clients *</label>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="form-group" show-errors>
+                                <ui-select multiple name="participantID" ng-model="assessmentExport.participantID"
+                                           theme="bootstrap" ng-disabled="disabled" sortable="true"
+                                           close-on-select="false" ui-select-required>
+                                    <ui-select-match placeholder="">{{$item.firstname + ' ' + $item.lastname}}
+                                    </ui-select-match>
+                                    <ui-select-choices
+                                            repeat="user in assessmentAllParticipants | propsFilter: { firstname: $select.search,lastname: $select.search} ">
+                                        <div ng-bind-html="user.firstname+' '+user.lastname | highlight: $select.search"></div>
+                                        <small>
+                                            Date Of Birth: <span
+                                                ng-bind-html="''+user.birthdate | dateFormat | highlight: $select.search"></span>
+                                        </small>
+                                    </ui-select-choices>
+                                </ui-select>
+                                <p class="help-block" ng-if="assessmentExportReportFrm.participantID.$invalid">Clients
+                                    is required</p>
+                            </div>
+                            <p style="color: red">Lists only those clients who have completed atleast one
+                                assessment.</p>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="form-group">
+                                <input type="button" class="btn btn-primary" value="Export"
+                                       ng-click="sendParticipantIDs(assessmentExportReportFrm)">
+                                <input type="button" class="btn btn-warning" value="Reset"
+                                       ng-click="resetExportReport()">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

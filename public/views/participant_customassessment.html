@@ -1,0 +1,373 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-4">
+        <h2>Clients</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Clients</a>
+            </li>
+            <li class="active">
+                <strong>Assessments</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn"  ng-init="getCustAssessments();">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Client Name : {{participantName}}</h5>
+                </div>
+                <form name="partAssessmentsForm" >
+                    <div class="ibox-content wizard">
+                        <div class="wizard">
+                            <div class="content">
+                                <div class="ibox-title">
+                                    <h5>LINC - Assessment</h5>
+                                </div>
+                                <div class="p-lg">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Category of Assessment #1</label>
+                                                <select name="catAssessment1" class="form-control" ng-model="custAssessments.catOfAssessment1" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="ABE ELA">ABE ELA</option>
+                                                    <option value="ABE Math">ABE Math</option>
+                                                    <option value="ESL">ESL</option>
+                                                    <option value="Not assessed">Not assessed</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Date of Pre-Test Score #1</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custAssessments.dateOfPreTestScore1" ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control" name="dateOfPreTestScore1"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partAssessmentsForm.dateOfPreTestScore1.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label> Pre-Test Score #1</label>
+                                                <input  name="preTestScore1"  type="text" class="form-control" ng-model="custAssessments.preTestScore1" ng-disabled="viewparticipant" ng-pattern="regexpCost" ng-maxlength="5">
+                                                <p class="help-block" ng-if="partAssessmentsForm.preTestScore1.$error.pattern">Pre Test Score should contain Numbers only</p>
+                                                <p class="help-block" ng-if="partAssessmentsForm.preTestScore1.$error.maxlength">Pre Test Score maximum allow 5 digits only</p>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Educational Functioning Level Pre-Test #1</label>
+                                                <select name="eductionalPreTest1" class="form-control"  ng-model="custAssessments.eductionalPreTest1" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="Not Assessed">Not Assessed</option>
+                                                    <option value="Beginning ABE Literacy">Beginning ABE Literacy</option>
+                                                    <option value="Beginning Basic Education">Beginning Basic Education</option>
+                                                    <option value="Low Intermediate Basic Education">Low Intermediate Basic Education</option>
+                                                    <option value="High Intermediate Basic Education">High Intermediate Basic Education</option>
+                                                    <option value="Low Adult Secondary Education">Low Adult Secondary Education</option>
+                                                    <option value="High Adult Secondary Education">High Adult Secondary Education</option>
+                                                    <option value="Beginning ESL Literacy">Beginning ESL Literacy</option>
+                                                    <option value="Low Beginning ESL">Low Beginning ESL</option>
+                                                    <option value="High Beginning ESL">High Beginning ESL</option>
+                                                    <option value="Low Intermediate ESL">Low Intermediate ESL</option>
+                                                    <option value="High Intermediate ESL">High Intermediate ESL</option>
+                                                    <option value="Advanced ESL">Advanced ESL</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Date of Most Recent Post-Test Score #1 </label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custAssessments.dateOfPostTestScore1" ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control" name="dateOfPostTestScore1"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate>
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partAssessmentsForm.dateOfPostTestScore1.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Post-Test Score #1</label>
+                                                <input  name="postTestScore1"  type="text" class="form-control" ng-model="custAssessments.postTestScore1" ng-disabled="viewparticipant" ng-pattern="regexpCost">
+                                                <p class="help-block" ng-if="partAssessmentsForm.postTestScore1.$error.pattern">Post-Test Score should contain Numbers only</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Educational Functioning Level Post-Test #1 </label>
+                                                <select name="eductionalPostTest1" class="form-control"  ng-model="custAssessments.eductionalPostTest1" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="Not Assessed">Not Assessed</option>
+                                                    <option value="ABE Level 1">ABE Level 1</option>
+                                                    <option value="ABE Level 2">ABE Level 2</option>
+                                                    <option value="ABE Level 3">ABE Level 3</option>
+                                                    <option value="ABE Level 4">ABE Level 4</option>
+                                                    <option value="ABE Level 5">ABE Level 5</option>
+                                                    <option value="ABE Level 6">ABE Level 6</option>
+                                                    <option value="ESL Level 1">ESL Level 1</option>
+                                                    <option value="ESL Level 2">ESL Level 2</option>
+                                                    <option value="ESL Level 3">ESL Level 3</option>
+                                                    <option value="ESL Level 4">ESL Level 4</option>
+                                                    <option value="ESL Level 5">ESL Level 5</option>
+                                                    <option value="ESL Level 6">ESL Level 6</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <hr/>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Category of Assessment #2</label>
+                                                <select name="catOfAssessment2" class="form-control"ng-model="custAssessments.catOfAssessment2" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="ABE ELA">ABE ELA</option>
+                                                    <option value="ABE Math">ABE Math</option>
+                                                    <option value="ESL">ESL</option>
+                                                    <option value="Not assessed">Not assessed</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Date of Pre-Test Score #2</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custAssessments.dateOfPreTestScore2" ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control" name="dateOfPreTestScore2"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partAssessmentsForm.dateOfPreTestScore2.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label> Pre-Test Score #2</label>
+                                                <input  name="preTestScore2"  type="text" class="form-control" ng-model="custAssessments.preTestScore2" ng-maxlength="5" ng-disabled="viewparticipant" ng-pattern="regexpCost">
+                                                <p class="help-block" ng-if="partAssessmentsForm.preTestScore2.$error.pattern">Pre-Test Score #2 should contain Numbers only</p>
+                                                <p class="help-block" ng-if="partAssessmentsForm.preTestScore2.$error.maxlength">Pre Test Score maximum allow 5 digits only</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Educational Functioning Level Pre-Test #2</label>
+                                                <select name="educationalpreTest2" class="form-control" ng-model="custAssessments.eductionalPreTest2" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="Not Assessed">Not Assessed</option>
+                                                    <option value="Beginning ABE Literacy">Beginning ABE Literacy</option>
+                                                    <option value="Beginning Basic Education">Beginning Basic Education</option>
+                                                    <option value="Low Intermediate Basic Education">Low Intermediate Basic Education</option>
+                                                    <option value="High Intermediate Basic Education">High Intermediate Basic Education</option>
+                                                    <option value="Low Adult Secondary Education">Low Adult Secondary Education</option>
+                                                    <option value="High Adult Secondary Education">High Adult Secondary Education</option>
+                                                    <option value="Beginning ESL Literacy">Beginning ESL Literacy</option>
+                                                    <option value="Low Beginning ESL">Low Beginning ESL</option>
+                                                    <option value="High Beginning ESL">High Beginning ESL</option>
+                                                    <option value="Low Intermediate ESL">Low Intermediate ESL</option>
+                                                    <option value="High Intermediate ESL">High Intermediate ESL</option>
+                                                    <option value="Advanced ESL">Advanced ESL</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Date of Most Recent Post-Test Score #2 </label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custAssessments.dateOfPostTestScore2" ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control" name="dateOfPostTestScore2"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate>
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partAssessmentsForm.dateOfPostTestScore2.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Post-Test Score #2</label>
+                                                <input  name="postTestScore2"  type="text" class="form-control"  ng-model="custAssessments.postTestScore2" ng-disabled="viewparticipant" ng-pattern="regexpCost">
+                                                <p class="help-block" ng-if="partAssessmentsForm.postTestScore2.$error.pattern">Post-Test Score #2 should contain Numbers only</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Educational Functioning Level Post-Test #2 </label>
+                                                <select name="eductionalPostTest2" class="form-control" ng-model="custAssessments.eductionalPostTest2" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="Not Assessed">Not Assessed</option>
+                                                    <option value="ABE Level 1">ABE Level 1</option>
+                                                    <option value="ABE Level 2">ABE Level 2</option>
+                                                    <option value="ABE Level 3">ABE Level 3</option>
+                                                    <option value="ABE Level 4">ABE Level 4</option>
+                                                    <option value="ABE Level 5">ABE Level 5</option>
+                                                    <option value="ABE Level 6">ABE Level 6</option>
+                                                    <option value="ESL Level 1">ESL Level 1</option>
+                                                    <option value="ESL Level 2">ESL Level 2</option>
+                                                    <option value="ESL Level 3">ESL Level 3</option>
+                                                    <option value="ESL Level 4">ESL Level 4</option>
+                                                    <option value="ESL Level 5">ESL Level 5</option>
+                                                    <option value="ESL Level 6">ESL Level 6</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <hr/>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Category of Assessment #3</label>
+                                                <select name="catAssessment3" class="form-control"  ng-model="custAssessments.catOfAssessment3" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="ABE ELA">ABE ELA</option>
+                                                    <option value="ABE Math">ABE Math</option>
+                                                    <option value="ESL">ESL</option>
+                                                    <option value="Not assessed">Not assessed</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Date of Pre-Test Score #3</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custAssessments.dateOfPreTestScore3" ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control" name="dateOfPreTestScore3"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate >
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partAssessmentsForm.dateOfPreTestScore3.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label> Pre-Test Score #3</label>
+                                                <input  name="preTestScore3"  type="text" class="form-control"  ng-maxlength="5" ng-model="custAssessments.preTestScore3" ng-pattern="regexpCost" ng-disabled="viewparticipant">
+                                                <p class="help-block" ng-if="partAssessmentsForm.preTestScore3.$error.pattern">Pre-Test Score #3 should contain Numbers only</p>
+                                                <p class="help-block" ng-if="partAssessmentsForm.preTestScore3.$error.maxlength">Pre Test Score maximum allow 5 digits only</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Educational Functioning Level Pre-Test #3</label>
+                                                <select name="eductionalPreTest3" class="form-control" ng-model="custAssessments.eductionalPreTest3" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="Not Assessed">Not Assessed</option>
+                                                    <option value="Beginning ABE Literacy">Beginning ABE Literacy</option>
+                                                    <option value="Beginning Basic Education">Beginning Basic Education</option>
+                                                    <option value="Low Intermediate Basic Education">Low Intermediate Basic Education</option>
+                                                    <option value="High Intermediate Basic Education">High Intermediate Basic Education</option>
+                                                    <option value="Low Adult Secondary Education">Low Adult Secondary Education</option>
+                                                    <option value="High Adult Secondary Education">High Adult Secondary Education</option>
+                                                    <option value="Beginning ESL Literacy">Beginning ESL Literacy</option>
+                                                    <option value="Low Beginning ESL">Low Beginning ESL</option>
+                                                    <option value="High Beginning ESL">High Beginning ESL</option>
+                                                    <option value="Low Intermediate ESL">Low Intermediate ESL</option>
+                                                    <option value="High Intermediate ESL">High Intermediate ESL</option>
+                                                    <option value="Advanced ESL">Advanced ESL</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Date of Most Recent Post-Test Score #3 </label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custAssessments.dateOfPostTestScore3" ng-disabled="viewparticipant"
+                                                           reentrydatepicker class="form-control" name="dateOfPostTestScore3"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate>
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partAssessmentsForm.dateOfPostTestScore3.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Post-Test Score #3</label>
+                                                <input  name="postTestScore3"  type="text" class="form-control" ng-model="custAssessments.postTestScore3" ng-disabled="viewparticipant" ng-pattern="regexpCost">
+                                                <p class="help-block" ng-if="partAssessmentsForm.postTestScore3.$error.pattern">Post-Test Score #3 should contain Numbers only</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Educational Functioning Level Post-Test #3 </label>
+                                                <select name="eductionalPostTest3" class="form-control" ng-model="custAssessments.eductionalPostTest3" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="Not Assessed">Not Assessed</option>
+                                                    <option value="ABE Level 1">ABE Level 1</option>
+                                                    <option value="ABE Level 2">ABE Level 2</option>
+                                                    <option value="ABE Level 3">ABE Level 3</option>
+                                                    <option value="ABE Level 4">ABE Level 4</option>
+                                                    <option value="ABE Level 5">ABE Level 5</option>
+                                                    <option value="ABE Level 6">ABE Level 6</option>
+                                                    <option value="ESL Level 1">ESL Level 1</option>
+                                                    <option value="ESL Level 2">ESL Level 2</option>
+                                                    <option value="ESL Level 3">ESL Level 3</option>
+                                                    <option value="ESL Level 4">ESL Level 4</option>
+                                                    <option value="ESL Level 5">ESL Level 5</option>
+                                                    <option value="ESL Level 6">ESL Level 6</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row"   style="padding-left: 16px">
+                                        <button type="button"  ng-click="addCustAssessment(partAssessmentsForm)" class="btn btn-primary" ng-show="addCustomPage" ng-disabled="viewparticipant" access="part_assessments.write">Save</button>
+                                        <button type="button"  ng-click="addCustAssessment(partAssessmentsForm)" class="btn btn-primary" ng-show="editCustomPage" access="part_assessments.write">Update</button>
+                                    </div>
+                                    <div class="row">
+                                        <div class="pull-right">
+                                            <a ng-click="savePage(['followup.read','followup.write','outcome_exit.read','outcome_exit.write','emp_edu_credentials.read','emp_edu_credentials.write','training_services.read','training_services.write','core_services.write','core_services.read','WIOA_criminal_justice.read','WIOA_criminal_justice.write','emp_edu_public_assistance.read','emp_edu_public_assistance.write','new_participant.write','new_participant.read','core_services.write','core_services.read','prerelease_contact.write','prerelease_contact.read','medical_mental_health.write','medical_mental_health.read','employment.write','employment.read','education.write','education.read','residential_info.write','residential_info.read'],partAssessmentsForm,'custAssessment')" class="btn btn-outline btn-primary">Back</a>
+                                            <a ng-click="savePage(['part_cbi_program.read','part_cbi_program.write', 'notes.write','notes.read'],partAssessmentsForm,'custAssessment')" class="btn btn-outline btn-primary">Next</a>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                </form>
+            </div>
+            </div>
+        </div>
+    </div>
+

@@ -1,0 +1,23 @@
+<fieldset ng-form name="signup_form1" novalidate>
+<h2 align="center">Company Details</h2>
+<div class="middle-box text-center loginscreen   animated fadeInDown">
+   <div class="row">
+       <div class="col-lg-12">
+            <div class="form-group" show-errors>
+                <input type="text" ng-model="user.companyName" name="companyName" class="form-control" placeholder="Company Name" ng-required="true">
+                <p class="help-block" ng-if="signup_form1.companyName.$error.required">Company Name Required</p>
+            </div>
+            <div class="form-group" show-errors>
+                <input type="email" ng-model="user.email" name="email" class="form-control" placeholder="Company Email" ng-required="true">
+                <p class="help-block" ng-if="signup_form1.email.$error.required || signup_form1.email.$error.email">Valid Email Address Required</p>
+            </div>
+            <!-- button type="submit" class="btn btn-primary block full-width m-b">Register</button -->
+            <!--<a class="btn btn-primary block full-width m-b" ui-sref="step_four">Next</a>-->
+            <!--<a class="btn btn-primary block full-width m-b" ng-click="signupStep1(signup_form1)">Next</a>-->
+           <button type="button" class="btn btn-primary block full-width m-b" ng-click="signupStep1(signup_form1)" >Next</button>
+           <!--<button class="btn btn-primary" ng-click="addParticipantStep1(participantStep1Form)" >Next</button>-->
+       </div>
+   </div>
+</div>
+<hr>
+</fieldset>

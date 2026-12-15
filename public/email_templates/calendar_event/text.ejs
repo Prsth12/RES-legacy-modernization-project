@@ -1,0 +1,12 @@
+Hi <%=name%>,
+
+You have been invited for an event : <%=content.title%>
+
+<%if(content.start == content.end){%>
+    When : Occurs <%=content.start%>
+<%} else {%>
+    When : Occurs <%=content.start%> to <%=content.end%>.
+<%}%>
+    Time : <%=content.startTime%>  to <%=content.endTime%>.
+
+Note : <%=content.notes%>

@@ -1,0 +1,119 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-3 col-xs-12 col-sm-2">
+        <h2>Release Features</h2>
+    </div>
+    <div class="col-lg-9 col-xs-12 col-sm-10">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Release Features</a>
+            </li>
+            <li class="active">
+                <strong>Add Feature</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content" ng-init="getAllReleaseFeatures()">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{{releasenotesstatus ? 'Edit New Feature' : 'Add New Feature'}}</h5>
+                </div>
+                <div class="ibox-content">
+                    <form role="form" name="addfeatureForm" class="p-sm ng-pristine ng-invalid ng-invalid-required ng-submitted" confirm-on-exit novalidate>
+                        <div class="row">
+                            <div class="col-lg-5">
+                                <div class="form-group" show-errors>
+                                    <label>Release Name *</label>
+                                    <input type="text" name="releaseName" class="form-control" ng-required="true" ng-model="releasenotes.name" />
+                                    <p class="help-block" ng-if="addfeatureForm.releaseName.$error.required">Release name is required</p>
+                                </div>
+                            </div>
+                            <div class="col-md-5">
+                                <div class="form-group">
+                                    <label>Release Description</label>
+                                    <textarea name="releaseDescription" class="form-control" ng-model="releasenotes.noteDescription"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <label>Add New Feature Information *</label>
+                        <div class="ib-contents">
+                            <div ng-repeat="note in notes">
+                                <div ng-form="noteform">
+                                    <div class="row">
+                                        <div class="col-lg-5">
+                                            <div class="form-group" show-errors>
+                                                <!--<label>Feature Name</label>-->
+                                                <input type="text" name="featureName" placeholder="Feature Name" class="form-control" ng-required="true" ng-model="note.moduleName" />
+                                                <p class="help-block" ng-if="noteform.featureName.$error.required">Feature name is required</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-5">
+                                            <div class="form-group">
+                                                <!--<label>Feature Description</label>-->
+                                                <textarea name="featureDescription" placeholder="Feature Description" class="form-control" ng-model="note.description"></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="btns-multiple">
+                                            <button class="btn btn-primary glyphicon glyphicon-plus btn-sm" tooltip="Add New Feature" ng-show="$last" type="button" ng-click="insertFeature(noteform)"></button>
+                                            <button class="btn btn-danger glyphicon glyphicon-minus btn-sm" tooltip="Delete New Feature" ng-show="$last" ng-click="removeFeature()"></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-4">
+                                <button type="submit" class="btn btn-primary" ng-if="!releasenotesstatus" ng-click="addFeature(addfeatureForm)">Save</button>
+                                <button type="button" class="btn btn-warning" ng-if="!releasenotesstatus" ng-click="cancelUpdateFeatures()">Cancel</button>
+                                <button type="submit" class="btn btn-success" ng-if="releasenotesstatus" ng-click="updateFeature(addfeatureForm)">Update</button>
+                                <button type="button" class="btn btn-warning" ng-if="releasenotesstatus" ng-click="cancelUpdateFeatures()">Cancel</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>View Release Features</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-12 h-scroll">
+                            <table datatable="ng" dt-options="dtOptionss" dt-column-defs="dtColumnDefss" class="table table-striped table-bordered" id="release-table">
+                                <thead>
+                                <tr>
+                                    <th>Release Date</th>
+                                    <th>Release Name</th>
+                                    <th>Description</th>
+                                    <th>Action</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr ng-repeat="releasenote in allreleasenotes | orderBy:'-dateCompleted'">
+                                    <td>{{ releasenote.dateCompleted | date : 'MM-dd-yyyy'}}</td>
+                                    <td>{{ releasenote.name }}</td>
+                                    <td>{{ releasenote.noteDescription }}</td>
+                                    <td>
+                                        <button type="button" class="btn btn-warning btn-circle" tooltip-placement="top" tooltip="Edit Release Features" ng-click="getReleaseFeaturesById(releasenote._id)"><i class="glyphicon glyphicon-edit"></i></button>
+                                        <button type="button" class="btn btn-success btn-circle" tooltip-placement="top" tooltip="Notify New Release Features " ng-hide="releasenote.hasMailSent !=false ? true:false" ng-click="sendEmail(releasenote._id)"><i class="glyphicon glyphicon-envelope"></i></button>
+                                        <button type="button" class="btn btn-primary btn-circle" tooltip-placement="top" tooltip="Publish Release Features" ng-disabled="!releasenote.hasMailSent" ng-hide="releasenote.hasPublish !=false ? true:false" ng-click="publishFeature(releasenote._id)"><i  class="glyphicon glyphicon-arrow-up"></i></button>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

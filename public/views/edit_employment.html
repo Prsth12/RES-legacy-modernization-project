@@ -1,0 +1,273 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6">
+        <h2>Participants</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Participants</a>
+            </li>
+            <li class="active">
+                <strong>Edit Employment</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Edit Employment</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="panel-body">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h5 class="panel-title">
+                                    Participant : {{participantName}}
+                                </h5>
+                            </div>
+                            <div class="panel-body">
+                                <form role="form" name="empedit_form" ng-submit="updateEmployment(empedit_form)" class="p-lg" confirm-on-exit novalidate>
+                                    <fieldset>
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Job Title*</label>
+                                                    <input id="jobtitle" name="jobtitle" ng-model="employmentedit.jobtitle" type="text" class="form-control" ng-required="true" ng-maxlength="30">
+                                                    <p class="help-block" ng-if="empedit_form.jobtitle.$error.required">Job title is required</p>
+                                                    <p class="help-block" ng-if="empedit_form.jobtitle.$error.maxlength">Job title should be less than 30 characters</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Job Description</label>
+                                                    <input id="jobdesc" name="jobdesc" ng-model="employmentedit.jobdesc" type="text" class="form-control" ng-maxlength="200">
+                                                    <p class="help-block" ng-if="empedit_form.jobdesc.$error.maxlength">Job description should be less than 200 characters</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <!--<div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Service Date</label>
+                                                    <div class="input-group date">
+                                                        <input  id="servicedate" name="servicedate" class="form-control" reentrydatepicker ng-model="employmentedit.servicedate" ng-pattern="regexpDate">
+                                                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                    </div>
+                                                    <p class="help-block" ng-if="empedit_form.servicedate.$error.pattern">Should enter valid Date</p>
+                                                </div>
+                                            </div>-->
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Job Code *</label>
+                                                    <select name="jobcode" ng-model="employmentedit.jobcode" type="text" class="form-control"  ng-required="true" ng-options="jobcode._id as jobcode.jobDesc for jobcode in jobcodes">
+                                                        <option value="" ng-selected="true">-- Select --</option>
+                                                    </select>
+                                                    <p class="help-block" ng-if="empedit_form.jobcode.$error.required">Job code is required</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Wage *</label>
+                                                    <div class="input-group">
+                                                        <span class="input-group-addon"><i class="fa fa-usd"></i></span>
+                                                        <input name="wage" ng-model="employmentedit.wage" type="text" class="form-control" ng-required="true" ng-maxlength="15">
+                                                    </div>
+                                                    <p class="help-block" ng-if="empedit_form.wage.$error.required">Wage is required</p>
+                                                    <p class="help-block" ng-if="empedit_form.wage.$error.maxlength">Wage allowed upto 15 characters</p>
+                                                </div>
+                                            </div>
+                                            <!--<div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Job Name *</label>
+                                                    <input id="jobname" name="jobname" ng-model="employment.jobname" type="text" class="form-control" ng-required="true">
+                                                    <p class="help-block" ng-if="emp_form.jobname.$error.required">Job Name Required</p>
+                                                </div>
+                                            </div>-->
+                                        </div>
+                                        <div class="row">
+                                            <!--<div class="col-lg-6">
+                                                <div class="form-group">
+                                                    <label>Service Type</label>
+                                                    <input id="servicetype" name="servicetype" ng-model="employment.servicetype" type="text" class="form-control">
+                                                </div>
+                                            </div>-->
+
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Dates of Employment *</label>
+                                                    <div class="input-group date">
+                                                        <input id="startdate" name="startdate" class="form-control" reentrydatepicker ng-model="employmentedit.startdate" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-required="true" ng-pattern="regexpDate">
+                                                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                    </div>
+                                                    <p class="help-block" ng-if="empedit_form.startdate.$error.required">Dates of employment is required</p>
+                                                    <p class="help-block" ng-if="empedit_form.startdate.$error.pattern">Please enter valid date</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>End Date </label>
+                                                    <div class="input-group date">
+                                                        <input  id="enddate" name="enddate" class="form-control" reentrydatepicker ng-model="employmentedit.enddate" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-pattern="regexpDate">
+                                                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                    </div>
+                                                    <p class="help-block" ng-if="empedit_form.enddate.$error.pattern">Please enter valid date</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Name of Employer *</label>
+                                                    <!--<select id="employername" name="employername" ng-model="employmentedit.employer" class="form-control" ng-required="true" ng-options="employer._id as employer.empName for employer in employers">
+                                                        <option value="" ng-selected="true">&#45;&#45; Select &#45;&#45;</option>
+                                                    </select>-->
+                                                    <input type="text" name="employername" ng-model="employmentedit.employer" class="form-control" ng-required="true" ng-maxlength="150"/>
+                                                    <p class="help-block" ng-if="empedit_form.employername.$error.required">Name of employer is required</p>
+                                                    <p class="help-block" ng-if="empedit_form.employername.$error.required">Name of employer should be less than 150 characters</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Address Line1 *</label>
+                                                    <input  name="address1" ng-model="employmentedit.address1" type="text" class="form-control" ng-required="true" ng-maxlength="50">
+                                                    <p class="help-block" ng-if="empedit_form.address1.$error.required">Address line1 is required</p>
+                                                    <p class="help-block" ng-if="empedit_form.address1.$error.maxlength">Address line1 should be less than 50 characters</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Address Line2 </label>
+                                                    <input  name="address2" ng-model="employmentedit.address2" type="text" class="form-control" ng-maxlength="50">
+                                                    <p class="help-block" ng-if="empedit_form.address2.$error.maxlength">Address line2 should be less than 50 characters</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>City *</label>
+                                                    <input  name="city" ng-model="employmentedit.city" type="text" class="form-control" ng-required="true" ng-pattern="regexpName" ng-maxlength="20">
+                                                    <p class="help-block" ng-if="empedit_form.city.$error.required">City is required</p>
+                                                    <p class="help-block" ng-if="empedit_form.city.$error.pattern">City should contain alphabets only</p>
+                                                    <p class="help-block" ng-if="empedit_form.city.$error.maxlength">City should be less than 20 characters</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>State *</label>
+                                                    <select name="state" ng-model="employmentedit.state" type="text" class="form-control"  ng-required="true" ng-options="states._id as states.stateDesc for states in state">
+                                                        <option value="">-- Select --</option>
+                                                    </select>
+                                                    <p class="help-block" ng-if="empedit_form.state.$error.required">State is required</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Zip *</label>
+                                                    <input  name="zip" ng-model="employmentedit.zip" type="text" class="form-control" placeholder="xxxxx" ng-required="true" mask="99999" restrict="reject" ng-pattern="/^[0-9]{5}$/">
+                                                    <p class="help-block" ng-if="empedit_form.zip.$error.pattern">Zip should be 5 digits</p>
+                                                    <p class="help-block" ng-if="empedit_form.zip.$error.required">Zip is required</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Supervisor Name *</label>
+                                                    <input id="supervisorname" name="supervisorname" class="form-control" ng-model="employmentedit.supervisorname" ng-required="true" ng-pattern="regexpName" ng-maxlength="60">
+                                                    <p class="help-block" ng-if="empedit_form.supervisorname.$error.required">Supervisor name is required</p>
+                                                    <p class="help-block" ng-if="empedit_form.supervisorname.$error.pattern">Supervisor name should contain alphabets only</p>
+                                                    <p class="help-block" ng-if="empedit_form.supervisorname.$error.maxlength">Supervisor name should be less than 60 characters</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Phone *</label>
+                                                    <input name="phone" ng-model="employmentedit.phone" type="text" class="form-control" placeholder="xxx-xxx-xxxx" mask="999-999-9999" restrict="reject" ng-required="true" ng-pattern="/^[0-9]{3}[/-][0-9]{3}[/-][0-9]{4}$/">
+                                                    <p class="help-block" ng-if="empedit_form.phone.$error.pattern">Phone should be 10 digits</p>
+                                                    <p class="help-block" ng-if="empedit_form.phone.$error.required">Phone is required</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Employment Type *</label>
+                                                    <select id="emptype" name="emptype" ng-model="employmentedit.emptype" class="form-control" ng-options="emptype._id as emptype.employmenttypeDesc for emptype in employmenttype" ng-required="true">
+                                                        <option value="" ng-selected="true">-- Select --</option>
+                                                    </select>
+                                                    <p class="help-block" ng-if="empedit_form.emptype.$error.required">Employment type is required</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <div class="form-group" show-errors>
+                                                    <label>Currently Employed *</label>
+                                                    <select id="isEmployed" name="isEmployed" class="form-control" ng-change="clearTerminationEdit()" ng-model="employmentedit.isEmployed" ng-required="true">
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="No">No</option>
+                                                    </select>
+                                                    <p class="help-block" ng-if="empedit_form.isEmployed.$error.required">Currently employed is required</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6" ng-if="employmentedit.isEmployed=='No'">
+                                                <div class="form-group" show-errors>
+                                                    <div class="col-lg-12">
+                                                        <label>Positive/Negative Termination *</label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="radio" icheck value="Positive" name="termination" ng-model="employmentedit.termination" ng-required="true">&nbsp;Positive
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            <input type="radio" icheck value="Negative"  name="termination" ng-model="employmentedit.termination" ng-required="true">&nbsp;Negative
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12">
+                                                        <p class="help-block" ng-if="empedit_form.termination.$error.required">Termination's status is required</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row" ng-if="employmentedit.isEmployed=='No'">
+                                            <div class="col-lg-12">
+                                                <div class="form-group" show-errors>
+                                                    <label>Reason for Leaving (Max. 200) *</label>
+                                                    <textarea id="comments" rows="7" name="leavingreason" ng-model="employmentedit.leavingreason" class="form-control" ng-required="true" ng-maxlength="200"></textarea>
+                                                    <p class="help-block" ng-if="empedit_form.leavingreason.$error.required">Reason for leaving is required</p>
+                                                    <p class="help-block" ng-if="empedit_form.leavingreason.$error.maxlength">Reason for leaving  should be less than 200 characters</p>
+                                                </div>
+                                            </div>
+                                            <!--<div class="col-lg-12">
+                                                <div class="form-group">
+                                                    <label>Comments</label>
+                                                    <textarea id="comments" comments="desc" rows="7" ng-model="employment.comments" class="form-control"></textarea>
+                                                </div>
+                                            </div>-->
+                                        </div>
+                                        <div>
+                                            <button type="submit" class="btn btn-info" >Update</button>
+                                            <a ui-sref="participants.view_employment_history" class="btn btn-warning">Cancel</a>
+                                        </div>
+                                    </fieldset>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

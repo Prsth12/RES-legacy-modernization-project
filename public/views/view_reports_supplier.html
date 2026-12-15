@@ -1,0 +1,108 @@
+<div class="row wrapper border-bottom white-bg page-heading" ng-init="getSuppliers()">
+    <div class="col-lg-6 col-sm-4">
+        <h2>Munission SSP Reports</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Reports</a>
+            </li>
+            <li>
+                <a>Case Management</a>
+            </li>
+            <li class="active">
+                <strong>Partner Report </strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight" ng-init="resetSupplierReport()">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Partner Report</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <div class="form-group view-res">
+                                <label>Select Partner </label>
+                                <select select2 name="service" class="form-control select-wrapper" ng-model="supplier" ng-options="supplier._id as supplier.name for supplier in suppliers"
+                                        ng-change="getSupplierReport(supplier)">
+                                    <option value="" ng-selected="true">-- Select --</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="pull-right">
+                            <div class="col-lg-2 ">
+                                <div class="form-group">
+                                    <br />
+                                    <button type="button" class="btn btn-default" ng-click="createSupplierReport(supplier)">Export Pdf</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                    <br>
+                    <div ng-show="showSupplierReport">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <h1>{{supplierReports.name}}</h1>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-2">
+                                <strong>Phone: {{supplierReports.phone.phoneNum}}</strong>
+                            </div>
+                            <div class="col-lg-4">
+                                <strong>Email: <a href="mailto:{{supplierReports.email}}" target="_top">{{supplierReports.email}}</a></strong>
+                            </div>
+                        </div>
+                        <br>
+                        <br>
+                        <h3>Services & Initiatives Information</h3>
+                        <div class="row" ng-repeat="service in supplierReports.services">
+                            <hr>
+                            <div class="col-lg-12">
+                                <h3>{{service.serviceName}}</h3>
+                            </div>
+                            <div class="col-lg-12 h-scroll">
+                                <table class="table table-striped table-bordered" id="career-skill-table">
+                                    <thead>
+                                    <tr>
+                                        <th>Initiative Name</th>
+                                        <th>Track</th>
+                                        <th>Cost per Client</th>
+                                        <th>Capacity</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="initiative in service.initiatives">
+                                            <td>
+                                                <span tooltip-placement="top" tooltip="{{initiative.initiativeName}}">{{initiative.initiativeName}}</span>
+                                            </td>
+                                            <td>
+                                                <span tooltip-placement="top" tooltip="{{initiative.track}}">{{initiative.track}}</span>
+                                            </td>
+                                            <td>
+                                                <span tooltip-placement="top" tooltip="${{initiative.cost}}">${{initiative.cost}}</span>
+                                            </td>
+                                            <td>
+                                                <span tooltip-placement="top" tooltip="{{initiative.capacity}}">{{initiative.capacity}}</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

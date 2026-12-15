@@ -1,0 +1,108 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>Basic Form</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Participants</a>
+            </li>
+            <li class="active">
+                <strong>Assign Programs to Participants</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+<div class="wrapper wrapper-content  animated fadeInRight">
+    <div class="alert alert-success">
+        <strong>Instructions:</strong>
+        Drag &amp; drop the programs to assign to participants
+    </div>
+
+    <div class="row">
+        <div class="col-lg-3">
+            <div class="ibox">
+                <div class="ibox-content">
+                    <h3>All Participants</h3>
+                    <p class="small"><i class="fa fa-hand-o-up"></i> Drag task between list</p>
+                    <ul ui-sortable="sortableOptions" class="sortable-list connectList agile-list" ng-model="participantList">
+                        <li class="info-element" ng-repeat="participant in participantList">
+                            {{participant.lastname}},{{participant.firstname}}
+
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="ibox">
+                <div class="ibox-content">
+                    <h3>Assigned Participants</h3>
+                    <ul ui-sortable="sortableOptions" class="sortable-list connectList agile-list" ng-model="assignedParticipantList">
+                        <li class="success-element" ng-repeat="assignedParticipant in assignedParticipantList">
+                            {{assignedParticipant.lastname}},{{assignedParticipant.firstname}}
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="ibox">
+                <div class="ibox-content">
+                    <h3>Assigned Programs</h3>
+                    <ul ui-sortable="sortableOptions" class="sortable-list connectList agile-list" ng-model="assignedprogramList">
+                        <li class="success-element" ng-repeat="assignedprogram in assignedprogramList">
+                            {{assignedprogram.programname}}
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="ibox">
+                <div class="ibox-content">
+                    <h3>All Programs</h3>
+                    <p class="small"><i class="fa fa-hand-o-up"></i> Drag task between list</p>
+                    <ul ui-sortable="sortableOptions" class="sortable-list connectList agile-list" ng-model="programList">
+                        <li class="warning-element" ng-repeat="program in programList">
+                            {{program.programname}}
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <button type="button" class="btn btn-info" ng-click="assignPrograms()">Assign</button>
+<!--
+    <div class="row">
+        <div class="col-lg-12">
+
+            <h4>
+                Serialised Output
+            </h4>
+
+            <div class="output p-m m white-bg">
+
+                <h3>Assigned Participants</h3>
+                {{assignedParticipantList }}
+
+
+                <h3>Assigned Programs</h3>
+                {{assignedprogramList }}
+
+
+            </div>
+
+
+        </div>
+    </div>-->
+
+</div>
+
+

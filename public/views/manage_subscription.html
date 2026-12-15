@@ -1,0 +1,100 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-4">
+        <h2>Administration</h2>
+    </div>
+    <div class="col-lg-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Administration</a>
+            </li>
+            <li>
+                <a ui-sref="administration.billing">Billing</a>
+            </li>
+            <li class="active">
+                <strong>Manage Subscription</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight" ng-init="getSubscription()">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Manage Subscription</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h3>Recurring Billing:</h3>
+                        </div>
+                    </div>
+                    <div class="row" ng-if="subscription.subscription">
+                        <div class="col-md-12">
+                            <ul class="list-unstyled p-sm" style="padding-bottom: 0; border:solid #EBEBEB 1px">
+                                <li><label>Plan ID : </label> {{subscription.details.planId}}</li>
+                                <li><label>Status : </label> {{subscription.details.status}}</li>
+                                <li><label>Price : </label> ${{subscription.details.price}}</li>
+                                <li ng-if="subscription.details.status === 'Active' || subscription.details.status === 'Pending' || subscription.details.status === 'Past Due'"><label>Next Bill Amount : </label> ${{subscription.details.nextBillAmount}}</li>
+                                <li ng-if="subscription.details.status === 'Active' || subscription.details.status === 'Pending' || subscription.details.status === 'Past Due'"><label>Next Bill Date : </label>{{subscription.details.nextBillingDate | date:'MM-dd-yyyy'}}</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="row" ng-if="subscription.subscription === false">
+                        <div class="col-md-12">
+                            <div class="alert alert-warning fade in">There is no recurring subscription, Please subscribe below for hassle free billing!</div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="alert-message alert-message-notice">
+                                <p>Your total reflects the subscription fees from today's date to the last day of the month.  Subsequently, your full monthly subscription rate will auto-draft on the first of each month.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h3>Upgrade:</h3>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 col-lg-12 m-l-md">
+                            <form name="upgradeForm" novalidate class="form-horizontal">
+                                <div class="h-scroll">
+                                    <table class="table">
+                                        <thead>
+                                        <th>Plan</th>
+                                        <th>Cost</th>
+                                        <th>Clients</th>
+                                        <th>Select</th>
+                                        </thead>
+                                        <tbody>
+                                        <tr ng-repeat="plan in plans">
+                                            <td>{{plan.btPlanID}}</td>
+                                            <td>${{plan.price}}/Month</td>
+                                            <td><span ng-if="subscription.created">Up to {{plan.numbParticipants}} active</span><span ng-if="!subscription.created">{{plan.numbParticipants}}</span></td>
+                                            <td>
+                                                <input type="radio" icheck name="planID" ng-model="subs.planID" ng-change="calcGrade()" value="{{plan._id}}" ng-required="true">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2"></td><td class="font-bold"><p class="alert-message alert-message-notice-error MZero" ng-if="upgradeForm.planID.$error.required">*Please select plan</p></td>
+                                            <td width="150">
+                                                <button type="button" ng-click="renewPlan(upgradeForm)" class="btn btn-primary" access="billing.write" ng-disabled="subscription.details.status === 'Pending' || subscription.details.status === 'Active' || subscription.details.status === 'Past Due'" ng-if="billing.planID == subs.planID">{{(subscription.details.status === 'Pending' || subscription.details.status === 'Active' || subscription.details.status === 'Past Due')?'Subscribed':'Subscribe'}}</button>
+                                                <button type="button" ng-click="renewPlan(upgradeForm)" class="btn btn-primary" access="billing.write" ng-if="billing.planID != subs.planID">{{(subs.grade < billing.grade)?'Downgrade' : 'Upgrade'}}</button>
+                                            </td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

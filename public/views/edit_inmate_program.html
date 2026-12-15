@@ -1,0 +1,87 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-4 col-xs-12">
+        <h2>Pre-Admit Programs</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8 col-xs-12">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="programming.view_inmate_program">Pre-Admit Programs</a>
+            </li>
+            <li class="active">
+                <strong>Edit Pre-Admit Program</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Edit Pre-Admit Program</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="panel-body">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h5 class="panel-title">
+                                    Client : {{participantName}}
+                                </h5>
+                            </div>
+                            <div class="panel-body">
+                                <form role="form" name="inmateProgramEditForm" ng-submit="updateInmateProgram(inmateProgramEditForm)" class="p-lg" confirm-on-exit novalidate>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Pre-Admit Service Type *</label>
+                                                <select name="program" ng-model="inmatePrograme.program" class="form-control" ng-required="true" ng-options="inmate._id as inmate.internalProgramNameDesc for inmate in internalprogramnames">
+                                                    <option value="" ng-selected="true">-- Select --</option>
+                                                </select>
+                                                <p class="help-block" ng-if="inmateProgramEditForm.program.$error.required">Pre-Admit service type is required</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Facility Completed At *</label>
+                                                <input type="text" name="completedAt" ng-model="inmatePrograme.completedAt" class="form-control" ng-maxlength="50" ng-required="true">
+                                                <p class="help-block" ng-if="inmateProgramEditForm.completedAt.$error.maxlength">Facility completed at should be less than 50 characters</p>
+                                                <p class="help-block" ng-if="inmateProgramEditForm.completedAt.$error.required">Facility completed at is required </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Dates of Completion </label>
+                                                <div class="input-group date">
+                                                    <input id="cdate" name="cdate" class="form-control" reentrydatepicker ng-model="inmatePrograme.dateCompleted" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-pattern="regexpDate">
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <!--<p class="help-block" ng-if="inmateProgramEditForm.cdate.$error.required">Dates of Completion is required</p>-->
+                                                <p class="help-block" ng-if="inmateProgramEditForm.cdate.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <div class="form-group" show-errors>
+                                                <label>Additional Notes (Max. 300)</label>
+                                                <textarea rows="4" name="notes" ng-model="inmatePrograme.notes" class="form-control" ng-maxlength="300"></textarea>
+                                                <p class="help-block" ng-if="inmateProgramEditForm.notes.$error.maxlength">Additional notes should be less than 300 characters</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-info" access="inmate_program.write">Update</button>
+                                    <a ui-sref="programming.view_inmate_program" class="btn btn-warning">Cancel</a>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

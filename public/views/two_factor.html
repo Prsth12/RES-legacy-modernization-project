@@ -1,0 +1,90 @@
+<div class="row wrapper border-bottom white-bg page-heading" ng-init="getTwoFactorDetails()">
+    <div class="col-lg-6">
+        <h2>Profile</h2>
+    </div>
+    <div class="col-lg-6">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="users.profile">Profile</a>
+            </li>
+            <li>
+                <a ui-sref="users.edit_profile">Edit Profile</a>
+            </li>
+            <li class="active">
+                <strong>Two Factor Auth</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" >
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <div class="row">
+                    <div class="col-lg-8"><h3 class="panel-title">Manage Two Factor Authentication</h3></div>
+                </div>
+            </div>
+            <form name="twoFactorUpdateForm" novalidate ng-submit="updateTwoFactor(twoFactorForm)">
+                <div class="panel-body">
+                    <div class="row m-b-md">
+                        <div class="col-lg-12">
+                            <div class="col-lg-12 notice notice-info">
+                                <span>During login, after you enter your password, a code will be sent to your phone ({{twoFactorForm.phone}}) via text message or a voice call. Please use the code to complete the login process.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label>Current Phone Number:</label> {{twoFactorForm.phone}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group" show-errors>
+                                <label>2 Factor Authentication</label> <br>
+                                <input type="checkbox" icheck ng-model="twoFactorForm.hasTwoFactorAuth" name="twoFactor" class="form-control" ng-change="CheckTwoFactorAuth()"> Enable 2 Factor Authentication
+                            </div>
+                        </div>
+                        <div class="m-t-md" ng-if="getOTPCode"> <!-- -->
+                            <div class="col-lg-4 col-md-4">
+                                <div class="form-group" show-errors>
+                                    <label>Enter OTP </label> (Code received on your Phone) *
+                                    <input type="text" ng-model="twoFactorForm.otp" name="otp" class="form-control" ng-required="userInfoCopy.otp" ng-maxlength="6">
+                                    <p class="help-block" ng-if="twoFactorForm.otp.$error.pattern">OTP should contain digits only</p>
+                                    <p class="help-block" ng-if="twoFactorForm.otp.$error.required">OTP is required</p>
+                                    <p class="help-block" ng-if="twoFactorForm.otp.$error.maxlength">Verification code upto 6 digits</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-8 col-md-8">
+                            </div>
+                            <div class="col-md-12 m-t-n">
+                                <a href="#" ng-click="CheckTwoFactorAuth('text')">Resend via TEXT</a> / <a href="#" ng-click="CheckTwoFactorAuth('voice')">Resend via VOICE</a>.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row m-b-md" ng-if="getOTPCode">
+                        <div class="col-lg-12">
+                            <div class="col-lg-12 alert-message alert-message-notice">
+                                <p>Resend code via Text - only available for mobile numbers.</p>
+                                <p>Resend code via Voice - available for all phone numbers.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel-footer">
+                    <div class="pull-right">
+                        <a class="btn btn-warning" ui-sref="users.edit_profile">Cancel</a>
+                        <button type="submit" class="btn btn-info" ng-disabled="twoFactorForm.$invalid">Save</button>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</div>

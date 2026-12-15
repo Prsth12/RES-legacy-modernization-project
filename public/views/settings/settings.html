@@ -1,0 +1,99 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-3 col-xs-12">
+        <h2>Settings</h2>
+    </div>
+    <div class="col-lg-6 col-sm-5 col-xs-12">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li class="active">
+                <strong>Settings</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn" ng-init="getUserSettings();getMandatoryFields();">
+    <div class="row" access="csettings.write">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Password History Settings</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-7">
+                            <form id="uSettingsForm" role="form" name="uSettingsForm" confirm-on-exit novalidate>
+                                <div class="row" show-errors>
+                                    <div class="col-lg-9">
+                                        <label>Number of previous passwords that cannot match a new password</label>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <input type="number" name="history" ng-model="userSettings.history"
+                                               class="form-control" min="0" max="24" ng-pattern="/^[0-9]{1,2}$/">
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <span class="help-block"
+                                              ng-if="uSettingsForm.history.$error.min || uSettingsForm.history.$error.max || uSettingsForm.history.$error.pattern">Password history should be between 0 to 24</span>
+                                    </div>
+                                </div><br>
+                                <!--<div class="row">
+                                    <div class="col-lg-9">
+                                        <label>Enable two-factor authentication</label>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <input type="checkbox" icheck ng-model="userSettings.hasTwoFactorAuth" />
+                                    </div>
+                                </div>-->
+                            </form>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="pull-right">
+                                <button type="button" class="btn btn-primary" access="csettings.write"
+                                        ng-click="updateUserSetting(uSettingsForm)">Save
+                                </button>
+                                <!-- <button type="button" class="btn btn-warning" access="csettings.write" ng-click="">Cancel</button>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Mandatory Field Settings</h5>
+                </div>
+                <div class="ibox-content">
+                    <ul class="list-group clear-list m-t">
+                        <li class="list-group-item fist-item" >
+                            <span ><i ng-class="'fa fa-angle-double-right'"></i> </span><label class="control-label">Demographical</label>
+                        </li>
+                        <div ng-form name="mandatoryFieldsForm">
+                            <div class="row">
+                                <div class="col-lg-3 col-md-offset-1">
+                                <div class="form-group">
+                                    <input type="checkbox"  icheck name="clientIDNumber" ng-model="mandatoryFields.clientIDNumber" ng-value="true" ng-required="true" >&nbsp;Client ID Number
+                                </div>
+                            </div>
+                                <div class="col-lg-3 col-md-offset-1">
+                                <div class="form-group">
+                                    <input type="checkbox"  icheck name="stateIDNumber" ng-model="mandatoryFields.stateIDNumber" ng-value="true" >&nbsp;State/Federal ID Number
+                                </div>
+                            </div>
+                        </div>
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="pull-right">
+                                        <button class="btn btn-primary" type="button" access="csettings.write" ng-show="!viewMF" ng-click="addMandatoryFields()">Add</button>
+                                        <button class="btn btn-info" type="button" access="csettings.write" ng-show="viewMF" ng-click="updateMandatoryFields()">Update</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

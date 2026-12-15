@@ -1,0 +1,108 @@
+<div class="wrapper wrapper-content animated fadeInRight" ng-init="getDirectTraumaAssmtQuest()">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Direct Trauma Assessment</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="reentry-psm">
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox-content PZero">
+                <div class="panel-body PZero">
+                    <div class="panel-body">
+                        <div ng-form role="form" name="addTraumaAssessmentForm"
+                             novalidate class="p-lg">
+                            <div ng-repeat="category in traumaAssessmentQuestions">
+                                <div ng-repeat="quest in category.questions">
+                                    <div class="row">
+                                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                            <div class="form-group">
+                                                <label>{{$index+1}}. &nbsp;
+                                                    {{quest.question}}</label>
+                                            </div>
+                                        </div>
+                                        <div ng-repeat="answer in quest.answer" class="ass-question">
+                                            <div ng-class="{'row':(($index+1)%3 == 0)}">
+                                                <div class="col-lg-4 col-md-4 col-sm-3 col-xs-12"
+                                                     ng-if="quest.questionType=='checkbox'">
+                                                    <div class="form-group">
+                                                        <div class="col-lg-1 col-md-1 col-sm-1 col-xs-3">
+                                                            <input type="checkbox"
+                                                                   icheck
+                                                                   ng-model="answer.answered"
+                                                                   ng-click="answer.answered = answer.answered">
+                                                            &nbsp;
+                                                        </div>
+                                                        <div class="col-lg-10 col-md-10 col-sm-9 col-xs-9">
+                                                            {{answer.name}}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12"
+                                                     ng-if="quest.questionType=='radiobutton'">
+                                                    <div class="form-group">
+                                                        <div class="col-lg-1 col-md-1 col-sm-3 col-xs-3">
+                                                            <input type="radio"
+                                                                   icheck
+                                                                   ng-model="answer.answered"
+                                                                   name="QuestionAnswer{{answer._id}}"
+                                                                   ng-change="updateAssessAnswerValue(traumaAssessmentQuestions, answer, currentPage, $parent.$parent.$index)"
+                                                                   ng-value="true">
+                                                            &nbsp;
+                                                        </div>
+                                                        <div class="col-lg-10 col-md-10 col-sm-9 col-xs-9">
+                                                            {{answer.name}}
+                                                        </div>
+                                                        <div ng-if="answer.specify == true">
+                                                            <br/>
+                                                            <textarea
+                                                                    ng-disabled="!answer.answered"
+                                                                    ng-model="answer.specifyAns"
+                                                                    ng-keyup="answer.specifyAns = answer.specifyAns"
+                                                                    cols="100"
+                                                                    rows="3"></textarea>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9"
+                                                     ng-if="quest.questionType=='textbox'">
+                                                    <div class="form-group">
+                                                                                                <textarea
+                                                                                                        class="form-control"
+                                                                                                        ng-model="answer.answered"
+                                                                                                        ng-keyup="answer.answered = answer.answered"
+                                                                                                        cols="145"
+                                                                                                        rows="3"></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <hr/>
+                                </div>
+                            </div>
+                            <div class="pull-right btn-btm">
+                                <button class="btn btn-primary"
+                                        ng-click="submitTraumaAssessment('Completed', addTraumaAssessmentForm)"
+                                        access="assessments.write">Submit
+                                </button>
+                                <button class="btn btn-warning"
+                                        ng-click="cancelAssessment()">Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

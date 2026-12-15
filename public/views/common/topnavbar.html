@@ -1,0 +1,45 @@
+<div class="row border-bottom">
+    <nav class="navbar navbar-static-top" role="navigation" style="margin-bottom: 0">
+        <div class="row">
+            <div class="navbar-header col-lg-1">
+                <span minimaliza-sidebar></span>
+            </div>
+            <span ng-controller="loginCtrl">
+                <div class="col-lg-7 col-xs-12 col-md-offset3 col-sm-6 set-region">
+                    <div class="col-lg-7">
+                        <div name="regionSetupForm" style="margin: 3px 0px 5px 5px;">
+                            <label>Select Regions</label>
+                        </div>
+                    </div>
+                   <div class="col-lg-5 nav-region">
+                        <ui-select multiple name="region" ng-model="currentUser.user.choosedRegion" on-remove="regionValid($item)" ng-change="regionSetup()" sortable="true" close-on-select="false" ng-required="true">
+                            <ui-select-match placeholder="">{{$item.regionDesc}} </ui-select-match>
+                               <ui-select-choices repeat="region._id as region in currentUser.user.availableRegions | propsFilter: { regionDesc: $select.search} ">
+                                    <div ng-bind-html="region.regionDesc | highlight: $select.search"></div>
+                                </ui-select-choices>
+                        </ui-select>
+                  </div>
+                </div>
+                <div class="col-lg-4 col-xs-12 col-sm-4">
+                        <ul class="nav navbar-top-links navbar-right">
+                             <li>
+                                <a ng-click="showNotification()" style="color: #ffffff"><i class="fa fa-bell" aria-hidden="true"></i></i>Notification
+                                    <span class="badge badge-warning" ng-model="currentUser.user.taskNotificationCount" ng-if="currentUser.user.taskNotificationCount">{{currentUser.user.taskNotificationCount}}</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a ng-click="showBGuide()" style="color: #ffffff"><i class="fa fa-info-circle"></i>Help
+                                    <span class="badge badge-warning" ng-model="currentUser.user.releaseCounter" ng-if="currentUser.user.releaseCounter">{{currentUser.user.releaseCounter}}</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a ng-click="signout()">
+                                    <i class="fa fa-sign-out"></i> Log out
+                                </a>
+                            </li>
+                        </ul>
+                </div>
+            </span>
+        </div>
+    </nav>
+</div>

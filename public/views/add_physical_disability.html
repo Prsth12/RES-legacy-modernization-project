@@ -1,0 +1,259 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>Participants</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Participants</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_physical_disabilities">Physical Health</a>
+            </li>
+            <li class="active">
+                <strong>Add Physical Disability</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Add Physical Disability</h5>
+                </div>
+                <div class="ibox-content wizard">
+                    <div class="wizard">
+                        <div class="content">
+                            <form name="disability_form" ng-submit="addPhysicalDisablility(disability_form)" class="p-lg" novalidate>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Select Participant *</label>
+                                            <select id="participantid" name="participantid" ng-model="physicaldisability.participantID" class="form-control"  ng-required="true">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                                <option ng-repeat="participant1 in participants" value="{{participant1.participantID}}">{{participant1.lastname}},{{participant1.firstname}}</option>
+                                            </select>
+                                            <p class="help-block" ng-if="disability_form.participantid.$error.required">Participant is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Physical Disability *</label>
+                                            <input name="illness" ng-model="physicaldisability.physicaldisability" type="text" class="form-control" ng-required="true">
+                                            <p class="help-block" ng-if="disability_form.illness.$error.required">Physical Disability is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Receiving Treatment? *</label>
+                                            <select id="treatment" name="treatment" ng-model="physicaldisability.receivingTreatment" class="form-control" ng-required="true">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                                <option value="YES">YES</option>
+                                                <option value="NO">NO</option>
+                                            </select>
+                                            <p class="help-block" ng-if="disability_form.treatment.$error.required">Receiving Treatment is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6" ng-if="physicaldisability.receivingTreatment == 'NO'">
+                                        <div class="form-group" show-errors>
+                                            <label>Do you recommend a physical health assessment for this individual? *</label>
+                                            <select id="isAssessment" name="isAssessment" ng-model="physicaldisability.isAssessment" class="form-control" ng-required="true">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                                <option value="YES">YES</option>
+                                                <option value="NO">NO</option>
+                                            </select>
+                                            <p class="help-block" ng-if="disability_form.isAssessment.$error.required">Physical health assessment is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6" ng-if="physicaldisability.isAssessment == 'YES'">
+                                        <div class="form-group" show-errors>
+                                            <label>If yes, please specify *</label>
+                                            <input  name="assessment" ng-model="physicaldisability.assessment" type="text" class="form-control" ng-required="true">
+                                            <p class="help-block" ng-if="disability_form.assessment.$error.required">Assessment specification is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" ng-if="physicaldisability.receivingTreatment == 'YES'">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Type of Treatment *</label>
+                                            <input  name="typeOfTreatment" ng-model="physicaldisability.typeOfTreatment" type="text" class="form-control" ng-required="true">
+                                            <p class="help-block" ng-if="disability_form.typeOfTreatment.$error.required">Type of Treatment is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Treatment Facility *</label>
+                                            <input  name="treatmentFacility" ng-model="physicaldisability.treatmentFacility" type="text" class="form-control" ng-required="true">
+                                            <p class="help-block" ng-if="disability_form.treatmentFacility.$error.required">Treatment Facility is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" ng-if="physicaldisability.receivingTreatment == 'YES'">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Location *</label>
+                                            <input  name="location" ng-model="physicaldisability.location" type="text" class="form-control" ng-required="true">
+                                            <p class="help-block" ng-if="disability_form.location.$error.required">Location is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Contact *</label>
+                                            <input  name="contact" ng-model="physicaldisability.contact" type="text" class="form-control" ng-required="true">
+                                            <p class="help-block" ng-if="disability_form.contact.$error.required">Contact is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" ng-if="physicaldisability.receivingTreatment == 'YES'">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Duration of Treatment *</label>
+                                            <input  name="duration" ng-model="physicaldisability.treatmentDuration" type="text" class="form-control" ng-required="true">
+                                            <p class="help-block" ng-if="disability_form.duration.$error.required">Duration of Treatment is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Prescribed Medications? *</label>
+                                            <select id="prescribedMedications" name="prescribedMedications" ng-model="physicaldisability.prescribedMedications" class="form-control" ng-required="true">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                                <option value="YES">YES</option>
+                                                <option value="NO">NO</option>
+                                            </select>
+                                            <p class="help-block" ng-if="disability_form.prescribedMedications.$error.required">Prescribed Medications is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" ng-if="physicaldisability.prescribedMedications == 'YES'">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Type *</label>
+                                            <input  name="prescribedMedicationType" ng-model="physicaldisability.prescribedMedicationType" type="text" class="form-control" ng-required="true">
+                                            <p class="help-block" ng-if="disability_form.prescribedMedicationType.$error.required">Type is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Prescribed Dosage *</label>
+                                            <input  name="prescribedDosage" ng-model="physicaldisability.prescribedDosage" type="text" class="form-control" ng-required="true">
+                                            <p class="help-block" ng-if="disability_form.prescribedDosage.$error.required">Prescribed Dosage is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Submit</button>
+                                <a ui-sref="participants.view_physical_disabilities" class="btn btn-warning">Cancel</a>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--
+<div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Select Participant *</label>
+                                            <select id="participantid" name="participantid" ng-model="physicaldisability.participantID" class="form-control"  ng-required="true">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                                <option ng-repeat="participant1 in participants" value="{{participant1.participantID}}">{{participant1.lastname}},{{participant1.firstname}}</option>
+                                            </select>
+                                            <p class="help-block" ng-if="disability_form.participantid.$error.required">Participant is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Physical Disability </label>
+                                            <input name="illness" ng-model="physicaldisability.physicaldisability" type="text" class="form-control" >
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Receiving Treatment?</label>
+                                            <select id="treatment" name="treatment" ng-model="physicaldisability.receivingTreatment" class="form-control">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                                <option value="YES">YES</option>
+                                                <option value="NO">NO</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" ng-show="physicaldisability.receivingTreatment == 'YES' && physicaldisability.receivingTreatment != 'NO'">
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Type of Treatment</label>
+                                            <input  name="typeOfTreatment" ng-model="physicaldisability.typeOfTreatment" type="text" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Treatment Facility</label>
+                                            <input  name="treatmentFacility" ng-model="physicaldisability.treatmentFacility" type="text" class="form-control">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" ng-show="physicaldisability.receivingTreatment == 'YES' && physicaldisability.receivingTreatment != 'NO'">
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Location</label>
+                                            <input  name="location" ng-model="physicaldisability.location" type="text" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Contact</label>
+                                            <input  name="contact" ng-model="physicaldisability.contact" type="text" class="form-control">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" ng-show="physicaldisability.receivingTreatment == 'YES' && physicaldisability.receivingTreatment != 'NO'">
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Duration of Treatment</label>
+                                            <input  name="duration" ng-model="physicaldisability.treatmentDuration" type="text" class="form-control">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Prescribed Medications ?</label>
+                                            <select id="prescribedMedications" name="prescribedMedications" ng-model="physicaldisability.prescribedMedications" class="form-control">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                                <option value="YES">YES</option>
+                                                <option value="NO">NO</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" ng-show="physicaldisability.prescribedMedications == 'YES' && physicaldisability.prescribedMedications != 'NO'">
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Type</label>
+                                            <input  name="prescribedMedicationType" ng-model="physicaldisability.prescribedMedicationType" type="text" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Prescribed Dosage</label>
+                                            <input  name="prescribedDosage" ng-model="physicaldisability.prescribedDosage" type="text" class="form-control">
+                                        </div>
+                                    </div>
+                                </div>
+-->

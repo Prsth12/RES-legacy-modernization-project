@@ -1,0 +1,141 @@
+<fieldset ng-form name="signup_form" novalidate>
+<div class="wrapper-content animated fadeInDown">
+    <h2 align="center">App Pricing</h2>
+    <div class="row">
+        <div class="col-lg-4 wow zoomIn">
+            <div class="funkyradio">
+                <div class="funkyradio-warning">
+                    <input type="radio" name="pricing" id="radio1" ng-model="user.pricing" value="freetrail" ng-checked="true" />
+                    <label for="radio1">Free Trial</label>
+                </div>
+                <div class="funkyradio-primary">
+                    <input type="radio" name="pricing" ng-model="user.pricing" value="silver" id="radio2"/>
+                    <label for="radio2">Silver</label>
+                </div>
+                <div class="funkyradio-success">
+                    <input type="radio" name="pricing" ng-model="user.pricing" value="gold" id="radio3" />
+                    <label for="radio3">Gold</label>
+                </div>
+                <div class="funkyradio-info">
+                    <input type="radio" name="pricing" ng-model="user.pricing" value="platinum" id="radio4" />
+                    <label for="radio4">Platinum</label>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-8 wow zoomIn" ng-show="user.pricing != 'silver' && user.pricing != 'gold' && user.pricing != 'platinum'">
+            <ul class="pricing-plan list-unstyled">
+                <li class="pricing-title">
+                    Free Trial
+                </li>
+                <!--<li class="pricing-desc">
+                    Lorem ipsum dolor sit amet, illum fastidii dissentias quo ne. Sea ne sint animal iisque, nam an soluta sensibus.
+                </li>-->
+                <li class="pricing-price">
+                    <span>$ 0</span> / 15 days
+                </li>
+                <li>
+                    Limited Access
+                </li>
+                <li>
+                    25 users
+                </li>
+                <li>
+                    Limited Data Transfer
+                </li>
+                <li>
+                    10GB Local Storage
+                </li>
+                <li>
+                    <button type="button" class="btn btn-sm btn-success" ng-click="goStep2()">Select</button>
+                   <!-- <a ui-sref="step_two" class="btn btn-sm btn-success">Select</a>-->
+                </li>
+            </ul>
+        </div>
+        <div class="col-lg-8 wow zoomIn" ng-show="user.pricing == 'silver'">
+            <ul class="pricing-plan list-unstyled">
+                <li class="pricing-title">
+                    Silver
+                </li>
+                <!--<li class="pricing-desc">
+                    Lorem ipsum dolor sit amet, illum fastidii dissentias quo ne. Sea ne sint animal iisque, nam an soluta sensibus.
+                </li>-->
+                <li class="pricing-price">
+                    <span>$49</span> / month
+                </li>
+                <li>
+                    Limited Access
+                </li>
+                <li>
+                    25 users
+                </li>
+                <li>
+                    Limited Data Transfer
+                </li>
+                <li>
+                    10GB Local Storage
+                </li>
+                <li>
+                    <button type="button" class="btn btn-sm btn-success" ng-click="goStep2()">Select</button>
+                    <!--<a ui-sref="step_two" class="btn btn-sm btn-success">Select</a>-->
+                </li>
+            </ul>
+        </div>
+        <div class="col-lg-8 wow zoomIn" ng-show="user.pricing == 'gold'">
+            <ul class="pricing-plan list-unstyled">
+                <li class="pricing-title">
+                    Gold
+                </li>
+                <!--<li class="pricing-desc">
+                    Lorem ipsum dolor sit amet, illum fastidii dissentias quo ne. Sea ne sint animal iisque, nam an soluta sensibus.
+                </li>-->
+                <li class="pricing-price">
+                    <span>$79</span> / month
+                </li>
+                <li>
+                    Unlimited Access
+                </li>
+                <li>
+                    100 users
+                </li>
+                <li>
+                    Unlimited Data Transfer
+                </li>
+                <li>
+                    20GB Local Storage
+                </li>
+                <li>
+                    <button type="button" class="btn btn-sm btn-success" ng-click="goStep2()">Select</button>
+                   <!-- <a ui-sref="step_two" class="btn btn-sm btn-success">Select</a>-->
+                </li>
+            </ul>
+        </div>
+        <div class="col-lg-8 wow zoomIn" ng-show="user.pricing == 'platinum'">
+            <ul class="pricing-plan list-unstyled">
+                <li class="pricing-title">
+                    Platinum
+                </li>
+                <li class="pricing-price">
+                    <span>$99</span> / month
+                </li>
+                <li>
+                    Unlimited Access
+                </li>
+                <li>
+                    400 users
+                </li>
+                <li>
+                    Unlimited Data Transfer
+                </li>
+                <li>
+                    30GB Local Storage
+                </li>
+                <li>
+                    <button type="button" class="btn btn-sm btn-success" ng-click="goStep2()">Select</button>
+                   <!-- <a ui-sref="step_two" class="btn btn-sm btn-success">Select</a>-->
+                </li>
+            </ul>
+        </div>
+    </div>
+    <hr>
+</div>
+</fieldset>

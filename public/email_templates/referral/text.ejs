@@ -1,0 +1,36 @@
+<%= notes %>
+
+Referred Services :
+<%= services %>
+
+Referred Initiatives :
+<%= initiatives %>
+
+Referred Client Details
+#
+Client
+Address
+
+<% for(var i=0; i<participants.length; i++) { %>
+  <%= i+1 %>
+   <%= participants[i].firstname %> <%= participants[i].lastname %>
+        <% for(var j = 0; j < participants[i].addresses.length; j++) { %>
+            <%= participants[i].addresses[j].address1 %>
+            <%= participants[i].addresses[j].city %>
+            <% if(participants[i].addresses[j].state != null) { %>
+                <%= participants[i].addresses[j].state.stateDesc %>
+            <% } %>
+            <%= participants[i].addresses[j].zip %>
+            phone:<% for(var k = 0; k < participants[i].addresses[j].phone.length; k++) { %>
+                <% if(k < participants[i].addresses[j].phone.length-1) { %>
+                    <%= participants[i].addresses[j].phone[k].phoneNum%>
+                    <%=participants[i].addresses[j].phone[k].phoneType ?'('+participants[i].addresses[j].phone[k].phoneType+'),':','; %>
+                <% } else{ %>
+                    <%= participants[i].addresses[j].phone[k].phoneNum%>
+                    <%=participants[i].addresses[j].phone[k].phoneType   ?'('+participants[i].addresses[j].phone[k].phoneType+')':''; %>
+                <% } %>
+            <% } %>
+          <%= participants[i].addresses[j].email %>
+            <%= participants[i].addresses[j].email %>
+        <% } %>
+<% } %>

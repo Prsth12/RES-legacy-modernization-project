@@ -1,0 +1,58 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6">
+        <h2>Assessments</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Assessment</a>
+            </li>
+            <li class="active">
+                <strong>Participant Initial Assessment</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight">
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Initial Assessment</h5>
+                </div>
+                <div class="ibox-content wizard">
+                    <div class="steps clearfix">
+                        <ul>
+                            <li ui-sref-active="current">
+                                <a ui-sref=".step_one" class="btn-default"><span>1</span> Basic Information</a>
+                            </li>
+                            <li ui-sref-active="current">
+                                <a ui-sref=".step_two" class="btn-default"><span>2</span> Address Details</a>
+                            </li>
+                            <li ui-sref-active="current">
+                                <a ui-sref=".step_three" class="btn-default"><span>3</span> Crime Details</a>
+                            </li>
+                            <li ui-sref-active="current">
+                                <a ui-sref=".step_four" class="btn-default"><span>4</span> Prerelease Contact Info</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="wizard">
+                        <div class="content">
+
+                            <form role="form" name="participant_form" ng-submit="initialAssessment()" class="p-lg" novalidate>
+
+                                <!-- our nested state views will be injected here -->
+                                <div id="form-views" ui-view></div>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

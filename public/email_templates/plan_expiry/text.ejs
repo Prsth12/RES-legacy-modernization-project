@@ -1,0 +1,12 @@
+Hi <%=firstName%>,
+
+<% if(plan === 'freetrial'){ %>
+        Your free plan will be expired on <%=expiryDate%>. Kindly upgrade the plan to continue our service.
+<% } else if(plan === 'custom') { %>
+        Your plan will be expired on <%=expiryDate%>.  Kindly renew the plan to continue our service.
+<% } %>
+
+For support, please email us at support@munission.co or call us on 787-417-9096.
+
+Best,
+Munission Reentry Team

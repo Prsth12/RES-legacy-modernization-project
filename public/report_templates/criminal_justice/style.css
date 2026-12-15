@@ -1,0 +1,46 @@
+body {
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: none;
+    width: 100% !important;
+    height: 100%;
+    line-height: 1.6;
+}
+
+/* -------------------------------------
+    TYPOGRAPHY
+------------------------------------- */
+
+h2 {
+    font-family: "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif;
+    color: #000;
+    line-height: 1.2;
+    font-weight: 400;
+    font-size: 24px;
+    text-align: center;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+table, td, th {
+    vertical-align: top;
+    border: 1px solid rgba(168,168,168,0.47);
+}
+
+.report {
+    margin: 40px auto;
+    text-align: left;
+    width: 80%;
+    border: 1px solid rgba(168,168,168,0.47);
+    page-break-inside: avoid;
+}
+
+.report td {
+    padding: 5px;
+}
+
+.left{
+    width:250px;
+    background-color: #f2f2f2
+}

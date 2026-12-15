@@ -1,0 +1,252 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>Clients</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Clients</a>
+            </li>
+            <li class="active">
+                <strong>Add New Mental Health History</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Add New Mental Health History</h5>
+                </div>
+                <div class="ibox-content wizard">
+                    <div class="wizard">
+                        <div class="content" >
+                            <form role="form" name="addMentalHealthForm" ng-submit="addMentalHealth(addMentalHealthForm)" class="p-lg" novalidate>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Select Client *</label>
+                                            <select id="participantid" name="participantid" ng-model="mentalhealth.participantID" class="form-control" ng-required="true">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                                <option ng-repeat="participant1 in participants" value="{{participant1.participantID}}">{{participant1.lastname}},{{participant1.firstname}}</option>
+                                            </select>
+                                            <p class="help-block" ng-if="addMentalHealthForm.participantid.$error.required">Client is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>History of mental health issues? *</label>
+                                            <select id="isMentalHealthHistory" name="isMentalHealthHistory" class="form-control" ng-model="mentalhealth.isMentalHealthHistory" ng-required="true">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                                <option value="YES">YES</option>
+                                                <option value="NO">NO</option>
+                                            </select>
+                                            <p class="help-block" ng-if="addMentalHealthForm.isMentalHealthHistory.$error.required">History of mental health issues is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6" ng-if="mentalhealth.isMentalHealthHistory=='YES'">
+                                        <div class="form-group">
+                                            <label>If yes, please specify</label>
+                                            <input id="mentalHealthHistory" name="mentalHealthHistory" ng-model="mentalhealth.mentalHealthHistory" type="text" class="form-control">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Has the client been hospitalized? *</label>
+                                            <select id="isHospitalized" name="isHospitalized" class="form-control" ng-model="mentalhealth.isHospitalized" ng-required="true">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                                <option value="YES">YES</option>
+                                                <option value="NO">NO</option>
+                                            </select>
+                                            <p class="help-block" ng-if="addMentalHealthForm.isHospitalized.$error.required">Has the client been hospitalized is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6" ng-if="mentalhealth.isHospitalized=='YES'">
+                                        <div class="form-group">
+                                            <label>If yes, please specify</label>
+                                            <input id="hospitalized" name="hospitalized" ng-model="mentalhealth.hospitalized" type="text" class="form-control">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Does the client’s family have a history of mental illness? *</label>
+                                            <select id="isFamilyHistory" name="isFamilyHistory" class="form-control" ng-model="mentalhealth.isFamilyHistory" ng-required="true">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                                <option value="YES">YES</option>
+                                                <option value="NO">NO</option>
+                                            </select>
+                                            <p class="help-block" ng-if="addMentalHealthForm.isFamilyHistory.$error.required">Does the client’s family have a history of mental illness is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6" ng-if="mentalhealth.isFamilyHistory=='YES'">
+                                        <div class="form-group">
+                                            <label>If yes, please specify</label>
+                                            <input id="familyHistory" name="familyHistory" ng-model="mentalhealth.familyHistory" type="text" class="form-control">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Current Mental Health Diagnoses *</label>
+                                            <input id="diagnoses" name="diagnoses" ng-model="mentalhealth.diagnoses" type="text" class="form-control" ng-required="true">
+                                            <p class="help-block" ng-if="addMentalHealthForm.diagnoses.$error.required">Current Mental Health Diagnoses is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Receiving Treatment? *</label>
+                                            <select id="treatment" name="treatment" ng-model="mentalhealth.receivingTreatment" class="form-control" ng-required="true">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                                <option value="YES">YES</option>
+                                                <option value="NO">NO</option>
+                                            </select>
+                                            <p class="help-block" ng-if="addMentalHealthForm.receivingTreatment.$error.required">Receiving Treatment is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" ng-if="mentalhealth.receivingTreatment == 'YES'">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Type of Treatment *</label>
+                                            <input  name="typeOfTreatment" ng-model="mentalhealth.typeOfTreatment" type="text" class="form-control" ng-required="true">
+                                            <p class="help-block" ng-if="addMentalHealthForm.typeOfTreatment.$error.required">Type of Treatment is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Treatment Facility *</label>
+                                            <input  name="treatmentFacility" ng-model="mentalhealth.treatmentFacility" type="text" class="form-control" ng-required="true">
+                                            <p class="help-block" ng-if="addMentalHealthForm.treatmentFacility.$error.required">Treatment Facility is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" ng-if="mentalhealth.receivingTreatment == 'YES'">
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Location</label>
+                                            <input  name="location" ng-model="mentalhealth.location" type="text" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Contact</label>
+                                            <input  name="contact" ng-model="mentalhealth.contact" type="text" class="form-control">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" ng-if="mentalhealth.receivingTreatment == 'YES'">
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Duration of Treatment</label>
+                                            <input  name="duration" ng-model="mentalhealth.treatmentDuration" type="text" class="form-control">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Prescribed Medications? *</label>
+                                            <select id="prescribedMedications" name="prescribedMedications" ng-model="mentalhealth.prescribedMedications" class="form-control" ng-required="true">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                                <option value="YES">YES</option>
+                                                <option value="NO">NO</option>
+                                            </select>
+                                            <p class="help-block" ng-if="addMentalHealthForm.prescribedMedications.$error.required">Prescribed Medications is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" ng-if="mentalhealth.prescribedMedications == 'YES'">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Type *</label>
+                                            <input  name="prescribedMedicationType" ng-model="mentalhealth.prescribedMedicationType" type="text" class="form-control" ng-required="true">
+                                            <p class="help-block" ng-if="addMentalHealthForm.prescribedMedicationType.$error.required">Type is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Prescribed Dosage *</label>
+                                            <input  name="prescribedDosage" ng-model="mentalhealth.prescribedDosage" type="text" class="form-control" ng-required="true">
+                                            <p class="help-block" ng-if="addMentalHealthForm.prescribedDosage.$error.required">Prescribed Dosage is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Does the client have any current or prior coexisting disorders? *</label>
+                                            <select id="iscoexistingDisorders" name="iscoexistingDisorders" ng-model="mentalhealth.iscoexistingDisorders" class="form-control" ng-required="true">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                                <option value="YES">YES</option>
+                                                <option value="NO">NO</option>
+                                            </select>
+                                            <p class="help-block" ng-if="addMentalHealthForm.iscoexistingDisorders.$error.required">Prior coexisting disorders is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6" ng-if="mentalhealth.iscoexistingDisorders=='YES'">
+                                        <div class="form-group">
+                                            <label>If yes, please specify</label>
+                                            <input  name="coexistingDisorders" ng-model="mentalhealth.coexistingDisorders" type="text" class="form-control" >
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Have any of the client’s coexisting disorders, prior or current mental health disorders been related to any prior or current criminal offense(s)? *</label>
+                                            <select name="iscriminalOffense" ng-model="mentalhealth.iscriminalOffense" class="form-control" ng-required="true">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                                <option value="YES">YES</option>
+                                                <option value="NO">NO</option>
+                                            </select>
+                                            <p class="help-block" ng-if="addMentalHealthForm.iscriminalOffense.$error.required">Coexisting Disorders is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6" ng-if="mentalhealth.iscriminalOffense=='YES'">
+                                        <div class="form-group">
+                                            <label>If yes, please specify</label>
+                                            <input  name="criminalOffense" ng-model="mentalhealth.criminalOffense" type="text" class="form-control" >
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Do you recommend a mental health screening for this client? *</label>
+                                            <select name="isScreening" ng-model="mentalhealth.isScreening" class="form-control" ng-required="true">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                                <option value="YES">YES</option>
+                                                <option value="NO">NO</option>
+                                            </select>
+                                            <p class="help-block" ng-if="addMentalHealthForm.isScreening.$error.required">Mental Health Screening is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6" ng-if="mentalhealth.isScreening=='YES'">
+                                        <div class="form-group">
+                                            <label>If yes, please specify</label>
+                                            <input  name="screening" ng-model="mentalhealth.screening" type="text" class="form-control">
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Submit</button>
+                                <a ui-sref="participants.view_mentalhealth" class="btn btn-warning">Cancel</a>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

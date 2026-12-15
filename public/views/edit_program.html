@@ -1,0 +1,161 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6">
+        <h2>Reentry Initiatives</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a >Reentry Initiatives</a>
+            </li>
+            <li class="active">
+                <strong>Edit Initiative</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Edit Initiative</h5>
+                </div>
+
+                <div class="ibox-content">
+                    <div class="panel-body">
+                        <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h5 class="panel-title">
+                                        <a data-toggle="collapse"  data-parent="#accordion" ng-click="isCollapsed3 = !isCollapsed3">Program Details</a>
+                                    </h5>
+                                </div>
+                            <div class="panel-body" id="collapse1" collapse="isCollapsed3" class="panel-collapse collapse">
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Program Name *</label>
+                                            <input id="programname" name="programname" ng-model="programedit.programname" type="text" class="form-control" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Track</label>
+                                            <input id="track" name="track" ng-model="programedit.track" type="text" class="form-control">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Start Date *</label>
+                                            <!--<input id="startdate" name="startdate" ng-model="initiative.startdate" type="text" class="form-control" required>-->
+                                            <div class="input-group date">
+                                                <input id="startdate" name="startdate" class="form-control" reentrydatepicker ng-model="programedit.startdate">
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>End Date *</label>
+                                            <!--<input id="enddate" name="enddate" ng-model="initiative.enddate" type="text" class="form-control" required>-->
+                                            <div class="input-group date">
+                                                <input id="enddate" name="enddate" class="form-control" reentrydatepicker ng-model="programedit.enddate">
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Created Date</label>
+                                            <!--<input id="createddate" name="createddate" ng-model="initiative.createddate" type="text" class="form-control">-->
+                                            <div class="input-group date">
+                                                <input id="createddate" name="createddate" class="form-control" reentrydatepicker ng-model="programedit.createddate">
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Updated Date *</label>
+                                            <!--<input id="updateddate" name="updateddate" ng-model="initiative.updateddate" type="text" class="form-control" required>-->
+                                            <div class="input-group date">
+                                                <input id="updateddate" name="updateddate" class="form-control" reentrydatepicker ng-model="programedit.updateddate">
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div class="form-group">
+                                            <label>Description</label>
+                                            <textarea id="descr" name="desc" rows="7" ng-model="programedit.desc" class="form-control"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">
+                                    <a data-toggle="collapse"  data-parent="#accordion" ng-click="isCollapsed4 = !isCollapsed4">Program Enrollment Details</a>
+                                </h4>
+                            </div>
+                            <div id="collapse2" collapse="isCollapsed4" class="panel-collapse collapse">
+                                <div class="panel-body">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Enroll Date</label>
+                                                <div class="input-group date">
+                                                    <input id="enrolldate" name="enrolldate" class="form-control" reentrydatepicker ng-model="programedit.enrolldate">
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <label>Disenroll Date</label>
+                                            <div class="input-group date">
+                                                <input id="disenrolldate" name="disenrolldate" class="form-control" reentrydatepicker ng-model="programedit.disenrolldate">
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Status</label>
+                                                <input id="status" name="status" ng-model="programedit.status" type="text" class="form-control">
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <div class="form-group">
+                                                <label>Disenroll Reason</label>
+                                                <textarea id="desc" name="desc" rows="7" ng-model="programedit.disenrollreason" class="form-control"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    <button type="button" class="btn btn-info" ng-click="updateAssignedProgram()">Update</button>
+                        <a ui-sref="initiatives.view_initiatives" class="btn btn-warning">Cancel</a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

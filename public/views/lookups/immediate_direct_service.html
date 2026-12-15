@@ -1,0 +1,123 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-3 col-xs-12 col-sm-3">
+        <h2>Lookup Settings</h2>
+    </div>
+    <div class="col-lg-9 col-xs-12 col-sm-9">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Administration</a>
+            </li>
+            <li>
+                <a>Lookup Settings</a>
+            </li>
+            <li class="active">
+                <strong>Immediate Direct Services Requirements</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<!--<div class="col-lg-6">
+        <div class="title-action">
+        <button class="btn btn-primary" ng-click="raceModal()">Form in simple modal box</button>
+        </div>
+    </div>-->
+</div>
+<div class="wrapper wrapper-content animated fadeInRight" ng-init="getAllImmediateDirectService()">
+    <div class="row" access="lookup.write">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{{iDServiceedit ? 'Edit New Immediate Direct Service' : 'Add New Immediate Direct Service'}}</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <form role="form" name="lookupIDServiceForm" novalidate>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label for="iDServiceDesc" class="sr-only">Immediate Direct Service Requirement Description</label>
+                                            <input type="text" placeholder="Immediate Direct Service" id="iDServiceDesc" name="iDServiceDesc"
+                                                ng-model="iDService.iDServiceDesc" class="form-control" ng-required="true"
+                                                ng-pattern="regExpLookups" ng-maxlength="75">
+                                            <span class="help-block"
+                                                ng-if="lookupIDServiceForm.iDServiceDesc.$error.required">Immediate Direct Service is
+                                                required</span>
+                                            <span class="help-block"
+                                                ng-if="lookupIDServiceForm.iDServiceDesc.$error.pattern">Immediate Direct Service should contain
+                                                only [a-z,A-Z,0-9,-,&,',/,.]</span>
+                                            <span class="help-block"
+                                                ng-if="lookupIDServiceForm.iDServiceDesc.$error.maxlength">Immediate Direct Service should be
+                                                less than 75 characters</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="form-group" access="lookup.write">
+                                            <button class="btn btn-primary" type="submit" ng-if="!iDServiceedit"
+                                                ng-click="addImmediateDirectService(lookupIDServiceForm)">Add</button>
+                                            <button class="btn btn-success" type="submit" ng-if="iDServiceedit"
+                                                ng-click="updateImmediateDirectService(lookupIDServiceForm)">Update</button>
+                                            <button class="btn btn-warning" type="button" ng-if="iDServiceedit"
+                                                ng-click="cancelImmdiateDirectServiceUpdate()">Cancel</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <p class=" text-danger"><i> Editing lookup values will affect existing
+                                                records</i></p>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>All Immediate Direct Service Requirements</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-12 h-scroll">
+                            <table datatable="ng" dt-options="dtOptionsIDS" dt-column-defs="dtColumnDefs"
+                                class="table table-striped table-bordered" id="iDService-table">
+                                <thead>
+                                    <tr>
+                                        <th>Immediate Direct Service</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="iDService in iDServicelist">
+                                        <td>{{ iDService.iDServiceDesc }}</td>
+                                        <td>
+                                            <button type="button" access="lookup.write"
+                                                class="btn btn-warning btn-circle" tooltip-placement="top"
+                                                tooltip="Edit Immediate Direct Service" ng-disabled="iDServiceedit"
+                                                onclick="angular.element(this).scope().getImmediateDirectServiceByID(this.value)"
+                                                value="{{iDService._id}}"><i class="glyphicon glyphicon-edit"></i></button>
+                                            <button type="button" access="lookup.write"
+                                                class="btn btn-danger btn-circle" tooltip-placement="top"
+                                                tooltip="Delete Immediate Direct Service" ng-disabled="iDServiceedit"
+                                                onclick="angular.element(this).scope().deleteImmdiateDirectService(this.value)"
+                                                value="{{iDService._id}}"><i
+                                                    class="glyphicon glyphicon-remove"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

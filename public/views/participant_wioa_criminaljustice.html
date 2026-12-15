@@ -1,0 +1,278 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-4">
+        <h2>Clients</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Clients</a>
+            </li>
+            <li class="active">
+                <strong>Employee Education Public Assisstance</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn" ng-init="getWIOACriminalJusctice();">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Client Name : {{participantName}}</h5>
+                </div>
+                <form name="partWIOAForm">
+                    <div class="ibox-content wizard">
+                        <div class="wioacjh">
+                            <div class="content">
+                                <div class="ibox-title">
+                                    <h5>LINC - WIOA and Other Program Information</h5>
+                                </div>
+                                <div class="p-lg">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" >
+                                                <label>Dislocated Worker(WIOA)</label>
+                                                <select name="wioaDislocatedWorker" class="form-control" ng-model="custCriminalJusctice.wioaDislocatedWorker" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes, Local Formula">Yes, Local Formula</option>
+                                                    <option value="Yes, Statewide">Yes, Statewide</option>
+                                                    <option value="Yes, Both Local Formula and Statewide">Yes, Both Local Formula and Statewide</option>
+                                                    <option value="Reportable Individual">Reportable Individual</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Other WIOA or Non-WIOA Programs</label>
+                                                <select name="wioaNonWIOAPrograms" class="form-control" ng-model="custCriminalJusctice.wioaNonWIOAPrograms" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes, Other WIOA or Non-WIOA Programs">Yes, Other WIOA or Non-WIOA Programs</option>
+                                                    <option value="I/DD, MH or other disability programs">I/DD, MH or other disability programs</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Registered Apprenticeship Program *</label>
+                                                <ui-select multiple name="wioaApprenticeshipProgram" ng-model="custCriminalJusctice.wioaApprenticeshipProgram" theme="bootstrap" ui-select-required ng-disabled="disabled" sortable="true" close-on-select="false">
+                                                    <ui-select-match placeholder="">{{$item}} </ui-select-match>
+                                                    <ui-select-choices repeat="wioaApprenticeshipProgram in apprenticeshipProgram | filter:$select.search">
+                                                        <div ng-bind-html="wioaApprenticeshipProgram | highlight: $select.search"></div>
+                                                    </ui-select-choices>
+                                                </ui-select>
+                                                <p class="help-block" ng-if="partWIOAForm.wioaApprenticeshipProgram.$invalid">Registered Apprenticeship Program is required</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Recipient of Incumbent Worker Training</label>
+                                                <select name="wioaWorkerTraining" class="form-control" ng-model="custCriminalJusctice.wioaWorkerTraining" ng-disabled="viewparticipant">
+                                                    <option value=""  ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Statewide 15% and/or Rapid Response 25% only">Statewide 15% and/or Rapid Response 25% only</option>
+                                                    <option value="Local Formula only (20%)">Local Formula only (20%)</option>
+                                                    <option value="Both Statewide and Local Formula">Both Statewide and Local Formula</option>
+                                                    <option value="H-1B funded grant">H-1B funded grant</option>
+                                                    <option value="DWG funded grant">DWG funded grant</option>
+                                                    <option value="NFJP funded grant">NFJP funded grant</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ibox-title">
+                            <h5>LINC - Criminal Justice Information</h5>
+                        </div>
+<!--                        <div class="wizard">-->
+                            <div class="content">
+                                <div class="p-lg">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Ex-Offender Status at Program Entry</label>
+                                                <select name="criminalJusExOffenderStatus" class="form-control" ng-model="custCriminalJusctice.criminalJusExOffenderStatus" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes" >Yes</option>
+                                                    <option value="Did not disclose">Did not disclose</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Offender Status at Enrollment</label>
+                                                <select name="criminalOffenderStatusEnrollment" class="form-control" ng-model="custCriminalJusctice.criminalOffenderStatusEnrollement" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="Adult Jail">Adult Jail</option>
+                                                    <option value="Adult Prison">Adult Prison</option>
+                                                    <option value="Adult Probation">Adult Probation</option>
+                                                    <option value="Adult Sentence or Diversion">Adult Sentence or Diversion</option>
+                                                    <option value="At-risk individual who is not an offender">At-risk individual who is not an offender</option>
+                                                    <option value="Juvenile alternative sentencing or diversion">Juvenile alternative sentencing or diversion</option>
+                                                    <option value="Juvenile Correctional Facility ">Juvenile Correctional Facility </option>
+                                                    <option value="Juvenile Detention Facility">Juvenile Detention Facility</option>
+                                                    <option value="Juvenile Probation">Juvenile Probation</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                        <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Incarcerated at Program Entry</label>
+                                                <select name="criminalJusProgramEntry" class="form-control" ng-model="custCriminalJusctice.criminalJusProgramEntry" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes" >Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                            <div class="col-lg-6">
+                                                <div class="form-group">
+                                                    <label>Direct Referral From Justice System</label>
+                                                    <select name="criminalJusDirectReferral" class="form-control" ng-model="custCriminalJusctice.criminalJusDirectReferral" ng-disabled="viewparticipant">
+                                                        <option value="" ng-selected="true">-- Please Select --</option>
+                                                        <option value="No">No</option>
+                                                        <option value="Yes" >Yes</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>In Work Release Program </label>
+                                                <select name="criminalJusWorkReleaseProgram" class="form-control" ng-model="custCriminalJusctice.criminalJusWorkReleaseProgram" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label> Most Recent Type of Offense </label>
+                                                <select name="criminalJusTypeofOffense" class="form-control"  ng-model="custCriminalJusctice.criminalJusTypeofOffense" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="Property Crime">Property Crime</option>
+                                                    <option value="Drug Crimes">Drug Crimes</option>
+                                                    <option value="Public Order Crime">Public Order Crime</option>
+                                                    <option value="Other Offenses">Other Offenses</option>
+                                                    <option value="Information not available">Information not available</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Employment Status at Incarceration</label>
+                                                <select name="criminalJusEmploymentStatus" class="form-control" ng-model="custCriminalJusctice.criminalJusEmploymentStatus" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="Not Employed">Not Employed</option>
+                                                    <option value="Unsubsidized Employment">Unsubsidized Employment</option>
+                                                    <option value="Registered Apprenticeship">Registered Apprenticeship</option>
+                                                    <option value="Military">Military</option>
+                                                    <option value="Unknown">Unknown</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Criminal Justice System Identifier </label>
+                                                <select name="criminalJusSystemIdentifier" class="form-control" ng-model="custCriminalJusctice.criminalJusSystemIdentifier" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="Federal ID">Federal ID</option>
+                                                    <option value="State CJ Record ID">State CJ Record ID</option>
+                                                    <option value="State Prison ID">State Prison ID</option>
+                                                    <option value="Local Probation Agency ID">Local Probation Agency ID</option>
+                                                    <option value="Local Jail ID">Local Jail ID</option>
+                                                    <option value="Other">Other</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Date Released from Incarceration </label>
+                                            <div class="input-group date">
+                                                <input type="text" ng-model="custCriminalJusctice.criminalJusDateOfReleased" ng-disabled="viewparticipant"
+                                                       reentrydatepicker class="form-control" name="criminalJusDateOfReleased"
+                                                       mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                       ng-pattern=regexpDate >
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                            <p class="help-block" ng-if="partWIOAForm.criminalJusDateOfReleased.$error.pattern">Please enter valid date</p>
+                                        </div>
+                                    </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Date of Anticipated Release From Incarceration</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custCriminalJusctice.criminalJusDateOfAnticipated" ng-disabled="viewparticipant" reentrycurrentdatepicker class="form-control"
+                                                           name="criminalJusDateOfAnticipated" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-pattern=regexpDate>
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partWIOAForm.criminalJusDateOfAnticipated.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                            </div>
+                                        </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Date Released from Correctional Facility or Placed on Probation</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="custCriminalJusctice.criminalDateOfCorrectionalFacility" ng-disabled="viewparticipant" reentrycurrentdatepicker class="form-control"
+                                                           name="criminalDateOfCorrectionalFacility" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-pattern=regexpDate>
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="partWIOAForm.criminalDateOfCorrectionalFacility.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label>Post-Release Status</label>
+                                                <select name="postReleseStatus" class="form-control" ng-model="custCriminalJusctice.criminalJusPostReleaseStatus" ng-disabled="viewparticipant">
+                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                    <option value="Parole">Parole</option>
+                                                    <option value="Probation" >Probation</option>
+                                                    <option value="Bail">Bail </option>
+                                                    <option value="Without Conditions">Without Conditions</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            </div>
+                                        </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <button type="button"  ng-click="addWIOACriminalJusctice(partWIOAForm)" ng-disabled="viewparticipant" class="btn btn-primary" access="WIOA_criminal_justice.write" ng-show="addCustomPage">Save</button>
+                                            <button type="button"  ng-click="addWIOACriminalJusctice(partWIOAForm)" class="btn btn-primary" access="WIOA_criminal_justice.write" ng-show="editCustomPage">Update</button>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="pull-right">
+                                            <a ng-click="savePage(['emp_edu_public_assistance.read','emp_edu_public_assistance.write','new_participant.write','new_participant.read','prerelease_contact.write','prerelease_contact.read','medical_mental_health.write','medical_mental_health.read','employment.write','employment.read','education.write','education.read','residential_info.write','residential_info.read'],partWIOAForm,'custCriminalJustice')" class="btn btn-outline btn-primary">Back</a>
+                                            <a  ng-click="savePage(['core_services.write','core_services.read','training_services.read','training_services.write','emp_edu_credentials.read','emp_edu_credentials.write',
+                                                                'outcome_exit.read','outcome_exit.write','followup.read','followup.write','part_assessments.write','part_assessments.read','notes.write','notes.read'],partWIOAForm,'custCriminalJustice')" class="btn btn-outline btn-primary">Next</a>
+                                        </div>
+                                    </div>
+                                    </div>
+                            </div>
+<!--                                </div>-->
+                     </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,133 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-xs-12 col-sm-4">
+        <h2>Lookup Settings</h2>
+    </div>
+    <div class="col-lg-6 col-xs-12 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Administration</a>
+            </li>
+            <li>
+                <a>Lookup Settings</a>
+            </li>
+            <li class="active">
+                <strong>Review Frequency</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight" ng-init="getAllAssessmentFrequency()">
+    <div class="row" access="lookup.write">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{{assessmentfrequencyedit ? 'Edit Review Frequency' : 'Add New Review Frequency'}}</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <form role="form" name="lookupAssessmentFrequencyForm" novalidate>
+                                <div class="row">
+                                    <!--<div class="col-lg-3">
+                                        <div class="form-group" show-errors>
+                                            <label for="assessmentfrequencyCode" class="sr-only">Assessment Frequency Code</label>
+                                            <input type="text" placeholder="Code" id="assessmentfrequencyCode" name="assessmentfrequencyCode" ng-model="assessmentfrequency.assessmentfrequencyCode" class="form-control" ng-required="true">
+                                        </div>
+                                    </div>-->
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label for="assessmentfrequencyDesc" class="sr-only">Review Frequency
+                                                Description</label>
+                                            <input type="text" placeholder="Review Frequency"
+                                                id="assessmentfrequencyDesc" name="assessmentfrequencyDesc"
+                                                ng-model="assessmentfrequency.assessmentfrequencyDesc"
+                                                class="form-control" ng-required="true" ng-pattern="regExpLookups"
+                                                ng-maxlength="75">
+                                            <span class="help-block"
+                                                ng-if="lookupAssessmentFrequencyForm.assessmentfrequencyDesc.$error.required">Review
+                                                frequency is required</span>
+                                            <span class="help-block"
+                                                ng-if="lookupAssessmentFrequencyForm.assessmentfrequencyDesc.$error.pattern">Field
+                                                should contain only [a-z,A-Z,0-9,-,&,',/,.]</span>
+                                            <span class="help-block"
+                                                ng-if="lookupAssessmentFrequencyForm.assessmentfrequencyDesc.$error.maxlength">Field
+                                                should be less than 75 characters</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="form-group" access="lookup.write">
+                                            <button class="btn btn-primary" type="submit"
+                                                ng-if="!assessmentfrequencyedit"
+                                                ng-click="addAssessmentFrequency(lookupAssessmentFrequencyForm)">Add</button>
+                                            <button class="btn btn-success" type="submit"
+                                                ng-if="assessmentfrequencyedit"
+                                                ng-click="updateAssessmentFrequency(lookupAssessmentFrequencyForm)">Update</button>
+                                            <button class="btn btn-warning" type="button"
+                                                ng-if="assessmentfrequencyedit"
+                                                ng-click="cancelAssessmentFrequencyUpdate()">Cancel</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <p class=" text-danger"><i> Editing lookup values will affect existing
+                                                records</i></p>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>All Review Frequencies</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-12 h-scroll">
+                            <table datatable="ng" dt-options="dtOptionsRrf" dt-column-defs="dtColumnDefs"
+                                class="table table-striped table-bordered" id="frequency-table">
+                                <thead>
+                                    <tr>
+                                        <!-- <th>Assessment Frequency Code</th>-->
+                                        <th>Review Frequency</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="af in allassessmentfrequency">
+                                        <!--<td>{{ af.assessmentfrequencyCode }}</td>-->
+                                        <td>{{ af.assessmentfrequencyDesc }}</td>
+                                        <td>
+                                            <button type="button" access="lookup.write"
+                                                class="btn btn-warning btn-circle" tooltip-placement="top"
+                                                tooltip="Edit Review Frequency"
+                                                ng-disabled="assessmentfrequencyedit || af.assessmentfrequencyDesc == 'Daily' || af.assessmentfrequencyDesc == 'Biweekly' || af.assessmentfrequencyDesc == 'Weekly' || af.assessmentfrequencyDesc == 'Monthly'"
+                                                onclick="angular.element(this).scope().getAssessmentFrequencyByID(this.value)"
+                                                value="{{af._id}}"><i class="glyphicon glyphicon-edit"></i></button>
+                                            <button type="button" access="lookup.write"
+                                                class="btn btn-danger btn-circle" tooltip-placement="top"
+                                                tooltip="Delete Review Frequency"
+                                                ng-disabled="assessmentfrequencyedit || af.assessmentfrequencyDesc == 'Daily' || af.assessmentfrequencyDesc == 'Biweekly' || af.assessmentfrequencyDesc == 'Weekly' || af.assessmentfrequencyDesc == 'Monthly'"
+                                                onclick="angular.element(this).scope().deleteAssessmentFrequency(this.value)"
+                                                value="{{af._id}}"><i class="glyphicon glyphicon-remove"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

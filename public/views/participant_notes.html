@@ -1,0 +1,106 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-4">
+        <h2>Clients</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Clients</a>
+            </li>
+            <li class="active">
+                <strong>Notes Details</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn" ng-init="getNotes();">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Client Name : {{participantName}}</h5>
+                </div>
+                <form name="partNotesForm" confirm-on-exit novalidate>
+                    <div class="ibox-content wizard">
+                        <div class="wizard">
+                            <div class="ibox-title">
+                                <h5>LINC - Notes</h5>
+                            </div>
+                            <div class="content">
+                                <div ng-form="notesForm" class="p-lg">
+                                    <div class="row">
+                                        <div class="col-lg-4">
+                                            <div class="form-group" show-errors>
+                                                <label>Date *</label>
+                                                <div class="input-group date">
+                                                    <input type="text" ng-model="participantNote.notesDate" ng-disabled="viewNote"
+                                                           reentrydatepicker class="form-control" name="notesDate"
+                                                           mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                           ng-pattern=regexpDate ng-required="true">
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                                <p class="help-block" ng-if="notesForm.notesDate.$error.pattern">Please enter valid date</p>
+                                                <p class="help-block" ng-if="notesForm.notesDate.$error.required">Date is required</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-8">
+                                            <div class="form-group" show-errors>
+                                                <label>Notes *</label>
+                                                <textarea name="notes" class="form-control" ng-model="participantNote.notes" ng-required="true" ng-disabled="viewNote"></textarea>
+                                                <p class="help-block" ng-if="notesForm.notes.$error.required">Notes is required</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button type="button" ng-show="editNote===false&&viewNote===false" ng-click="addNotes(notesForm,partNotesForm)"  class="btn btn-primary" access="notes.write">Add</button>
+                                    <button type="button" ng-show="editNote==true&&viewNote===false" ng-click="updateNotes(notesForm,partNotesForm)" class="btn btn-info">Update</button>
+                                    <button type="button" ng-show="editNote===true ||viewNote===true" ng-click="cancelUpdate(notesForm,partNotesForm)" class="btn btn-warning">Cancel</button>
+                                </div>
+                            </div>
+                            <div style="padding-left: 5px;padding-right: 5px">
+
+                                    <table class="table table-striped table-bordered">
+                                        <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Notes</th>
+                                            <th>Created By</th>
+                                            <th>Created On</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr ng-repeat="notes in participantNotes">
+                                            <td style="width:100px">
+                                                {{notes.notesDate|dateFormat}}
+                                            </td>
+                                            <td>
+                                                <span tooltip-placement="top" tooltip="{{notes.notes}}">{{notes.notes}}</span>
+                                            </td>
+                                            <td>
+                                                <span tooltip-placement="top" tooltip="{{notes.createdBy}}">{{notes.userFirstName}} {{notes.userLastName}}</span>
+                                            </td>
+                                            <td>
+                                                {{notes.created|dateFormat}}
+                                            </td>
+                                            <td style="width:150px">
+                                                <button type="button"   class="btn btn-default btn-circle" tooltip-placement="top" tooltip="View Notes" onclick="angular.element(this).scope().viewNotes(this.value,'view')" value="{{notes._id}}"><i class="glyphicon glyphicon-eye-open"></i></button>
+                                                <button type="button" access="notes.write" ng-disabled="editNote" class="btn btn-warning btn-circle" tooltip-placement="top" tooltip="Edit Notes" onclick="angular.element(this).scope().getNotesByID(this.value)" value="{{notes._id}}"><i class="glyphicon glyphicon-edit"></i></button>
+                                                <button type="button" access="notes.write" ng-disabled="editNote" class="btn btn-danger btn-circle" tooltip-placement="top" tooltip="Delete Notes" onclick="angular.element(this).scope().deleteNotes(this.value)" value="{{notes._id}}"><i class="glyphicon glyphicon-remove"></i> </button>
+                                            </td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="text-right">
+                                    <a ng-click="nextPage(['part_liteyouth.write','part_liteyouth.read','part_assessments.write','part_assessments.read','followup.read','followup.write','outcome_exit.read','outcome_exit.write','emp_edu_credentials.read','emp_edu_credentials.write','training_services.read','training_services.write','core_services.write','core_services.read','WIOA_criminal_justice.read','WIOA_criminal_justice.write','emp_edu_public_assistance.read','emp_edu_public_assistance.write','new_participant.write','new_participant.read','prerelease_contact.write','prerelease_contact.read','medical_mental_health.write','medical_mental_health.read','employment.write','employment.read','education.write','education.read','residential_info.write','residential_info.read'])" class="btn btn-outline btn-primary">Back</a>
+                                </div>
+                            </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+

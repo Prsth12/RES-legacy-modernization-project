@@ -1,0 +1,537 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <h2>Clients</h2>
+    </div>
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li><a ui-sref="participants.view_participants">Clients</a></li>
+            <li class="active">
+                <strong>Demographic</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn" ng-init="getNewDemographic();getAllUsers()">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Client Name : {{participantName}}</h5>
+                </div>
+                <div class="row">
+                    <div class="demohraphic">
+                    <div class="help-tip">
+<!--                        <i class="fa fa-info-circle"></i>-->
+                        <p>Logic Rules for Data Disability Entries
+                        Data Item  Individual with a Disability (WIOA) - PIRL: # 202 : <br>A) IF Individual With a Disability SDDA Services (PIRL 204) =1, THEN Individual With a Disability (PIRL 202) must = 1<br>
+                        B) IF Individual With A Disability LSMHA Services (PIRL 205) = 1, THEN Individual With A Disability (PIRL 202) must = 1<br>
+                        C) IF Individual With A Disability Medicaid HCBS Services (PIRL 206) = 1, THEN Individual With A Disability (PIRL 202) must = 1<br>
+                        D) IF Individual With A Disability Work Setting (PIRL 207) > 0, THEN Individual With A Disability (PIRL 202) must = 1<br>
+                        E) IF Individual With A Disability Type of Customized Employment Services Received (PIRL 208) > 0, THEN Individual With A Disability (PIRL 202) must = 1<br>
+                        F) IF Individual With A Disability Financial Capability (PIRL 209) > 0, THEN Individual With A Disability (PIRL 202) must = 1<br>
+                        G) IF Individual With A Disability Individualized Education Program Participant (PIRL 939) 1 OR 2, THEN Individual With A Disability (PIRL 202) must = 1<br>
+                        H) IF Individual With A Disability Section 504 Plan (PIRL 940) = 1, THEN Individual With A Disability (PIRL 202) must = 1<br>
+                        Data Item  Category Of Disability - PIRL # 203: A) IF Individual With a Disability (PIRL 202) = 1 AND Program Entry (WIOA) (PIRL 900) is NOT blank, THEN Category of Disability (PIRL 203) must be > 0<br>
+                        B) IF Individual With a Disability (PIRL 202) = 0 AND Program Entry (WIOA) (PIRL 900) is NOT blank, THEN Category of Disability (PIRL 203) must = 0<br>
+                        C) IF Individual With a Disability (PIRL 202) = 9 AND Program Entry (WIOA) (PIRL 900) is NOT blank, THEN Category of Disability (PIRL 203) must = 9
+                    </p>
+                    </div>
+                    </div>
+                </div>
+                <form  name="participantform">
+                <div class="ibox-content wizard">
+                    <div class="wizard">
+                        <div class="content">
+                            <div class="ibox-title">
+                                <h5>LINC - Client Demographic Information</h5>
+                            </div>
+
+                            <div class="p-lg">
+
+                                            <div class="row">
+                                                <div class="col-lg-6">
+                                                    <div class="form-group" show-errors>
+                                                        <label>REO Grant #</label>
+                                                        <input id="demoREOGrantNo" name="demoREOGrantNo" ng-model="custDemographic.demoREOGrantNo" ng-disabled="viewparticipant" type="text" class="form-control" ng-maxlength="15">
+                                                        <p class="help-block" ng-if="participantform.demoREOGrantNo.$error.maxlength">REO Grant # allow 15 digits only</p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="form-group" show-errors>
+                                                        <label>D- Special Project ID # </label>
+                                                        <input id="projectID" name="demoSpecialProjectID" type="text" class="form-control" ng-model="custDemographic.demoSpecialProjectID" ng-disabled="viewparticipant" ng-maxlength="15">
+                                                        <p class="help-block" ng-if="participantform.demoSpecialProjectID.$error.maxlength">D- Special Project ID # allow 15 digits only</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Date of Data Entry</label>
+                                            <div class="input-group date">
+                                                <input type="text" ng-model="custDemographic.demoDateofDataEntry" ng-disabled="viewparticipant"
+                                                       reentrydatepicker class="form-control" name="demoDateofDataEntry"
+                                                       mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                       ng-pattern=regexpDate >
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                            <p class="help-block" ng-if="participantform.demoDateofDataEntry.$error.pattern">Please enter valid date</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Case Manager</label>
+                                            <select name="caseMangager" class="form-control" ng-model="custDemographic.demoCaseManager" ng-disabled="viewparticipant" ng-options="user._id as user.firstName+' '+user.lastName for user in users">
+                                                <option value="" ng-selected="true">-- Please Select --</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                            <div class="row">
+                                                <div class="col-lg-6">
+                                                    <div class="form-group" show-errors>
+                                                        <label>Unique Ind. ID</label>
+                                                        <input id="demoUniqueIndID" name="demoUniqueIndID"  ng-model="custDemographic.demoUniqueIndID" ng-disabled="viewparticipant" type="text" class="form-control" ng-maxlength="15">
+                                                        <p class="help-block" ng-if="participantform.demoUniqueIndID.$error.maxlength">Unique Ind. ID allow 15 digits only</p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="form-group" show-errors>
+                                                        <label>OBS Number</label>
+                                                        <input id="demoOBSNumber" name="demoOBSNumber" ng-model="custDemographic.demoOBSNumber" ng-disabled="viewparticipant" type="text" class="form-control" ng-maxlength="15">
+                                                        <p class="help-block" ng-if="participantform.demoOBSNumber.$error.maxlength">OBS Number allow 15 digits only</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Date of Entry</label>
+                                            <div class="input-group date">
+                                                <input type="text" ng-model="custDemographic.demoDateOfEntry" ng-disabled="viewparticipant"
+                                                       reentrydatepicker class="form-control" name="demoDateOfEntry"
+                                                       mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                       ng-pattern=regexpDate >
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                            <p class="help-block" ng-if="participantform.demoDateofDataEntry.$error.pattern">Please enter valid date</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr/>
+                                            <div class="row">
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <label>Ethnicity Hispanic/Latino</label>
+                                                        <select name="demoEthnicityHispanic" class="form-control" ng-model="custDemographic.demoEthnicityHispanic" ng-disabled="viewparticipant">
+                                                            <option value="">-- Please Select --</option>
+                                                            <option value="No">No</option>
+                                                            <option value="Yes">Yes</option>
+                                                            <option value="Participant did not self-identify">Participant did not self-identify</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <label>Am. Indian/AK Native</label>
+                                                        <select name="demoNativeIndian" class="form-control" ng-model="custDemographic.demoNativeIndian" ng-disabled="viewparticipant">
+                                                            <option value="">-- Please Select --</option>
+                                                            <option value="No">No</option>
+                                                            <option value="Yes">Yes</option>
+                                                            <option value="Participant did not self-identify">Participant did not self-identify</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <label>Asian</label>
+                                                        <select name="demoAsian" class="form-control" ng-model="custDemographic.demoAsian" ng-disabled="viewparticipant">
+                                                            <option value="">-- Please Select --</option>
+                                                            <option value="No">No</option>
+                                                            <option value="Yes">Yes</option>
+                                                            <option value="Participant did not self-identify">Participant did not self-identify</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <label>Black/African Amer.</label>
+                                                        <select name="demoBlackAfrican" class="form-control" ng-model="custDemographic.demoBlackAfrican" ng-disabled="viewparticipant">
+                                                            <option value="" ng-selected="true">-- Please Select --</option>
+                                                            <option value="No">No</option>
+                                                            <option value="Yes">Yes</option>
+                                                            <option value="Participant did not self-identify">Participant did not self-identify</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <label>Nat. HI/Other Pac. Is.</label>
+                                                        <select name="demoOtherPac" class="form-control" ng-model="custDemographic.demoOtherPac" ng-disabled="viewparticipant">
+                                                            <option value="" ng-selected="true">-- Please Select --</option>
+                                                            <option value="No">No</option>
+                                                            <option value="Yes">Yes</option>
+                                                            <option value="Participant did not self-identify">Participant did not self-identify</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                <div class="row">
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <label>White</label>
+                                                        <select name="demoWhite" class="form-control" ng-model="custDemographic.demoWhite" ng-disabled="viewparticipant">
+                                                            <option value="" ng-selected="true">-- Please Select --</option>
+                                                            <option value="No">No</option>
+                                                            <option value="Yes">Yes</option>
+                                                            <option value="Participant did not self-identify">Participant did not self-identify</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <hr/>
+                                                 <div class="row">
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group">
+                                                                <label>Individual With a  Disability</label>
+                                                                <select name="demoDisability" class="form-control" ng-model="custDemographic.demoDisability" ng-change="disabilityChange()" ng-disabled="viewparticipant">
+                                                                    <option value="" ng-selected="true">-- Please Select --</option>
+                                                                    <option value="No">No</option>
+                                                                    <option value="Yes" >Yes</option>
+                                                                    <option value="Participant did not self-identify">Participant did not self-identify </option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                     <div class="col-lg-6">
+                                                         <div class="form-group" show-errors>
+                                                             <label> If Yes, record category(s) of disability:</label>
+                                                             <select name="demoIfYesofDisability" class="form-control" ng-model="custDemographic.demoIfYesofDisability" ng-disabled="viewparticipant||categorydisability" ng-required="custDemographic.demoDisability == 'Yes'">
+                                                                 <option value="" ng-selected="true">-- Please Select --</option>
+                                                                 <option value="Physcial/ Chronical Health Condition">Physcial/ Chronical Health Condition</option>
+                                                                 <option value="Physical/Mobility Impairment">Physical/Mobility Impairment</option>
+                                                                 <option value="Mental or Psychiatric Disability">Mental or Psychiatric Disability</option>
+                                                                 <option value="Vision-related disability">Vision-related disability</option>
+                                                                 <option value="Hearing-related disability">Hearing-related disability</option>
+                                                                 <option value="Learning Disability">Learning Disability</option>
+                                                                 <option value="Cognitive/Intellectual disability">Cognitive/Intellectual disability</option>
+                                                                 <option value="Participant did not disclose type of disability">Participant did not disclose type of disability</option>
+                                                                 <option value="No Disability">No Disability</option>
+                                                             </select>
+                                                             <p class="help-block" ng-if="participantform.demoIfYesofDisability.$error.required">Category(s) of disability is required</p>
+                                                         </div>
+                                                     </div>
+                                                    </div>
+                                            <hr/>
+                                            <div class="row">
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <label>Disability SDDA Services</label>
+                                                        <select name="demoDisSDDAServices" class="form-control" ng-model="custDemographic.demoDisSDDAServices" ng-disabled="viewparticipant">
+                                                            <option value="" ng-selected="true">-- Please Select --</option>
+                                                            <option value="SDDA">SDDA</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <label>Disability LSMHA </label>
+                                                        <select name="demoDisLSMHA" class="form-control" ng-model="custDemographic.demoDisLSMHA" ng-disabled="viewparticipant">
+                                                            <option value="" ng-selected="true">-- Please Select --</option>
+                                                            <option value="LSMHA">LSMHA</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <label>Disability Medicaid HCBS Ser.</label>
+                                                        <select name="demoDisMedicaidHCBSSer" class="form-control" ng-model="custDemographic.demoDisMedicaidHCBSSer" ng-disabled="viewparticipant">
+                                                            <option value="" ng-selected="true">-- Please Select --</option>
+                                                            <option value="HCBS waiver">HCBS waiver</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <label>Disability Work Setting</label>
+                                                        <select name="demoDisWorkSetting" class="form-control" ng-model="custDemographic.demoDisWorkSetting" ng-disabled="viewparticipant">
+                                                            <option value="" ng-selected="true">-- Please Select --</option>
+                                                            <option value="Competitive Integrated Employment">Competitive Integrated Employment</option>
+                                                            <option value="Individual Supported Employment">Individual Supported Employment</option>
+                                                            <option value="Group Supported Employment">Group Supported Employment </option>
+                                                            <option value="Sheltered workshop">Sheltered workshop</option>
+                                                            <option value="Combination of two or more settings">Combination of two or more settings</option>
+                                                            <option value="Not Employed">Not Employed</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <label>Disability  Employee Services Rec.</label>
+                                                        <select name="demoDisEmployeeServicesRec" class="form-control" ng-model="custDemographic.demoDisEmployeeServicesRec" ng-disabled="viewparticipant">
+                                                            <option value="" ng-selected="true">-- Please Select --</option>
+                                                            <option value="Discovery assessment services">Discovery assessment services</option>
+                                                          <option value="Developed a customized employment search plan">Developed a customized employment search plan</option>
+                                                            <option value="Employer negotiation services">Employer negotiation services</option>
+                                                       <option value="Secured employment as a result of receiving customized employment services and received extended support services" ng-style="br">
+                                                           Secured employment as a result of receiving customized employment services and received extended support services</option>
+                                                            <option value="No CES services">No CES services</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <label>Disability Financial Capability</label>
+                                                        <select name="demoDisFinancialCapability" class="form-control" ng-model="custDemographic.demoDisFinancialCapability" ng-disabled="viewparticipant">
+                                                            <option value=""  ng-selected="true">-- Please Select --</option>
+                                                            <option value="No">No</option>
+                                                            <option value="Benefit planning services">Benefit planning services</option>
+                                                            <option value="Financial capability/asset development services">Financial capability/asset development services</option>
+                                                            <option value="Benefit planning services and financial capability/asset development services">Benefit planning services and financial capability/asset development services</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <hr/>
+                                            <div class="row">
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <label> Cultural Barriers at Program Entry</label>
+                                                        <select name="demoCulturalBarriers" class="form-control" ng-model="custDemographic.demoCulturalBarriers" ng-disabled="viewparticipant">
+                                                            <option value="" ng-selected="true">-- Please Select --</option>
+                                                            <option value="No" >No</option>
+                                                            <option value="Yes">Yes</option>
+                                                            <option value="Participant did not self-identify">Participant did not self-identify</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <label>Single Parent at Program Entry</label>
+                                                        <select name="demoSingleParent" class="form-control" ng-model="custDemographic.demoSingleParent" ng-disabled="viewparticipant">
+                                                            <option value="" ng-selected="true" >-- Please Select --</option>
+                                                            <option value="No" >No</option>
+                                                            <option value="Yes" >Yes</option>
+                                                            <option value="Participant did not self-identify">Participant did not self-identify</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <label> Alcohol/Drug Abuse at Enrollment</label>
+                                                        <select name="demoAlcoholDrug" class="form-control" ng-model="custDemographic.demoAlcoholDrug" ng-disabled="viewparticipant">
+                                                            <option value="" ng-selected="true">-- Please Select --</option>
+                                                            <option value="Yes">Yes</option>
+                                                            <option value="No">No</option>
+                                                            <option value="Unknown">Unknown</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <label> Health Issues</label>
+                                                        <select name="demoHealthIssues" class="form-control" ng-model="custDemographic.demoHealthIssues" ng-disabled="viewparticipant">
+                                                            <option value="" ng-selected="true">-- Please Select --</option>
+                                                            <option value="Yes, significant health issues">Yes, significant health issues</option>
+                                                            <option value="No significant health issues" selected >No significant health issues</option>
+                                                            <option value="Participant did not self-identify">Participant did not self-identify</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-6">
+                                                    <div class="form-group" >
+                                                        <label> Housing Status at Enrollment</label>
+                                                        <select name="demoHousingStatus" class="form-control" ng-model="custDemographic.demoHousingStatus" ng-disabled="viewparticipant">
+                                                            <option value="" ng-selected="true">-- Please Select --</option>
+                                                            <option value="Own/rent apartment, room or house"> Own/rent apartment, room or house</option>
+                                                          <option value="Staying at someone’s apartment, room or house (stable)">Staying at someone’s apartment, room or house (stable)</option>
+                                                            <option value="Transitional house" selected>Transitional house</option>
+                                                            <option value="Residential Treatment">Residential Treatment</option>
+                                                            <option value="Homeless">Homeless</option>
+                                                           <option value="Staying at someone’s apartment, room or house (unstable)" style="word-wrap: break-word">Staying at someone’s apartment, room or house (unstable)</option>
+                                                            <option value="Monitored home confinement/Incarcerated">Monitored home confinement/Incarcerated</option>
+                                                            <option value="Halfway house/residential re-entry center">Halfway house/residential re-entry center</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <label>Homeless Participant </label>
+                                                        <select name="demoHomelessParticipant" class="form-control" ng-model="custDemographic.demoHomelessParticipant"ng-disabled="viewparticipant">
+                                                            <option value="" ng-selected="true">-- Please Select --</option>
+                                                            <option value="Yes" >Yes</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                <hr/>
+                                            <div class="row">
+                                                <div class="col-lg-6">
+                                                    <div class="form-group" >
+                                                        <label>Veteran Status</label>
+                                                        <select name="demoVeteranStatus" class="form-control" ng-model="custDemographic.demoVeteranStatus" ng-disabled="viewparticipant">
+                                                            <option value="" ng-selected="true">-- Please Select --</option>
+                                                            <option value="Yes">Yes</option>
+                                                            <option value="No" selected>No</option>
+                                                            <option value="Status not known">Status not known</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="form-group" >
+                                                        <label>Eligible Vet. Status</label>
+                                                        <select name="demoEligibleVetStatus" class="form-control" ng-model="custDemographic.demoEligibleVetStatus" ng-disabled="viewparticipant">
+                                                            <option value="" ng-selected="true">-- Please Select --</option>
+                                                            <option value="Yes <=180 days">Yes <=180 days</option>
+                                                            <option value="Yes, Eligible Veteran">Yes, Eligible Veteran</option>
+                                                            <option value="Yes, Other Eligible Person">Yes, Other Eligible Person</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-6">
+                                                    <div class="form-group" >
+                                                        <label> Homeless Vets' Reintegration Program Participant</label>
+                                                        <select name="demoHomelessVets" class="form-control" ng-model="custDemographic.demoHomelessVets" ng-disabled="viewparticipant" ng-change="changeHomelessVets()">
+                                                            <option value="" ng-selected="true">-- Please Select --</option>
+                                                            <option value="Yes">Yes</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="form-group" show-errors>
+                                                        <label> If yes, Enter the first 5 numbers of the DOL Grant # </label>
+                                                        <input id="demoIfYesDOLGrant" name="demoIfYesDOLGrant" ng-model="custDemographic.demoIfYesDOLGrant" ng-pattern="regexpCost" ng-maxlength="5" ng-required="custDemographic.demoHomelessVets == 'Yes'" type="text" class="form-control" ng-disabled="viewparticipant || DOLGrant">
+                                                        <p class="help-block" ng-if="participantform.demoIfYesDOLGrant.$error.required">DOL Grant # is required</p>
+                                                        <p class="help-block" ng-if="participantform.demoIfYesDOLGrant.$error.maxlength">DOL Grant # allow 5 digits only</p>
+                                                        <p class="help-block" ng-if="participantform.demoIfYesDOLGrant.$error.pattern">DOL Grant # allow Numbers only</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-6">
+                                                    <div class="form-group" >
+                                                        <label>UC Eligible Status</label>
+                                                        <select name="demoUCEligibleStatus" class="form-control" ng-model="custDemographic.demoUCEligibleStatus" ng-disabled="viewparticipant">
+                                                            <option value="" ng-selected="true">-- Please Select --</option>
+                                                            <option value="Claimant Referred by RESEA">Claimant Referred by RESEA</option>
+                                                            <option value="Claimant Referred by WPRS"> Claimant Referred by WPRS</option>
+                                                            <option value="Claimant Not Referred by RESEA or WPRS">Claimant Not Referred by RESEA or WPRS </option>
+                                                            <option value="Exhaustee">Exhaustee</option>
+                                                            <option value="Claimant is Exempt">Claimant is Exempt</option>
+                                                            <option value="Neither Claimant nor Exhaustee">Neither Claimant nor Exhaustee</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <label>Long-Term Unemployed at Program Entry</label>
+                                                        <select name="demoLongTermUnemployed" class="form-control" ng-model="custDemographic.demoLongTermUnemployed" ng-disabled="viewparticipant">
+                                                            <option value="" ng-selected="true">-- Please Select --</option>
+                                                            <option value="Yes, Unemployed ≥ 27 consecutive weeks">Yes, Unemployed ≥ 27 consecutive weeks</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <label>Exhausting TANF Within 2 Years   (Part A Title IV of the Social Security Act) at Program Entry </label>
+                                                        <select name="demoExhaustingTANF" class="form-control" ng-model="custDemographic.demoExhaustingTANF" ng-disabled="viewparticipant">
+                                                            <option value="" ng-selected="true">-- Please Select --</option>
+                                                            <option value="No">No</option>
+                                                            <option value="Yes">Yes</option>
+                                                            <option value="Not Applicable">Not Applicable</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="form-group" >
+                                                        <label>Foster Care Youth Status at Program Entry </label>
+                                                        <select name="demoFosterCare" class="form-control" ng-model="custDemographic.demoFosterCare" ng-disabled="viewparticipant">
+                                                            <option value="" ng-selected="true">-- Please Select --</option>
+                                                            <option value="Yes">Yes</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <label>Displaced Homemaker at Program Entry </label>
+                                                        <select name="demoDisplacedHomemaker" class="form-control" ng-model="custDemographic.demoDisplacedHomemaker" ng-disabled="viewparticipant">
+                                                            <option value="" ng-selected="true">-- Please Select --</option>
+                                                            <option value="Yes">Yes</option>
+                                                            <option value="No" selected>No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <label>Eligible Migrant and Seasonal Farmworker Status </label>
+                                                        <select name="demoEligibleMigrant" class="form-control" ng-model="custDemographic.demoEligibleMigrant" ng-disabled="viewparticipant">
+                                                            <option value="" ng-selected="true">-- Please Select --</option>
+                                                            <option value="Seasonal Farmworker Adult">Seasonal Farmworker Adult </option>
+                                                            <option value="Migrant Farmworker Adult">Migrant Farmworker Adult</option>
+                                                            <option value="MSFW Youth">MSFW Youth</option>
+                                                            <option value="Dependent Adult">Dependent Adult</option>
+                                                            <option value="Dependent Youth">Dependent Youth</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                    <button type="button"  ng-click="addNewDemographic(participantform)" class="btn btn-primary" ng-disabled="viewparticipant" access="new_participant.write" ng-show="addCustomPage">Save</button>
+                                    <button type="button"  ng-click="addNewDemographic(participantform)" class="btn btn-primary" access="new_participant.write" ng-show="editCustomPage">Update</button>
+                                </div>
+                                </div>
+                                <div class="row">
+                            <div class="pull-right">
+                                <a  ng-click="savePage(['prerelease_contact.write','prerelease_contact.read','medical_mental_health.write','medical_mental_health.read','employment.write','employment.read','education.write','education.read','residential_info.write','residential_info.read'],participantform,'custDemographic')" class="btn btn-outline btn-primary">Back</a>
+                                <a  ng-click="savePage(['emp_edu_public_assistance.read','emp_edu_public_assistance.write','WIOA_criminal_justice.read','WIOA_criminal_justice.write','core_services.write','core_services.read','training_services.read','training_services.write','emp_edu_credentials.read','emp_edu_credentials.write',
+                                                       'outcome_exit.read','outcome_exit.write','followup.read','followup.write','part_assessments.write','part_assessments.read','notes.write','notes.read'],participantform,'custDemographic')" class="btn btn-outline btn-primary">Next</a>
+                            </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </form>
+            </div>
+            </div>
+        </div>
+</div>
+
+
+
+
+
+
+
+
+

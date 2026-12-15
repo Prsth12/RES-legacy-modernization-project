@@ -1,0 +1,250 @@
+<fieldset ng-form name="criminalJusticeHistoryForm1" novalidate>
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="form-group" show-errors>
+                <label>Select Participant *</label>
+                <select id="participantid" select2="" name="participantID" ng-model="criminaljustice.participantID" class="form-control" ng-options="crimePart._id as crimePart.firstname + ' '+ crimePart.lastname for crimePart in participants" ng-required="true">
+                    <option value="" ng-selected="!criminaljustice.participantID">&#45;&#45; Select &#45;&#45;</option>
+                </select>
+                <p class="help-block" ng-if="criminalJusticeHistoryForm1.participantID.$error.required">Participant is required</p>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="form-group" show-errors>
+            <div class="col-lg-12">
+                <label>Crime of Conviction *</label>
+            </div>
+            <div class="col-lg-3">
+                <div class="form-group">
+                    <input type="radio" name="crime" icheck ng-model="criminaljustice.crime" value="Felony" ng-required="true">&nbsp;Felony
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="form-group">
+                    <input type="radio" name="crime" icheck ng-model="criminaljustice.crime" value="Misdemeanor" ng-required="true">&nbsp;Misdemeanor
+                </div>
+            </div>
+            <div class="col-lg-12">
+                <p class="help-block" ng-if="criminalJusticeHistoryForm1.crime.$error.required">Crime of conviction is required</p>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="form-group" show-errors>
+            <div class="col-lg-12">
+                <label>Status *</label>
+            </div>
+            <div class="col-lg-3">
+                <div class="form-group">
+                    <input type="radio" name="status" icheck ng-model="criminaljustice.status" value="Pending" ng-required="true" ng-change="clearcddate()">&nbsp;Pending
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="form-group">
+                    <input type="radio" name="status" icheck ng-model="criminaljustice.status" ng-change="clearSentence()" value="Dismissed" ng-required="true">&nbsp;Dismissed
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="form-group">
+                    <input type="radio" name="status" icheck ng-model="criminaljustice.status" value="Convicted" ng-required="true">&nbsp;Convicted
+                </div>
+            </div>
+            <div class="col-lg-12">
+                <p class="help-block" ng-if="criminalJusticeHistoryForm1.status.$error.required">Status is required</p>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="form-group">
+            <div class="col-lg-3 col-md-offset-1">
+                <div class="form-group">
+                    <input type="checkbox" icheck ng-model="criminaljustice.habitual" ng-change="addOrRemoveaddStatus('Habitual')" ng-disabled="!criminaljustice.status">&nbsp;Habitual
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="form-group">
+                    <input type="checkbox" icheck ng-model="criminaljustice.juvenile" ng-change="addOrRemoveaddStatus('Juvenile')" ng-disabled="!criminaljustice.status">&nbsp;Juvenile
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="form-group">
+                    <input type="checkbox" icheck ng-model="criminaljustice.sexOffender" ng-change="addOrRemoveaddStatus('Sex Offender')" ng-disabled="!criminaljustice.status">&nbsp;Sex Offender
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="form-group" show-errors>
+                <label>Type of Crime *</label>
+                <select name="crimetype" class="form-control" ng-change="clearCrimeTypeOptions()" ng-model="criminaljustice.crimetype" ng-required="true">
+                    <option value="" ng-selected="!criminaljustice.crimetype">-- Select --</option>
+                    <option value="Crime Against Persons">Crime Against Persons</option>
+                    <option value="Crime Against Property">Crime Against Property</option>
+                    <option value="Inchoate Crime">Inchoate Crime</option>
+                    <option value="Statutory Crime">Statutory Crime</option>
+                </select>
+                <p class="help-block" ng-if="criminalJusticeHistoryForm1.crimetype.$error.required">Type of crime is required</p>
+            </div>
+        </div>
+    </div>
+    <div>
+    <div ng-switch="criminaljustice.crimetype">
+        <div ng-switch-when="Crime Against Persons">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-group" show-errors>
+                        <label>Crime Against Persons *</label>
+                        <select name="againstPersons" class="form-control" ng-model="criminaljustice.againstPersons" ng-change="clearViolentOptions()" ng-required="true">
+                            <option value="" ng-selected="!criminaljustice.againstPersons">-- Select --</option>
+                            <option value="Violent">Violent</option>
+                            <option value="Non-Violent">Non-Violent</option>
+                        </select>
+                        <p class="help-block" ng-if="criminalJusticeHistoryForm1.againstPersons.$error.required">Crime against persons is required</p>
+                    </div>
+                </div>
+                <div class="col-lg-6" ng-if="criminaljustice.againstPersons=='Violent'">
+                    <div class="form-group" show-errors>
+                        <label>Violent Options *</label>
+                        <select name="violent" class="form-control" ng-model="criminaljustice.violent" ng-required="true">
+                            <option value="" ng-selected="!criminaljustice.violent">-- Select --</option>
+                            <option value="Homicide">Homicide</option>
+                            <option value="Assault and Battery">Assault and Battery</option>
+                            <option value="Crime Against Children">Crime Against Children</option>
+                            <option value="Sexual Offense">Sexual Offense</option>
+                        </select>
+                        <p class="help-block" ng-if="criminalJusticeHistoryForm1.violent.$error.required">Violent is required</p>
+                    </div>
+                </div>
+                <div class="col-lg-6" ng-if="criminaljustice.againstPersons=='Non-Violent'">
+                    <div class="form-group" show-errors>
+                        <label>Non-Violent options *</label>
+                        <select name="nonviolent" class="form-control" ng-model="criminaljustice.nonviolent" ng-required="true">
+                            <option value="" ng-selected="!criminaljustice.nonviolent">-- Select --</option>
+                            <option value="Stalking/Harassment">Stalking/Harassment</option>
+                            <option value="Cyber Crime">Cyber Crime</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <p class="help-block" ng-if="criminalJusticeHistoryForm1.nonviolent.$error.required">Non-Violent is required</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div ng-switch-when="Crime Against Property">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-group" show-errors>
+                        <label>Crime Against Property *</label>
+                        <select name="againstProperty" class="form-control" ng-model="criminaljustice.againstProperty" ng-required="true">
+                            <option value="" ng-selected="!criminaljustice.againstProperty">-- Select --</option>
+                            <option value="Theft/Larceny">Theft/Larceny</option>
+                            <option value="Burglary">Burglary</option>
+                            <option value="Robbery">Robbery</option>
+                            <option value="Arson">Arson</option>
+                            <option value="Vandalism">Vandalism</option>
+                            <option value="Shoplifting">Shoplifting</option>
+                        </select>
+                        <p class="help-block" ng-if="criminalJusticeHistoryForm1.againstProperty.$error.required">Crime against property is required</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div ng-switch-when="Inchoate Crime">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-group" show-errors>
+                        <label>Inchoate Crime *</label>
+                        <select name="inchoateCrime" class="form-control" ng-model="criminaljustice.inchoateCrime" ng-required="true">
+                            <option value="" ng-selected="!criminaljustice.inchoateCrime">-- Select --</option>
+                            <option value="Attempt">Attempt</option>
+                            <option value="Conspiracy">Conspiracy</option>
+                            <option value="Solicitation">Solicitation</option>
+                        </select>
+                        <p class="help-block" ng-if="criminalJusticeHistoryForm1.inchoateCrime.$error.required">Inchoate crime is required</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div ng-switch-when="Statutory Crime">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-group" show-errors>
+                        <label>Statutory Crime *</label>
+                        <select name="statutoryCrime" class="form-control" ng-model="criminaljustice.statutoryCrime" ng-required="true">
+                            <option value="" ng-selected="!criminaljustice.statutoryCrime">-- Select --</option>
+                            <option value="Traffic">Traffic</option>
+                            <option value="Drug Offense">Drug Offense</option>
+                            <option value="DWI/DUI">DWI/DUI</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <p class="help-block" ng-if="criminalJusticeHistoryForm1.statutoryCrime.$error.required">Statutory crime is required</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="form-group" show-errors>
+                    <label>Date of Offense *</label>
+                    <div class="input-group date">
+                        <!--<input type="date" ng-model="participant.birthdate" class="form-control" name="birthdate" ng-required="true" ng-pattern="/^(([0][1-9]|[1-2][0-9]|[3][0-1])[/-][0][1|3|5|7|8]|[1][0]|[1][2])|(([0][1-9]|[1-2][0-9]|[3][0])[/-][0][4|6|9]|[1][1])[/-][0-9]{4}$/">-->
+                        <input type="text" ng-model="criminaljustice.offensedate" reentrydatepicker class="form-control" name="offensedate" ng-required="true" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-pattern="regexpDate">
+                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                    </div>
+                    <p class="help-block" ng-if="criminalJusticeHistoryForm1.offensedate.$error.required">Date of offense is required</p>
+                    <p class="help-block" ng-if="criminalJusticeHistoryForm1.offensedate.$error.pattern">Please enter valid date</p>
+                </div>
+            </div>
+            <div class="col-lg-6" ng-if="criminaljustice.status == 'Dismissed' || criminaljustice.status == 'Convicted'">
+                <div class="form-group" show-errors>
+                    <label>Date of Conviction/Dismissal *</label>
+                    <div class="input-group date">
+                        <!--<input type="date" ng-model="participant.birthdate" class="form-control" name="birthdate" ng-required="true" ng-pattern="/^(([0][1-9]|[1-2][0-9]|[3][0-1])[/-][0][1|3|5|7|8]|[1][0]|[1][2])|(([0][1-9]|[1-2][0-9]|[3][0])[/-][0][4|6|9]|[1][1])[/-][0-9]{4}$/">-->
+                        <input type="text" ng-model="criminaljustice.cddate" reentrydatepicker class="form-control" name="cddate" ng-required="true" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-pattern="regexpDate">
+                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                    </div>
+                    <p class="help-block" ng-if="criminalJusticeHistoryForm1.cddate.$error.required">Date of conviction/dismissal is required</p>
+                    <p class="help-block" ng-if="criminalJusticeHistoryForm1.cddate.$error.pattern">Please enter valid date</p>
+                </div>
+            </div>
+        </div>
+        <div ng-if="criminaljustice.status == 'Pending'">
+            <div class="courtdates" ng-repeat="num in courtDates track by $index">
+                <input type="text" ng-model="courtDates[$index]" reentrycurrentdatepicker name="upcomingCourtDates" mask="99-99-9999" placeholder="Upcoming Court Date" ng-pattern=regexpDate>
+                <button class="remove" ng-show="$last" ng-click="removeCourtDate()">-</button>
+            </div>
+            <div class="m-b-md">
+                <button class="btn btn-primary" type="button" ng-click="addCourtDate()">Add Court Date</button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="form-group" show-errors>
+                    <label>Additional Notes (Max. 500)</label>
+                    <textarea id="notes" name="notes" rows="7" ng-model="criminaljustice.notes" class="form-control" ng-maxlength="500"></textarea>
+                    <p class="help-block" ng-if="criminalJusticeHistoryForm1.notes.$error.maxlength">Additional notes should be less than 500 characters</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--<div class="row">
+        <div class="col-lg-2">
+            <input type="checkbox" icheck name="isPending" ng-model="criminaljustice.isPending" ng-true-value="'Pending'"  ng-false-value="'No'">
+            <label>Pending</label>
+        </div>
+        <div class="col-lg-2">
+            <input type="checkbox" icheck name="isHabitual" ng-model="criminaljustice.isHabitual" ng-true-value="'Habitual'" ng-false-value="'No'">
+            <label>Habitual</label>
+        </div>
+        <div class="col-lg-2">
+            <input type="checkbox" icheck name="isJuvenile" ng-model="criminaljustice.isJuvenile" ng-true-value="'Juvenile'" ng-false-value="'No'">
+            <label>Juvenile</label>
+        </div>
+    </div>-->
+    <hr>
+    <button class="btn btn-primary pull-right"  ng-click="checkStep1(criminalJusticeHistoryForm1)" access="criminal_justice.write">{{(criminaljustice.status=='Convicted')?'Next':'Finish'}}</button>
+    <a ui-sref="participants.view_criminal_justice_history" class="btn btn-warning">Cancel</a>
+</fieldset>

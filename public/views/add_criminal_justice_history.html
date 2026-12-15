@@ -1,0 +1,66 @@
+<style>
+    .remove{
+        background: #C76868;
+        color: #FFF;
+        font-weight: bold;
+        font-size: 21px;
+        border: 0;
+        cursor: pointer;
+        display: inline-block;
+        padding: 4px 9px;
+        vertical-align: top;
+        line-height: 100%;
+    }
+    .courtdates input[type="text"] {
+        padding:5px;
+        margin-bottom: 10px;
+        width: 270px;
+    }
+</style>
+<div class="row wrapper border-bottom white-bg page-heading" ng-init="resetCriminalJusticeForm()">
+    <div class="col-lg-6">
+        <h2>Clients</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Clients</a>
+            </li>
+            <li class="active">
+                <strong>Add Criminal Justice History</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Add Criminal Justice History</h5>
+                </div>
+                <div class="ibox-content wizard">
+                    <div class="steps clearfix">
+                        <ul>
+                            <li ui-sref-active="current">
+                                <a ui-sref=".step_one" class="btn-default"> Step <span>1</span> </a>
+                            </li>
+                            <li ui-sref-active="current">
+                                <a ui-sref=".step_two" class="btn-default" ng-class="(addCriminalJusticeHistoryForm.$valid && crimevalidation)  ? 'withouterror' : 'error'"> Step<span>2</span></a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="wizard">
+                        <div class="content">
+                            <form name="addCriminalJusticeHistoryForm" class="p-lg" novalidate>
+                                <!-- our nested state views will be injected here -->
+                                <div id="formViews" ui-view></div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,105 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <h2>CJ FORMS</h2>
+    </div>
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li class="active">
+                <strong>CJ FORMS</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn" ng-init="resetForm()">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Fill out the form</h5>
+                </div>
+                <div class="ibox-content wizard overflow-visible">
+                    <div class="wizard">
+                            <form role="form" name="cj_form" class="p-lg" ng-submit="submitMSForm(cj_form)" confirm-on-exit novalidate>
+<!--                                <h2>Fill out the form</h2>-->
+
+                                <div class="row">
+                                    <div class="col-lg-6 reentry-psm">
+                                        <div class="form-group" show-errors>
+                                            <label>Select Client *</label>
+                                            <ui-select name="participantid" ng-model="mcform.participantID" ng-disabled="readOnlyFlag" sortable="true" ng-required="true">
+                                                <ui-select-match placeholder="">{{$select.selected.firstname}} {{$select.selected.lastname}}</ui-select-match>
+                                                <ui-select-choices repeat="item in serviceparticipants | propsFilter: {firstname: $select.search, lastname: $select.search, birthdate: $select.search}">
+                                                    <div ng-bind-html="item.firstname+' '+item.lastname | highlight: $select.search"></div>
+                                                    <small>
+                                                        Date Of Birth: <span ng-bind-html="''+item.birthdate | dateFormat | highlight: $select.search"></span>
+                                                    </small>
+                                                </ui-select-choices>
+                                            </ui-select>
+                                          <p class="help-block" ng-if="cj_form.participantid.$error.required">Client is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Select Form *</label>
+                                            <select name="formType" class="form-control" ng-model="mcform.formType" ng-required="true">
+                                                <option value="">-Select-</option>
+                                                <option value="Intake">Intake</option>
+                                                <option value="6-months">6-months</option>
+                                            </select>
+                                            <p class="help-block" ng-if="cj_form.formType.$error.required">Select Form is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" ng-if="mcform.participantID && mcform.formType && formSubmitted && formUrl">
+                                <div class="">
+                                    <iframe ng-src="{{ formUrl }}" width="100%" height="600px" frameborder="0"></iframe>
+<!--                                    <iframe ng-src="{{ getFormUrl() }}" width="100%" height="600px" frameborder="0"></iframe>-->
+                                </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Evaluation Tool</button>
+                            </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--
+<div>
+    <h2>Fill out the form</h2>
+
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="form-group">
+                <label>Select Client *</label>
+                <ui-select name="participantid" ng-model="mcform.participantID" ng-disabled="readOnlyFlag" sortable="true">
+                    <ui-select-match placeholder="">{{$select.selected.firstname}} {{$select.selected.lastname}}</ui-select-match>
+                    <ui-select-choices repeat="item in serviceparticipants | propsFilter: {firstname: $select.search, lastname: $select.search, birthdate: $select.search}">
+                        <div ng-bind-html="item.firstname+' '+item.lastname | highlight: $select.search"></div>
+                        <small>
+                            Date Of Birth: <span ng-bind-html="''+item.birthdate | dateFormat | highlight: $select.search"></span>
+                        </small>
+                    </ui-select-choices>
+                </ui-select>
+&lt;!&ndash;                <p class="help-block" ng-if="view_reviews.participantid.$error.required">Client is required</p>&ndash;&gt;
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="form-group">
+                <label>Select Form *</label>
+                <select name="formType" class="form-control" ng-model="mcform.formType">
+                    <option value="">-Select-</option>
+                    <option value="Intake">Intake</option>
+                    <option value="6-months">6-months</option>
+                </select>
+            </div>
+        </div>
+    </div>
+<div ng-if="mcform.participantID && mcform.formType">
+    <iframe ng-src="{{ getFormUrl() }}" width="100%" height="600px" frameborder="0"></iframe>
+</div>
+</div>-->

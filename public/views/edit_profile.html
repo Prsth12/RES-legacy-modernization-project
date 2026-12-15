@@ -1,0 +1,307 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6">
+        <h2>Profile</h2>
+    </div>
+    <div class="col-lg-6">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="users.profile">Profile</a>
+            </li>
+            <li class="active">
+                <strong>Edit Profile</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" >
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <div class="row">
+                    <div class="col-lg-8"><h3 class="panel-title">Signup User Info</h3></div>
+                </div>
+            </div>
+            <form name="editSignupUserForm" novalidate>
+                <div class="panel-body">
+                    <div class="col-md-3 col-lg-3">
+                        <div class="col-md-12 col-lg-12">
+                            <!--Profile Image -->
+                            <label>Profile Image</label>
+                            <div style="width: 150px;height: 150px">
+                                <img alt="User Pic" ng-src="data:image/png;base64,{{currentUser.pic}}" height="80px" width="80px" class="img-circle">
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class=" col-md-9 col-lg-9 ">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="form-group" show-errors>
+                                    <label>Organization Name<span class="text-danger"></span></label>
+                                    <input type="text" ng-disabled="true" ng-model="userInfoCopy.client.clientName" name="companyName" class="form-control">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group" show-errors>
+                                    <label>Email<span class="text-danger"></span></label>
+                                    <input type="email" name="email" ng-model="userInfoCopy.email" class="form-control" ng-disabled="true">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="form-group" show-errors>
+                                    <label>First Name *</label>
+                                    <input type="text" ng-model="userInfoCopy.firstName" name="firstname" class="form-control" ng-required="true" ng-maxlength="60" ng-pattern="regexpName">
+                                    <p class="help-block" ng-if="editSignupUserForm.firstname.$error.required">First name is required</p>
+                                    <p class="help-block" ng-if="editSignupUserForm.firstname.$error.pattern">First name should contain alphabets only</p>
+                                    <p class="help-block" ng-if="editSignupUserForm.firstname.$error.maxlength">First name should be less than 60 charecters</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group" show-errors>
+                                    <label>Last Name *</label>
+                                    <input type="text" ng-model="userInfoCopy.lastName" name="lastname" class="form-control" ng-maxlength="60" ng-pattern="regexpName" ng-required="true">
+                                    <p class="help-block" ng-if="editSignupUserForm.lastname.$error.required">Last name is required</p>
+                                    <p class="help-block" ng-if="editSignupUserForm.lastname.$error.pattern">Last name should contain alphabets only</p>
+                                    <p class="help-block" ng-if="editSignupUserForm.lastname.$error.maxlength">Last name should be less than 60 characters</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="form-group" show-errors>
+                                    <label>Phone Number *</label>
+                                    <!--<div class="help-tip help-tip-field">
+                                        <p>Please enter valid number for authentication. OTP will be send to this number.</p>
+                                    </div>-->
+                                    <input type="text" ng-model="userInfoCopy.phone" name="phone" class="form-control"
+                                           ng-required="true" placeholder="xxx-xxx-xxxx" mask="999-999-9999"
+                                           restrict="reject" ng-pattern="/^[0-9]{3}[/-][0-9]{3}[/-][0-9]{4}$/" ng-change=resetPhoneValidity(editSignupUserForm)>
+                                    <p class="help-block" ng-if="editSignupUserForm.phone.$error.pattern">Phone should be 10 digits</p>
+                                    <p class="help-block" ng-if="editSignupUserForm.phone.$error.required">Phone is required</p>
+                                    <p class="help-block" ng-if="editSignupUserForm.phone.$error.hasValidPhone">Please enter a valid phone number</p>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <label>Display Picture</label>
+                                <input type="file" ngf-select ng-model="userInfoCopy.photo" name="photo"
+                                       accept="image/*" ngf-max-size="4MB"
+                                       ngf-model-invalid="errorFile">
+
+                                <i ng-show="editSignupUserForm.photo.$error.maxSize">File too large
+                                    {{errorFile.size / 1000000|number:1}}MB: max 4MB</i>
+                                <img ng-show="editSignupUserForm.photo.$valid" ng-show="userInfoCopy.photo" ngf-thumbnail="userInfoCopy.photo" class="thumb"> <button ng-click="userInfoCopy.photo = null" ng-show="userInfoCopy.photo">Remove</button>
+                                <br>
+                                <div class="progress" ng-show="userInfoCopy.photo">
+                                    <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="0"
+                                         aria-valuemin="0" aria-valuemax="100" ng-style="{width : progress + '%' }">
+                                        {{progress}}%
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="alert-message-user alert-message-notice">
+                                        <p>
+                                            To prevent lock-outs, Two Factor Authentication will automatically be disabled if the registered phone number is changed. You can enable it again by clicking on the link below.
+                                        </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-lg-12">
+                            <div class="row">
+                                <input type="checkbox" icheck ng-model="userInfoCopy.changePassword" ng-change="clearPwrdDetails()"/>
+                                Change Password
+                            </div>
+                            <div class="m-t-md" ng-show="userInfoCopy.changePassword">
+                                <div class="row">
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Enter Current Password *</label>
+                                            <input type="password" ng-model="userInfoCopy.currentPassword" name="currentPassword" class="form-control" ng-required="userInfoCopy.changePassword" ng-minlength="7" ng-maxlength="20">
+                                            <p class="help-block" ng-if="editSignupUserForm.currentPassword.$error.required">Current password is required</p>
+                                            <p class="help-block" ng-if="editSignupUserForm.currentPassword.$error.minlength">Current password must be atleast 7 characters</p>
+                                            <p class="help-block" ng-if="editSignupUserForm.currentPassword.$error.maxlength">Current password should be less than 20 characters</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6 col-md-6">
+                                        <label>New Password *</label>
+                                        <div class="form-group" show-errors>
+                                            <input type="password" ng-model="userInfoCopy.newPassword" name="newPassword" class="form-control" ng-required="userInfoCopy.changePassword" ng-minlength="7" ng-maxlength="20">
+                                            <p class="help-block" ng-if="editSignupUserForm.newPassword.$error.required">New password is required</p>
+                                            <p class="help-block" ng-if="editSignupUserForm.newPassword.$error.minlength">New password must be atleast 7 characters</p>
+                                            <p class="help-block" ng-if="editSignupUserForm.newPassword.$error.maxlength">New password should be less than 20 characters</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6">
+                                        <label>Confirm Password *</label>
+                                        <div class="form-group" show-errors>
+                                            <input type="password" ng-model="userInfoCopy.verifyPassword" name="verifyPassword1" class="form-control" ng-required="userInfoCopy.changePassword" compare-to="userInfoCopy.newPassword">
+                                            <p class="help-block" ng-if="editSignupUserForm.verifyPassword1.$error.required">Confirm password is required</p>
+                                            <p class="help-block" ng-if="editSignupUserForm.verifyPassword1.$error.compareTo">New password and confirm password should match</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br>
+                            <div class="row">
+                                <a ui-sref="users.two_factor">Manage Two Factor Authentication</a>
+                                <input type="checkbox" icheck ng-model="userInfoCopy.hasTwoFactorAuth" name="twoFactor" class="form-control" ng-disabled="true"> Enable 2 Factor Authentication
+                            </div>
+                            <br>
+                        </div>
+                        <br/>
+                        <br/>
+                        <br/>
+                    </div>
+                        <div ng-if="userInfoCopy.isAdmin">
+                            <div class="col-md-3 col-lg-3">
+                                <div class="col-md-12 col-lg-12">
+                                    <label>Client Logo</label>
+                                    <div style="width: 150px;height: 150px">
+                                        <img alt="Client logo" ng-src="data:image/png;base64,{{clientlogo}}" height="80px" width="80px">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class=" col-md-9 col-lg-9 ">
+                            <label>Organization Address: </label>
+                            <br>
+                            <br>
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <div class="form-group" show-errors>
+                                        <label>Address Line1 *</label>
+                                        <input type="text" ng-model="userInfoCopy.address.address1" name="address1"
+                                               class="form-control" ng-required="true">
+                                        <p class="help-block" ng-if="editSignupUserForm.address1.$error.required">Address line1 is required</p>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <label>Address Line2 </label>
+                                        <input type="text" ng-model="userInfoCopy.address.address2" name="address2"
+                                               class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <div class="form-group" show-errors>
+                                        <label>City *</label>
+                                        <input type="text" ng-model="userInfoCopy.address.city" name="city"
+                                               class="form-control" ng-required="true">
+                                        <p class="help-block" ng-if="editSignupUserForm.city.$error.required">City is required</p>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="form-group" show-errors>
+                                        <label>State *</label>
+                                        <select ng-model="userInfoCopy.address.state" name="state" class="form-control"
+                                                ng-required="true">
+                                            <option value="" ng-selected="userInfoCopy.address.state == ''">-- Select --</option>
+                                            <option value="Alabama">Alabama</option>
+                                            <option value="Alaska">Alaska</option>
+                                            <option value="Arizona">Arizona</option>
+                                            <option value="Arkansas">Arkansas</option>
+                                            <option value="California">California</option>
+                                            <option value="Colorado">Colorado</option>
+                                            <option value="Connecticut">Connecticut</option>
+                                            <option value="Delaware">Delaware</option>
+                                            <option value="Florida">Florida</option>
+                                            <option value="Georgia">Georgia</option>
+                                            <option value="Hawaii">Hawaii</option>
+                                            <option value="Idaho">Idaho</option>
+                                            <option value="Illinois">Illinois</option>
+                                            <option value="Indiana">Indiana</option>
+                                            <option value="Iowa">Iowa</option>
+                                            <option value="Kansas">Kansas</option>
+                                            <option value="Kentucky">Kentucky</option>
+                                            <option value="Louisiana">Louisiana</option>
+                                            <option value="Maine">Maine</option>
+                                            <option value="Maryland">Maryland</option>
+                                            <option value="Massachusetts">Massachusetts</option>
+                                            <option value="Michigan">Michigan</option>
+                                            <option value="Minnesota">Minnesota</option>
+                                            <option value="Mississippi">Mississippi</option>
+                                            <option value="Missouri">Missouri</option>
+                                            <option value="Montana">Montana</option>
+                                            <option value="Nebraska">Nebraska</option>
+                                            <option value="Nevada">Nevada</option>
+                                            <option value="New Hampshire">New Hampshire</option>
+                                            <option value="New Jersey">New Jersey</option>
+                                            <option value="New Mexico">New Mexico</option>
+                                            <option value="New York">New York</option>
+                                            <option value="North Carolina">North Carolina</option>
+                                            <option value="North Dakota">North Dakota</option>
+                                            <option value="Ohio">Ohio</option>
+                                            <option value="Oklahoma">Oklahoma</option>
+                                            <option value="Oregon">Oregon</option>
+                                            <option value="Pennsylvania">Pennsylvania</option>
+                                            <option value="Rhode Island">Rhode Island</option>
+                                            <option value="South Carolina">South Carolina</option>
+                                            <option value="South Dakota">South Dakota</option>
+                                            <option value="Tennessee">Tennessee</option>
+                                            <option value="Texas">Texas</option>
+                                            <option value="Utah">Utah</option>
+                                            <option value="Vermont">Vermont</option>
+                                            <option value="Virginia">Virginia</option>
+                                            <option value="Washington">Washington</option>
+                                            <option value="West Virginia">West Virginia</option>
+                                            <option value="Wisconsin">Wisconsin</option>
+                                            <option value="Wyoming">Wyoming</option>
+                                        </select>
+                                        <p class="help-block" ng-if="editSignupUserForm.state.$error.required">State is required</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <div class="form-group" show-errors>
+                                        <label>Zip *</label>
+                                        <input name="zip" ng-model="userInfoCopy.address.zip" type="text"
+                                               class="form-control" placeholder="xxxxx" mask="99999" restrict="reject"
+                                               ng-pattern="/^[0-9]{5}$/" ng-required="true">
+                                        <p class="help-block" ng-if="editSignupUserForm.zip.$error.required">Zip is required</p>
+                                        <p class="help-block" ng-if="editSignupUserForm.zip.$error.pattern">Zip should
+                                            be 5 digits</p>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <label>Display Picture</label>
+                                    <input type="file" ngf-select ng-model="userInfoCopy.clientlogo" name="clientlogo"
+                                           accept="image/*" ngf-max-size="4MB">
+                                    <i ng-show="editSignupUserForm.clientlogo.$error.maxSize">File too large
+                                        {{errorFile.size / 1000000|number:1}}MB: max 4MB</i>
+                                    <img ng-show="editSignupUserForm.clientlogo.$valid" ng-show="userInfoCopy.clientlogo" ngf-thumbnail="userInfoCopy.clientlogo" class="thumb"> <button ng-click="userInfoCopy.clientlogo = null" ng-show="userInfoCopy.clientlogo">Remove</button>
+                                    <br>
+                                    <div class="progress" ng-show="userInfoCopy.clientlogo">
+                                        <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="0"
+                                             aria-valuemin="0" aria-valuemax="100" ng-style="{width : progress + '%' }">
+                                            {{progress}}%
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel-footer">
+                    <div class="pull-right">
+                        <button type="submit" class="btn btn-info" ng-disabled="editSignupUserForm.$invalid" ng-click="updateSignupUser(editSignupUserForm)">Save</button>
+                        <a class="btn btn-warning" ui-sref="users.profile">Cancel</a>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</div>

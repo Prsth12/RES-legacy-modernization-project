@@ -1,0 +1,77 @@
+<div class="modal-header">
+    <button type="button" ng-click="closeModal()" class="close"><i class="fa fa-times"></i></button>
+    <h3 class="text-center">Support Ticket</h3>
+</div>
+<div class="modal-body">
+    <div class="row">
+        <div class="col-sm-12">
+            <form role="form" name="supprotTicketForm" ng-submit="supportTicket(supprotTicketForm);refresh()" confirm-on-exit
+                  novalidate>
+                <div class="form-group" show-errors>
+                    <label>Name *</label>
+                    <input type="text" name="name" placeholder="Name" ng-model="ticket.name" class="form-control"
+                           ng-required="true" ng-maxlength="60" ng-pattern="regexpName" ng-disabled="true">
+                    <p class="help-block"
+                       ng-if="supprotTicketForm.name.$error.required ||supprotTicketForm.name.$error.name">Name is
+                        required</p>
+                    <p class="help-block" ng-if="supprotTicketForm.name.$error.pattern">Name should contain alphabets
+                        Only</p>
+                    <p class="help-block" ng-if="supprotTicketForm.name.$error.maxlength">Name should be less than 60
+                        Characters</p>
+                </div>
+                <div class="form-group" show-errors>
+                    <label>Email *</label>
+                    <input type="email" name="email" placeholder="Email" ng-model="ticket.email" class="form-control"
+                           ng-required="true" ng-pattern="regexpEmail" disabled="disabled">
+                    <p class="help-block" ng-if="supprotTicketForm.email.$error.required">Email Address is required</p>
+                    <p class="help-block" ng-if="supprotTicketForm.email.$error.pattern"> Valid email address is
+                        required </p>
+                </div>
+                <!-- <div class="form-group" show-errors>
+                     <label>Organization *</label>
+                     <input type="text" name="organization" placeholder="Organization" ng-model="ticket.organization"
+                            class="form-control" ng-required="true" ng-maxlength="60" ng-pattern="regexpOrganization"
+                            disabled="disabled">
+                     <p class="help-block" ng-if="supprotTicketForm.organization.$error.required">Organization is
+                         required</p>
+                     <p class="help-block" ng-if="supprotTicketForm.organization.$error.pattern">Organization should
+                         contain alphabets Only </p>
+                     <p class="help-block" ng-if="supprotTicketForm.organization.$error.maxlength">Organization should be
+                         less than 60 characters</p>
+                 </div>-->
+                <div class="form-group" show-errors>
+                    <label>Phone *</label>
+                    <input type="text" name="phone" ng-model="ticket.phone" class="form-control"
+                    placeholder="xxx-xxx-xxxx" mask="999-999-9999" restrict="reject" ng-required="true"
+                    ng-pattern="/^[0-9]{3}[/-][0-9]{3}[/-][0-9]{4}$/">
+                    <p class="help-block" ng-if="supprotTicketForm.phone.$error.required">Phone is required</p>
+                    <p class="help-block" ng-if="supprotTicketForm.phone.$error.pattern">Valid Phone is required</p>
+                </div>
+                <div class="form-group" show-errors>
+                    <label>Description *(Max. 500)</label>
+                    <textarea name="description" placeholder="Description" rows="6" ng-model="ticket.description"
+                              class="form-control" ng-required="true" ng-maxlength="500"></textarea>
+                    <p class="help-block" ng-if="supprotTicketForm.description.$error.required">Description is
+                        required</p>
+                    <p class="help-block" ng-if="supprotTicketForm.description.$error.maxlength">Description should be less
+                        than 500 characters</p>
+                </div>
+                <div class="form-group" show-errors>
+                    <label>Upload ScreenShot</label>
+                    <input type="file" ngf-select ng-model="ticket.image" name="screenShot"
+                           accept=".jpg,.png,.gif,.bmp"
+                           ngf-max-size="2MB" ngf-model-invalid="errorFile"
+                           ngf-pattern=".jpg,.png,.gif,.bmp">
+                    <i> Max Size: 2MB</i><br>
+                    <i> File Extension:.jpg,.png,.gif,.bmp</i>
+                    <p class="help-block" ng-if="supprotTicketForm.screenShot.$error.maxSize"> File too Large: {{
+                        errorFile.size / 1000000|number:1}}MB(max 2MB)</p>
+                    <p class="help-block" ng-if="supprotTicketForm.screenShot.$error.pattern">Invalid File Format</p>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary block full-width m-b">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,21 @@
+<div id="pageHeader-first"><h2>Participant Contact Listing</h2></div>
+<table width='100%' class='report'>
+    <tr>
+        <th>Participant </th>
+        <th>State/Federal ID </th>
+        <th>Current Address </th>
+        <th>Phone Number </th>
+        <th>Email Address </th>
+    </tr>
+<%
+    for(var i=0; i < arr.length; i++) {
+%>
+    <tr>
+       <td><%= arr[i].firstname %> <%= arr[i].lastname %></td>
+        <td><%= arr[i].state_federal %></td>
+       <td><% if(arr[i].currentAddress.address1) { %> <%= arr[i].currentAddress.address1 %> <br/> <% } %> <% if(arr[i].currentAddress.address2) { %> <%= arr[i].currentAddress.address2 %> <br/> <% } %> <% if(arr[i].currentAddress.city ) { %> <%= arr[i].currentAddress.city %> <br/> <% } %> <% if(arr[i].currentAddress.state) { %> <%= arr[i].currentAddress.state.stateDesc %>  <% } %> <% if(arr[i].currentAddress.zip ) { %>  <%= arr[i].currentAddress.zip %> <% } %> </td>
+       <td><%= arr[i].currentAddress.cellphone %></td>
+        <td><%= arr[i].currentAddress.email %></td>
+    </tr>
+<% } %>
+</table>

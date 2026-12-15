@@ -1,0 +1,93 @@
+<div class="wrapper wrapper-content animated fadeIn" ng-init="getAceAssessmntQuest()">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox-title">
+                <h5>Adverse Childhood Experience</h5>
+            </div>
+            <div class="ibox-content PZero">
+                <div class="panel-body PZero">
+                    <div class="panel-body">
+                        <div ng-form role="form" name="ACEAssmtForm"
+                             novalidate class="p-lg">
+                            <div ng-repeat="category in aceAssmtQuests">
+                                <div class="text-justify">
+                                    <label><p>This Questionnaire will be asking you some questions about events that happened during your childhood;
+                                        specifically the first 18 years of your life. The information you provide by answering these questions will allow
+                                        us to better understand problems that may have occurred early in your life and allow us to explore how those problems
+                                        may be impacting the challenges you are experiencing today. This can be very helpful in the success of your treatment.
+                                        <br><br>While you were growing up, during your first 18 years of life:
+                                    </p></label>
+                                </div>
+                                <hr/>
+                                <div ng-repeat="quest in category.questions">
+                                    <div class="row">
+                                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                            <div class="form-group">
+                                                <label>{{$index+1}}. &nbsp;{{quest.question.split('Q1')[0]}}</label>
+                                            </div>
+                                            <div class="form-group" ng-if="quest.question.split('Q1')[1]">
+                                                <div ng-if="quest.question.split('Q1')[1]">
+                                                    <label class="labelAlign">{{quest.question.split('Q1')[1]}}</label>
+                                                    <br>
+                                                </div>
+                                                <div ng-if="quest.question.split('Q1')[2]">
+                                                    <label class="labelCenter">Or</label>
+                                                    <br>
+                                                    <label class="labelAlign">{{quest.question.split('Q1')[2]}}</label>
+                                                    <br>
+                                                </div>
+                                                <div ng-if="quest.question.split('Q1')[3]">
+                                                    <label class="labelCenter">Or</label>
+                                                    <br>
+                                                    <label class="labelAlign">{{quest.question.split('Q1')[3]}}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div ng-repeat="answer in quest.answer">
+                                            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12"
+                                                 ng-if="quest.questionType=='radiobutton'">
+                                                <div class="form-group res-radio">
+                                                    <div class="col-lg-1 col-md-1 col-sm-1 col-xs-3">
+                                                        <input type="radio"
+                                                               icheck
+                                                               ng-model="answer.answered"
+                                                               name="QuestionAnswer{{answer._id}}"
+                                                               ng-change="updateAssessAnswerValue(aceAssmtQuests, answer, currentPage, $parent.$parent.$index)"
+                                                               ng-value="true">
+                                                    </div>
+                                                    <div class="col-lg-10 col-md-10 col-sm-11 col-xs-9">
+                                                        {{answer.name}}
+                                                    </div>
+                                                    <div ng-if="answer.specify == true">
+                                                        <br/>
+                                                        <textarea
+                                                                ng-disabled="!answer.answered"
+                                                                ng-model="answer.specifyAns"
+                                                                ng-keyup="answer.specifyAns = answer.specifyAns"
+                                                                cols="100"
+                                                                rows="3"></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <hr/>
+                                </div>
+                            </div>
+                            <div class="pull-right btn-btm btn-btm">
+                                <button class="btn btn-primary"
+                                        ng-click="submitACEAssmt('Completed', ACEAssmtForm)"
+                                        access="assessments.write">Submit
+                                </button>
+                                <button class="btn btn-warning"
+                                        ng-click="cancelAssessment()">Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

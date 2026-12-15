@@ -1,0 +1,186 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6">
+        <h2>Clients</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Clients</a>
+            </li>
+            <li class="active">
+                <strong>Edit Residential Information</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Edit Residential Information</h5>
+                </div>
+
+                <div class="ibox-content">
+                    <div class="panel-body">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h5 class="panel-title">
+                                    Client : {{participantName}}
+                                </h5>
+                            </div>
+                            <div class="panel-body">
+                                <form name="editAddressesForm" ng-submit="updateAddress(editAddressesForm)" class="p-lg" confirm-on-exit novalidate>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Address Line1 *</label>
+                                                <input  name="address1" ng-model="addressedit.address1" type="text" class="form-control" ng-required="true" ng-maxlength="50">
+                                                <p class="help-block" ng-if="editAddressesForm.address1.$error.required">Address line1 is required</p>
+                                                <p class="help-block" ng-if="editAddressesForm.address1.$error.maxlength">Address line1 should be less than 50 characters</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Address Line2 </label>
+                                                <input  name="address2" ng-model="addressedit.address2" type="text" class="form-control" ng-maxlength="50">
+                                                <p class="help-block" ng-if="editAddressesForm.address2.$error.maxlength">Address line2 should be less than 50 characters</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>City *</label>
+                                                <input  name="city" ng-model="addressedit.city" type="text" class="form-control" ng-required="true" ng-pattern="regexpName" ng-maxlength="20">
+                                                <p class="help-block" ng-if="editAddressesForm.city.$error.required">City is required</p>
+                                                <p class="help-block" ng-if="editAddressesForm.city.$error.pattern">City should contain alphabets only</p>
+                                                <p class="help-block" ng-if="editAddressesForm.city.$error.maxlength">City should be less than 20 characters</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>State *</label>
+                                                <select name="state" ng-model="addressedit.state" type="text" class="form-control"  ng-required="true" ng-options="states._id as states.stateDesc for states in state">
+                                                    <option value="" ng-selected="true">-- Select --</option>
+                                                </select>
+                                                <p class="help-block" ng-if="editAddressesForm.state.$error.required">State is required</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Zip *</label>
+                                                <input  name="zip" ng-model="addressedit.zip" type="text" class="form-control" placeholder="xxxxx" ng-required="true" mask="99999" restrict="reject" ng-pattern="/^[0-9]{5}$/">
+                                                <p class="help-block" ng-if="editAddressesForm.zip.$error.pattern">Zip should be 5 digits</p>
+                                                <p class="help-block" ng-if="editAddressesForm.zip.$error.required">Zip is required</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>County of Residence *</label>
+                                                <input type="text" id="country" name="country" ng-model="addressedit.country" class="form-control" ng-required="true" ng-pattern="regexpName" ng-maxlength="30">
+                                                <p class="help-block" ng-if="editAddressesForm.country.$error.required">County of residence is required</p>
+                                                <p class="help-block" ng-if="editAddressesForm.country.$error.pattern">County of residence should contain alphabets only</p>
+                                                <p class="help-block" ng-if="editAddressesForm.country.$error.maxlength">County of residence should be less than 30 characters</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Residence Type *</label>
+                                                <select id="residencetype" name="residencetype" ng-model="addressedit.residencetype" class="form-control" ng-required="true" ng-options="residen._id as residen.residenceTypeDesc for residen in residencetype">
+                                                    <option value="" ng-selected="true">-- Select --</option>
+                                                </select>
+                                                <p class="help-block" ng-if="editAddressesForm.residencetype.$error.required">Residence type is required</p>
+                                            </div>
+                                        </div>
+                                        <div class="row" ng-if="supplierInfoShowEdit==true">
+                                            <div class="col-md-6">
+                                                <div class="col-md-12">
+                                                    <div class="row">
+                                                        <label>Current Partner?</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <input type="radio" icheck value="Yes" name="currentSupplier" ng-change="getResidenceSupplierEdit()"  ng-model="addressedit.currentSupplier"> Yes
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <input type="radio" icheck value="No" name="currentSupplier" ng-model="addressedit.currentSupplier"> No
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6" ng-if="addressedit.currentSupplier=='Yes'">
+                                                <label>Residence Partner </label>
+                                                <select name="residenceSupplier" ng-model="addressedit.residenceSupplier" class="form-control" ng-options="residenSup._id as residenSup.name for residenSup in residenceSupplier">
+                                                    <option value="">-- Select --</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Home Phone </label>
+                                                <input name="homephone" ng-model="addressedit.homephone" type="text" class="form-control" placeholder="xxx-xxx-xxxx" mask="999-999-9999" restrict="reject" ng-pattern="/^[0-9]{3}[/-][0-9]{3}[/-][0-9]{4}$/">
+                                                <p class="help-block" ng-if="editAddressesForm.homephone.$error.pattern">Home phone should be 10 digits</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Cell Phone</label>
+                                                <input name="cellphone" ng-model="addressedit.cellphone" type="text" class="form-control" placeholder="xxx-xxx-xxxx" mask="999-999-9999" restrict="reject" ng-pattern="/^[0-9]{3}[/-][0-9]{3}[/-][0-9]{4}$/">
+                                                <p class="help-block" ng-if="editAddressesForm.cellphone.$error.pattern">Cell phone should be 10 digits</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Email Address</label>
+                                                <input id="email" name="email" ng-model="addressedit.email" type="email" class="form-control" ng-pattern="regexpEmail">
+                                                <p class="help-block" ng-if="editAddressesForm.email.$error.pattern">Valid email address is required</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Move In *</label>
+                                                <input  name="moveIn" class="form-control" reentrydatepicker ng-model="addressedit.moveIn" ng-required="true" ng-pattern="regexpDate">
+                                                <p class="help-block" ng-if="editAddressesForm.moveIn.$error.required">Move in is required</p>
+                                                <p class="help-block" ng-if="editAddressesForm.moveIn.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Move Out </label>
+                                                <input  name="moveOut" class="form-control" reentrydatepicker ng-model="addressedit.moveOut" ng-required="!addressedit.isCurrent" ng-pattern="regexpDate">
+                                                <p class="help-block" ng-if="editAddressesForm.moveOut.$error.required">Move out is required</p>
+                                                <p class="help-block" ng-if="editAddressesForm.moveOut.$error.pattern">Please enter valid date</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-b-lg">
+                                        <div class="col-lg-6">
+                                            <input type="checkbox" icheck name="isCurrent" ng-model="addressedit.isCurrent" value="true"> Mark this as current address
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-info">Update</button>
+                                    <a ui-sref="participants.view_participant_addresses" class="btn btn-warning">Cancel</a>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

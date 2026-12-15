@@ -1,0 +1,27 @@
+
+<% for(var i = 0; i < releaseInfo.length; i++) { %>
+    <% for(var j = 1; j < releaseInfo[i].notes.length; j++) { %>
+        <% var moduleName = releaseInfo[i].notes[j].moduleName %>
+        <% moduleName += j %>
+        <ol style=" padding: 1px;">
+            <b> <%= j + ". " +  " " +releaseInfo[i].notes[j].moduleName %></b><br>
+        </ol>
+        <% if(releaseInfo[i].notes[j].description) { %>
+            <ul>
+                <li><%= releaseInfo[i].notes[j].description %></li>
+                <br/>
+            </ul>
+        <% }else{ %>
+            <%= releaseInfo[i].notes[j].description %>
+        <% } %>
+
+    <% } %>
+
+<% } %>
+
+
+    Best,
+    The Munission Reentry Support Team
+    <!--ReEntry Software LLC
+    560 E Chatham St
+    Cary, NC 27511-->

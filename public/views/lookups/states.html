@@ -1,0 +1,131 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-4 col-xs-12">
+        <h2>Lookup Settings</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8 col-xs-12">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Administration</a>
+            </li>
+            <li>
+                <a>Lookup Settings</a>
+            </li>
+            <li class="active">
+                <strong>State</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<!--<div class="col-lg-6">
+        <div class="title-action">
+        <button class="btn btn-primary" ng-click="raceModal()">Form in simple modal box</button>
+        </div>
+    </div>-->
+</div>
+<div class="wrapper wrapper-content animated fadeInRight" ng-init="getAllStates()">
+    <div class="row" access="lookup.write">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{{stateedit ? 'Edit State' : 'Add New State'}}</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <form role="form" name="lookupStateForm" novalidate>
+                                <div class="row">
+                                    <!--<div class="col-lg-3">
+                                        <div class="form-group" show-errors>
+                                            <label for="stateCode" class="sr-only">State Code</label>
+                                            <input type="text" placeholder="State Code" id="stateCode" name="stateCode" ng-model="state.stateCode" class="form-control" ng-required="true">
+                                        </div>
+                                    </div>-->
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label for="stateDesc" class="sr-only">State Description</label>
+                                            <input type="text" placeholder="State" id="stateDesc" name="stateDesc"
+                                                ng-model="state.stateDesc" class="form-control" ng-required="true"
+                                                ng-pattern="regExpLookups" ng-maxlength="75">
+                                            <span class="help-block"
+                                                ng-if="lookupStateForm.stateDesc.$error.required">State is
+                                                required</span>
+                                            <span class="help-block"
+                                                ng-if="lookupStateForm.stateDesc.$error.pattern">State should contain
+                                                only [a-z,A-Z,0-9,-,&,',/,.]</span>
+                                            <span class="help-block"
+                                                ng-if="lookupStateForm.stateDesc.$error.maxlength">State should be less
+                                                than 75 characters</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="form-group" access="lookup.write">
+                                            <button class="btn btn-primary" type="submit" ng-if="!stateedit"
+                                                ng-click="addStates(lookupStateForm)">Add</button>
+                                            <button class="btn btn-success" type="submit" ng-if="stateedit"
+                                                ng-click="updateStates(lookupStateForm)">Update</button>
+                                            <button class="btn btn-warning" type="button" ng-if="stateedit"
+                                                ng-click="cancelStateUpdate()">Cancel</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <p class=" text-danger"><i> Editing lookup values will affect existing
+                                                records</i></p>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>All States</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-12 h-scroll">
+                            <table datatable="ng" dt-options="dtOptionsRState" dt-column-defs="dtColumnDefs"
+                                class="table table-striped table-bordered" id="state-table">
+                                <thead>
+                                    <tr>
+                                        <!--<th>State Code</th>-->
+                                        <th>State</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="state in states">
+                                        <!-- <td>{{ state.stateCode }}</td>-->
+                                        <td>{{ state.stateDesc }}</td>
+                                        <td>
+                                            <button type="button" access="lookup.write"
+                                                class="btn btn-warning btn-circle" tooltip-placement="top"
+                                                tooltip="Edit State" ng-disabled="stateedit"
+                                                onclick="angular.element(this).scope().getStatesByID(this.value)"
+                                                value="{{state._id}}"><i class="glyphicon glyphicon-edit"></i></button>
+                                            <button type="button" access="lookup.write"
+                                                class="btn btn-danger btn-circle" tooltip-placement="top"
+                                                tooltip="Delete State" ng-disabled="stateedit"
+                                                onclick="angular.element(this).scope().deleteState(this.value)"
+                                                value="{{state._id}}"><i
+                                                    class="glyphicon glyphicon-remove"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,261 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <h2>Import Clients</h2>
+    </div>
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Clients</a>
+            </li>
+            <li class="active">
+                <strong>Import Clients</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content" ng-switch on="importStep">
+    <div class="row">
+        <div class="col-md-12 col-lg-12 white-bg" ng-switch-when="upload_file">
+            <h5 style="padding-top: 15px;padding-left: 15px;">Upload Clients</h5>
+            <div class="row col-md-12">
+                <form name="importParticipantForm" novalidate>
+                    <div class="form-group" show-errors>
+                        <label class="col-md-1"> Select file *</label>
+                        <div class="col-md-5 file-upload">
+                            <input type="file" ngf-select ng-model="uploadFile.participantsFile" ngf-model-invalid="errorFile" ngf-max-size="5MB" name="participantsFile" id="participantsFile" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" ng-required="true" ngf-pattern=".xlsx">
+                            <i>File Extension: .xlsx</i>
+                            <p class="help-block" ng-if="importParticipantForm.participantsFile.$error.required && ! importParticipantForm.participantsFile.$error.pattern">Please select file.</p>
+                            <p class="help-block" ng-if="importParticipantForm.participantsFile.$error.pattern">Invalid file format</p>
+                        </div>
+                        <div class="m-b-lg col-md-4">
+                            <button type="submit" class="btn btn-primary btn-top" ng-click="uploadParticipantFile(importParticipantForm)">Upload</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="col-md-10 col-md-offset-2" ng-if="importError">*Some clients are not imported due to invalid data format on the last attempt. Please download <a href="javascript:;" ng-click="downloadErrorFile()" class="label label-danger">error file </a></div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 col-lg-12 white-bg" ng-switch-when="map_fields">
+            <span><h5 class="inline">Map Fields</h5> <button type="button" class="btn btn-warning pull-right" ng-click="resetMap()">Reset</button></span>
+            <form name="mapParticipantForm" novalidate>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group" show-errors>
+                            <label> First Name *</label>
+                            <select name="firstname" ng-model="map.firstname" class="form-control" ng-options="v for v in headerFields" ng-required="true">
+                                <option value="">--- Select Firstname Column---</option>
+                            </select>
+                            <p class="help-block" ng-if="mapParticipantForm.firstname.$error.required">First name is required</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label> Middle Name </label>
+                            <select name="middlename" ng-model="map.middlename" class="form-control" ng-options="v for v in headerFields">
+                                <option value="">--- Select Middlename Column---</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group" show-errors>
+                            <label> Last Name *</label>
+                            <select name="lastname" ng-model="map.lastname" class="form-control" ng-options="v for v in headerFields" ng-required="true">
+                                <option value="">--- Select Lastname Column---</option>
+                            </select>
+                            <p class="help-block" ng-if="mapParticipantForm.lastname.$error.required">Last name is required</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label> Other Name </label>
+                            <select name="othername" ng-model="map.othername" class="form-control" ng-options="v for v in headerFields">
+                                <option value="">--- Select Othername Column---</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label> State Federal ID </label>
+                            <select name="sfid" ng-model="map.sfid" class="form-control" ng-options="v for v in headerFields">
+                                <option value="">--- Select SFID Column---</option>
+                            </select>
+                       </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label> SSN </label>
+                            <select name="ssn" ng-model="map.ssn" class="form-control" ng-options="v for v in headerFields">
+                                <option value="">--- Select SSN Column---</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group" show-errors>
+                            <label> Birth Date *</label>
+                            <select name="dob" ng-model="map.dob" class="form-control" ng-options="v for v in headerFields" ng-required="true">
+                                <option value="">--- Select DOB Column ---</option>
+                            </select>
+                            <p class="help-block" ng-if="mapParticipantForm.dob.$error.required">Birth date is required</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group" show-errors>
+                            <label> Gender *</label>
+                            <select name="gender" ng-model="map.gender" class="form-control" ng-options="v for v in headerFields" ng-required="true">
+                                <option value="">--- Select Gender Column ---</option>
+                            </select>
+                            <p class="help-block" ng-if="mapParticipantForm.gender.$error.required">Gender is required</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group" show-errors>
+                            <label> Race *</label>
+                            <select name="race" ng-model="map.race" class="form-control" ng-options="v for v in headerFields" ng-required="true">
+                                <option value="">--- Select Race Column ---</option>
+                            </select>
+                            <p class="help-block" ng-if="mapParticipantForm.race.$error.required">Race is required</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group" show-errors>
+                            <label> Marital Status </label>
+                            <select name="mstatus" ng-model="map.mstatus" class="form-control" ng-options="v for v in headerFields">
+                                <option value="">--- Select Maritial Status Column ---</option>
+                            </select>
+                            <!--<p class="help-block" ng-if="mapParticipantForm.mstatus.$error.required">Marital status is required</p>-->
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group" show-errors>
+                            <label> Native Language </label>
+                            <select name="language" ng-model="map.language" class="form-control" ng-options="v for v in headerFields">
+                                <option value="">--- Select Language Column ---</option>
+                            </select>
+                            <!--<p class="help-block" ng-if="mapParticipantForm.language.$error.required">Native language is required</p>-->
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group" show-errors>
+                            <label> Veteran </label>
+                            <select name="veteran" ng-model="map.veteran" class="form-control" ng-options="v for v in headerFields">
+                                <option value="">--- Select Veteran Column ---</option>
+                            </select>
+                            <!--<p class="help-block" ng-if="mapParticipantForm.veteran.$error.required">Veteran is required</p>-->
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label> Military ID  </label>
+                            <select name="militaryID" ng-model="map.militaryID" class="form-control" ng-options="v for v in headerFields">
+                                    <option value="">--- Select Military ID Column ---</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label> Veteran status  </label>
+                            <select name="veteranstatus" ng-model="map.veteranstatus" class="form-control" ng-options="v for v in headerFields">
+                                <option value="">--- Select Veteran Status Column ---</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group" show-errors>
+                            <label> Home Region *</label>
+                            <select name="region" ng-model="map.region" class="form-control" ng-options="v for v in headerFields" ng-required="true">
+                                <option value="">--- Select Home Region Column ---</option>
+                            </select>
+                            <p class="help-block" ng-if="mapParticipantForm.region.$error.required">Home Region is required</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group" show-errors>
+                            <label> Status *</label>
+                            <select name="status" ng-model="map.isActive" class="form-control" ng-options="v for v in headerFields" ng-required="true">
+                                <option value="">--- Select Status Column ---</option>
+                            </select>
+                            <p class="help-block" ng-if="mapParticipantForm.status.$error.required">Status is required</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group" show-errors>
+                            <label> Admit Date *  </label>
+                            <select name="admitDate" ng-model="map.admitDate" class="form-control" ng-options="v for v in headerFields" ng-required="true">
+                                <option value="">--- Select Admit Date Column ---</option>
+                            </select>
+                            <p class="help-block" ng-if="mapParticipantForm.admitDate.$error.required">Admit date is required</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <!--<div class="col-md-6">
+                        <input type="checkbox" icheck name="saveTemplate" ng-model="map.saveTemplate"> Save this mapping for future use
+                    </div>-->
+                </div>
+                <div class="m-b-lg col-md-12 col-lg-12 m-t-lg">
+                    <button type="submit" class="btn btn-secondary pull-left" ng-click="participantImportBack('upload_file')">Back</button>
+                    <button type="submit" class="btn btn-primary pull-right" ng-click="mapParticipantFile(mapParticipantForm)">Preview</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 col-lg-12 h-scroll" ng-switch-when="preview">
+            <h5>Preview Mapped Column Values</h5>
+            <table class="table table-bordered table-stripped">
+                <thead>
+                    <tr>
+                        <th ng-repeat="header in tableHeader">{{header}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="row in previewRows">
+                    <td>{{row.firstname}}</td>
+                    <td>{{row.middlename}}</td>
+                    <td>{{row.lastname}}</td>
+                    <td>{{row.othername}}</td>
+                    <td>{{row.state_federal}}</td>
+                    <td>{{row.ssn}}</td>
+                    <td>{{row.birthdate}}</td>
+                    <td>{{row.gender}}</td>
+                    <td>{{row.race}}</td>
+                    <td>{{row.maritalstatus}}</td>
+                    <td>{{row.nativeLang}}</td>
+                    <td>{{row.veteran}}</td>
+                    <td>{{row.region}}</td>
+                    <td>{{row.isActive}}</td>
+                    <td>{{row.admitDate}}</td>
+                </tr>
+                </tbody>
+            </table>
+            <div ng-if="!participantsSaveStatus" class="alert-message alert-message-notice-error">
+                <p>Your current plan allows only few clients. Kindly upgrade your plan or contact your organization administrator to add more number of clients.</p>
+            </div>
+            <div class="m-b-lg col-md-12 col-lg-12 m-t-lg">
+                <button type="submit" class="btn btn-secondary pull-left" ng-click="participantImportBack('map_fields')">Back</button>
+                <button type="submit" ng-if="participantsSaveStatus" class="btn btn-primary pull-right" ng-click="saveParticipantMap()">Save</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,44 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-4 col-md-4 col-sm-4">
+        <h2>Munission SSP Assignments</h2>
+    </div>
+    <div class="col-lg-8 col-md-8 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Munission SSP Assignments</a>
+            </li>
+            <li class="active">
+                <strong>View Munission SSP Assignments</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+   
+<div class="wrapper wrapper-content animated fadeIn" ng-init="getRegionsForAssignments();">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title-title">
+                    <div class="row">
+                        <div class="col-md-6 col-xs-12 col-lg-4 col-sm-6">
+                            <h5>View Munission SSP Assignments</h5>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-xs-12 col-sm-6 title-action" access="assignments.write">
+                            <a ui-sref="programming.enroll_participants" class="btn btn-primary">Add Clients To Program</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="ibox-content h-scroll">
+                    <div class="content">
+                        <div ng-controller="programmingCtrl as showCase">
+                            <table datatable="" id="view-assignment-table" dt-options="showCase.dtOptionsRA" dt-columns="showCase.dtColumnsRA" dt-instance="showCase.dtInstanceRA" class="table table-striped table-bordered"></table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,150 @@
+<div class="wrapper wrapper-content animated fadeIn" ng-init="getSubstanceUseAssmtQuest()">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox-content PZero">
+                <div class="panel-body PZero">
+                    <div class="panel-body">
+                        <div ng-form role="form" name="subsUseAssmtForm"
+                             novalidate class="p-lg">
+                            <div class="pull-right btn-btm">
+                                <button class="btn btn-default"
+                                        ng-disabled="subsUseCurrentPage == 0"
+                                        ng-click="subsUseCurrentPage=subsUseCurrentPage-1; scrollOnTop()">
+                                    Previous
+                                  </button>
+                                <span>{{subsUseCurrentPage+1}} / {{noOfPages(subsUseAssmtQuests)}}</span>
+                                <button class="btn btn-default"
+                                        ng-disabled="subsUseCurrentPage >= subsUseAssmtQuests.length/pageSize - 1"
+                                        ng-click="subsUseCurrentPage=subsUseCurrentPage+1; scrollOnTop()">
+                                    Next
+                                </button>
+                            </div>
+                            <br>
+                            <br>
+                            <div ng-repeat="category in subsUseAssmtQuests | startFrom:subsUseCurrentPage*pageSize | limitTo:pageSize">
+                                <h3>{{category.category}}</h3>
+                                <hr/>
+                                <div class="row m-b-md"
+                                     ng-if="subsUseCurrentPage === 0">
+                                    <div class="form-group">
+                                        <div class="col-lg-12 m-b-sm">
+                                            <label>Has the client previously
+                                                used or currently use alcohol,
+                                                recreational drugs, or other
+                                                substances?</label>
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <div class="form-group">
+                                                <input type="radio"
+                                                       name="hasPrevCurrentSU"
+                                                       icheck
+                                                       ng-model="substanceUseCond.hasPrevCurrentSU"
+                                                       ng-value="true"/>&nbsp;Yes
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <div class="form-group">
+                                                <input type="radio"
+                                                       name="hasPrevCurrentSU"
+                                                       icheck
+                                                       ng-model="substanceUseCond.hasPrevCurrentSU"
+                                                       ng-value="false"/>&nbsp;No
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div ng-repeat="quest in category.questions">
+                                    <div class="row">
+                                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                            <div class="form-group">
+                                                <label><span
+                                                        ng-if="(category.category == 'Substance Use')||(category.category == 'Substance Abuse')">{{$index+1}}. &nbsp; </span>{{quest.question}}</label>
+                                            </div>
+                                        </div>
+                                        <div ng-repeat="answer in quest.answer">
+                                            <div ng-class="{'row':(($index+1)%3 == 0)}">
+                                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4"
+                                                     ng-if="quest.questionType=='checkbox'">
+                                                    <div class="form-group">
+                                                        <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1">
+                                                            <input type="checkbox"
+                                                                   icheck
+                                                                   ng-model="answer.answered"
+                                                                   ng-click="answer.answered = answer.answered">
+                                                            &nbsp;
+                                                        </div>
+                                                        <div class="col-lg-10 col-md-11 col-sm-11 col-xs-11">
+                                                            {{answer.name}}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4"
+                                                     ng-if="quest.questionType=='radiobutton'">
+                                                    <div class="form-group">
+                                                        <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1">
+                                                            <input type="radio"
+                                                                   icheck
+                                                                   ng-model="answer.answered"
+                                                                   name="QuestionAnswer{{answer._id}}"
+                                                                   ng-change="updateAssessAnswerValue(subsUseAssmtQuests, answer, subsUseCurrentPage, $parent.$parent.$index)"
+                                                                   ng-value="true">
+                                                            &nbsp;
+                                                        </div>
+                                                        <div class="col-lg-10 col-md-11 col-sm-11 col-xs-11">
+                                                            {{answer.name}}
+                                                        </div>
+                                                        <div ng-if="answer.specify == true">
+                                                            <br/>
+                                                            <textarea
+                                                                    ng-disabled="!answer.answered"
+                                                                    ng-model="answer.specifyAns"
+                                                                    ng-keyup="answer.specifyAns = answer.specifyAns"
+                                                                    cols="100"
+                                                                    rows="3"></textarea>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9"
+                                                     ng-if="quest.questionType=='textbox'">
+                                                    <div class="form-group">
+                                                                                                <textarea
+                                                                                                        class="form-control"
+                                                                                                        ng-model="answer.answered"
+                                                                                                        ng-keyup="answer.answered = answer.answered"
+                                                                                                        cols="145"
+                                                                                                        rows="3"></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <hr/>
+                                </div>
+                            </div>
+                            <button class="btn btn-default"
+                                    ng-disabled="subsUseCurrentPage == 0"
+                                    ng-click="subsUseCurrentPage=subsUseCurrentPage-1; scrollOnTop()">
+                                Previous
+                            </button>
+                            <span>{{subsUseCurrentPage+1}} / {{noOfPages(subsUseAssmtQuests)}}</span>
+                            <button class="btn btn-default"
+                                    ng-disabled="subsUseCurrentPage >= subsUseAssmtQuests.length/pageSize - 1"
+                                    ng-click="subsUseCurrentPage=subsUseCurrentPage+1; scrollOnTop()">
+                                Next
+                            </button>
+                            <div class="pull-right btn-btm btn-btm">
+                                <button class="btn btn-primary"
+                                        ng-click="submitSubsUseAssmt('Completed', subsUseAssmtForm)"
+                                        access="assessments.write">Submit
+                                </button>
+                                <button class="btn btn-warning"
+                                        ng-click="cancelAssessment()">Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

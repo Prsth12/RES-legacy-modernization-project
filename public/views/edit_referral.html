@@ -1,0 +1,129 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <h2>Case Management</h2>
+    </div>
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="assessments.view_referrals">Referrals</a>
+            </li>
+            <li class="active">
+                <strong>Edit Referral</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Edit Referral</h5>
+                </div>
+                <div class="ibox-content wizard">
+                    <div class="wizard">
+                        <div class="content">
+                            <form role="form" name="referralEditForm" class="p-lg" ng-submit="updateReferral(referralEditForm)" confirm-on-exit novalidate>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Clients*</label>
+                                            <ui-select multiple name="participantsObj" ng-model="referraledit.participantsObj" theme="bootstrap" ng-disabled="disabled" sortable="true" close-on-select="false" ui-select-required>
+                                                <ui-select-match placeholder="">{{$item.firstname}} {{$item.lastname}} </ui-select-match>
+                                                <ui-select-choices repeat="person in participants | propsFilter: {firstname: $select.search, lastname: $select.search, birthdate: $select.search} ">
+                                                    <div ng-bind-html="person.firstname+' '+person.lastname | highlight: $select.search"></div>
+                                                    <small>
+                                                        Date Of Birth: <span ng-bind-html="''+item.birthdate | dateFormat | highlight: $select.search"></span>
+                                                    </small>
+                                                </ui-select-choices>
+                                            </ui-select>
+                                            <p class="help-block" ng-if="referralEditForm.participantsObj.$invalid">Clients is required </p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Partner*</label>
+                                            <ui-select multiple name="suppliersObj" ng-model="referraledit.suppliersObj" on-remove="getServicesEdit();getInitiativesEdit()" on-select="getServicesEdit();getInitiativesEdit()" theme="bootstrap" ng-disabled="disabled" sortable="true" close-on-select="false" ui-select-required>
+                                                <ui-select-match placeholder="">{{$item.name}} </ui-select-match>
+                                                <ui-select-choices repeat="supplier in suppliers | propsFilter: { name: $select.search} ">
+                                                    <div ng-bind-html="supplier.name | highlight: $select.search"></div>
+                                                </ui-select-choices>
+                                            </ui-select>
+                                            <p class="help-block" ng-if="referralEditForm.suppliersObj.$invalid">Partner is required</p>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Services* </label>
+                                            <ui-select multiple name="servicesObj" ng-model="referraledit.servicesObj" on-remove="getInitiativesEdit()" on-select="getInitiativesEdit()" theme="bootstrap"  ng-disabled="disabled" sortable="true" close-on-select="false" ui-select-required>
+                                                <ui-select-match placeholder="">{{$item.programNameDesc}} </ui-select-match>
+                                                <ui-select-choices repeat="service in services | propsFilter: { programNameDesc: $select.search} ">
+                                                    <div ng-bind-html="service.programNameDesc | highlight: $select.search"></div>
+                                                    <small>
+                                                        Supplier Name: <span ng-bind-html="''+service.supplier | highlight: $select.search"></span>
+                                                    </small>
+                                                </ui-select-choices>
+                                            </ui-select>
+                                            <p class="help-block" ng-if="referralEditForm.servicesObj.$invalid">Services is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Initiatives* </label>
+                                            <ui-select multiple name="initiativesObj" ng-model="referraledit.initiativesObj" theme="bootstrap" ng-disabled="disabled" sortable="true" close-on-select="false" ui-select-required>
+                                                <ui-select-match placeholder="">{{$item.initiative}} </ui-select-match>
+                                                <ui-select-choices repeat="initiative in initiatives | propsFilter: {initiative: $select.search} ">
+                                                    <div ng-bind-html="initiative.initiative | highlight: $select.search"></div>
+                                                </ui-select-choices>
+                                            </ui-select>
+                                            <p class="help-block" ng-if="referralEditForm.initiativesObj.$invalid">Initiatives is required</p>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Referral Date *</label>
+                                            <div class="input-group date">
+                                                <input type="text" ng-model="referraledit.date" reentrydatepicker class="form-control" name="date" mask="99-99-9999" placeholder="mm-dd-yyyy" ng-required="true" ng-pattern=regexpDate ng-change="checkReferralDate(referralEditForm, referraledit.date)">
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                            <p class="help-block" ng-if="referralEditForm.date.$error.required">Referral date is required</p>
+                                            <p class="help-block" ng-if="referralEditForm.date.$error.pattern">Please enter valid date</p>
+                                            <p class="help-block" ng-if="referralEditForm.date.$error.invalidRflDate">Referral date should be less than or equal to current date</p>
+                                        </div>
+                                        <div class="form-group" show-errors>
+                                            <label>Attachments</label>
+                                            <input type="file" ngf-select ng-model="referraledit.attachments" name="attachments" ngf-multiple="true" accept=".pdf,.doc,.docx,.xlsx,.txt,.png,.jpg"
+                                                   ngf-max-size="4MB" ngf-model-invalid="errorFile" ngf-pattern=".pdf,.doc,.docx,.xlsx,.txt,.png,.jpg">
+                                            <i>Max Size: 4MB</i><br />
+                                            <i>File Extension: .pdf, .doc, .docx, .xlsx, .txt, .png, .jpg</i>
+                                            <p class="help-block" ng-show="referralEditForm.attachments.$error.maxSize">File too large: {{errorFile.size / 1000000|number:1}}MB(max 4MB)</p>
+                                            <p class="help-block" ng-show="referralEditForm.attachments.$error.pattern">Invalid file format</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Email Message (Max. 500)</label>
+                                            <textarea ng-model="referraledit.notes" class="form-control" name="notes" rows="5" ng-maxlength="500"></textarea>
+                                            <p class="help-block" ng-if="referralEditForm.notes.$error.maxlength">Email message should be less than 500 characters</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" access="referral.write" class="btn btn-info">Update</button>
+                                <a ui-sref="assessments.view_referrals" class="btn btn-warning">Cancel</a>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

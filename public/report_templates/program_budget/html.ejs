@@ -1,0 +1,30 @@
+<div id="pageHeader-first"><h2>Program Budget Report</h2></div>
+<table width='100%' class='report'>
+    <tr>
+        <th>Program/Initiative </th>
+        <th>Supplier </th>
+        <th>Track </th>
+        <th>Capacity</th>
+        <th>Cost per Participant</th>
+        <th>Number Assigned</th>
+        <th>Total Budget</th>
+        <th>Budget Utilized</th>
+        <th>Budget Remaining</th>
+    </tr>
+<%
+    for(var i=0; i < arr.length; i++) {
+%>
+
+    <tr>
+        <td><%= arr[i].programName %></td>
+        <td><%= arr[i].name %></td>
+        <td><%= arr[i].track %></td>
+        <td><%= arr[i].capacity %></td>
+        <td>$<%= arr[i].cost %></td>
+        <td><%= arr[i].numberAssigned %></td>
+        <td>$<%= arr[i].totalBudget %></td>
+        <td>$<%= arr[i].utilizedBudget %></td>
+        <td>$<%= arr[i].remainingBudget %></td>
+    </tr>
+<% } %>
+</table>

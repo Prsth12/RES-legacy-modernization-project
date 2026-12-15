@@ -1,0 +1,83 @@
+<html>
+    <div class="wrapper wrapper-content page">
+        <div class="ibox-content p-xs">
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 m-b-md">
+                    <h3 align="center">Invoice</h3>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 m-t-sm">
+                    <div class="row">
+                        <div class="col-lg-5" >
+                            <img alt="logo" class="header-logo" src=<%= logoPath %>>
+                        </div>
+                    </div>
+                    <div class="col-lg-10 f18">
+                        <div class="row">
+                            <address>
+                                <h4>ReEntry Software</h4>
+                                <abbr title="Phone">P:</abbr> (919)321-2929<br>
+                                <a href="https://www.reentrysoftware.com" target="_blank">www.reentrysoftware.com</a><br>
+                            </address>
+                        </div>
+                    </div>
+                    <br>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 text-right m-t-lg f18">
+                    <span>To:</span>
+                    <address>
+                        <h4><%= orgName %></h4>
+                        <% if(address1) { %>
+                            <%= address1 %> <br>
+                       <% }%>
+                        <% if(address2) { %>
+                            <%= address2 %> <br>
+                        <% } %>
+                        <% if(address3) { %>
+                            <%= address3 %> <br>
+                        <% } %>
+                        <abbr title="Phone">P:</abbr> <%= phone %>
+                    </address>
+                    <br/>
+                    <p><strong>Invoice Date:</strong> <%= invoiceDate %></p>
+                        <p><strong>Due Date:</strong> <%= dueDate %></p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 m-t-md">
+                    <div class="table-responsive m-t">
+                        <table class="table">
+                            <thead>
+                            <tr>
+                                <th width="15%">Date</th>
+                                <th>Activity</th>
+                                <th>Qty</th>
+                                <th>Rate</th>
+                                <th>Amount</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td width="15%"><%= dueDate %></td>
+                                <td><strong>ReEntry Software Subscription Service</strong><br>
+                                    Monthly Subscription fees due for <%= monthName %>
+                                </td>
+                                <td>1</td>
+                                <td><%= amount %></td>
+                                <td><%= amount %></td>
+                            </tr>
+                            </tbody>
+                            <tfoot>
+                            <tr>
+                                <td colspan="2"></td>
+
+                                <td colspan="2" style="padding-top: 15px"><strong>BALANCE DUE:</strong></td>
+                                <td style="padding-top: 15px"><%= amount %></td>
+                            </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</html>

@@ -1,0 +1,26 @@
+<div id="pageHeader-first"><h2>Home Plan</h2></div>
+<table width='100%' class='report'>
+    <tr>
+        <th>Participant </th>
+        <th>Contact Name </th>
+        <th>Phone </th>
+        <th>City </th>
+        <th>State </th>
+        <th>Zip </th>
+        <th>Relationship to Contact </th>
+    </tr>
+<%
+    for(var i=0; i < arr.length; i++) {
+%>
+    <tr>
+       <td><%= arr[i].firstname %> <%= arr[i].lastname %></td>
+      <td> <%= arr[i].contactname %></td>
+        <td><%= arr[i].homephone %></td>
+        <td> <%= arr[i].city %> </td>
+       <td> <%= arr[i].state %> </td>
+         <td> <%= arr[i].zip %>  </td>
+         <td> <%= arr[i].relationship %>  </td>
+    </tr>
+<% } %>
+</table>
+

@@ -1,0 +1,836 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-4">
+        <h2>Clients</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="participants.view_participants">Clients</a>
+            </li>
+            <li class="active">
+                <strong>View Demographical Information</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content" ng-init="changeTotals()">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>View Demographical Information</h5>
+                </div>
+                <div class="ibox-content res-m-t-lg">
+                    <div class="content">
+                        <form confirm-on-exit>
+                            <div class="row" ng-if="participantviewPhoto.photo">
+                                <div class="col-lg-6">
+                                    <div class="col-md-6">
+                                        <div style="width: 150px;height: 100px">
+                                            <img alt="Participant Picture" ng-src="data:image/png;base64,{{participantviewPhoto.photo}}" height="80px" width="80px" class="img-circle">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        &nbsp;Demographical
+                                    </h4>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="row">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"><label>First Name </label><span
+                                                    class="pull-right">:</span></div>
+                                            <div class="col-md-5 col-xs-6"> {{participantview.firstname}}</div>
+                                        </div>
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-6 col-xs-6"><label>Middle Name </label><span
+                                                    class="pull-right">:</span></div>
+                                            <div class="col-md-6 col-xs-6"> {{participantview.middlename}}</div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-t-lg">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"><label>Last Name </label><span
+                                                    class="pull-right">:</span></div>
+                                            <div class="col-md-5 col-xs-6"> {{participantview.lastname}}</div>
+                                        </div>
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-6 col-xs-6"><label>Other Names Used </label><span
+                                                    class="pull-right">:</span></div>
+                                            <div class="col-md-6 col-xs-6"> {{participantview.othername}}</div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-t-lg">
+                                        <div class="col-lg-6">
+                                            <div class="col-md-12" ng-if="participantview.phone">
+                                                <label>Contact Phone Number</label>
+                                                <table class="table table-striped table-bordered">
+                                                    <thead>
+                                                    <tr>
+                                                        <th>Phone</th>
+                                                        <th>Type</th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                    <tr ng-repeat="phone in participantview.phone">
+                                                        <td>
+                                                            {{phone.phoneNum}}
+                                                        </td>
+                                                        <td>
+                                                            {{phone.phoneType}}
+                                                        </td>
+                                                    </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-6 col-xs-6"><label>Client ID Number </label><span
+                                                    class="pull-right">:</span></div>
+                                            <div class="col-md-6 col-xs-6"> {{participantview.participantIDNumber}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-t-lg">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"><label>State/Federal ID number </label><span
+                                                    class="pull-right">:</span></div>
+                                            <div class="col-md-5 col-xs-6"> {{participantview.state_federal}}</div>
+                                        </div>
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-6 col-xs-6"><label>SSN </label><span
+                                                    class="pull-right">:</span></div>
+                                            <div class="col-md-6 col-xs-6"> {{participantview.ssn}}</div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-t-lg">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"><label>Birth Date </label><span
+                                                    class="pull-right">:</span></div>
+                                            <div class="col-md-5 col-xs-6"> {{participantview.birthdate | dateFormat}}
+                                                ({{participantview.age}} Year(s))
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-6 col-xs-6"><label>Gender </label><span
+                                                    class="pull-right">:</span></div>
+                                            <div class="col-md-6 col-xs-6"> {{ participantview.gender }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-t-lg">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"><label>Race </label><span class="pull-right">:</span>
+                                            </div>
+                                            <div class="col-md-5 col-xs-6"> {{participantview.race}}</div>
+                                        </div>
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-6 col-xs-6"><label>Marital Status </label><span
+                                                    class="pull-right">:</span></div>
+                                            <div class="col-md-6 col-xs-6"> {{participantview.maritalstatus}}</div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-t-lg">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"><label>Native Language </label><span
+                                                    class="pull-right">:</span></div>
+                                            <div class="col-md-5 col-xs-6"> {{participantview.nativeLang}}</div>
+                                        </div>
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-6 col-xs-6"><label>Veteran Status </label><span
+                                                    class="pull-right">:</span></div>
+                                            <div class="col-md-6 col-xs-6"> {{participantview.veteran}}</div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-t-lg">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"><label>Religion </label><span
+                                                    class="pull-right">:</span></div>
+                                            <div class="col-md-5 col-xs-6"> {{participantview.religion}}</div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-t-lg">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"><label>Is Client Registered to Vote? </label><span
+                                                    class="pull-right">:</span></div>
+                                            <div class="col-md-5 col-xs-6"> {{(participantview.isVoterReg) ?'Yes':
+                                                (participantview.isVoterReg===false) ? 'No' : ''}}
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6 col-xs-12" ng-if="participantview.veteran == 'Yes'">
+                                            <div class="col-md-6 col-xs-6"><label>Military ID</label><span
+                                                    class="pull-right">:</span></div>
+                                            <div class="col-md-6 col-xs-6"> {{participantview.militaryID}}
+                                                {{participantview.status}}{{participantview.branch}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-t-lg">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"><label>Client designated as Homeless?</label>
+                                                <span class="pull-right">:</span></div>
+                                            <div class="col-md-5 col-xs-6">{{participantview.homelessnotes ? participantview.homeless + ' (' + participantview.homelessnotes + ' )' : participantview.homeless;}}
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6 col-xs-12 " ng-if="ncClient==false">
+                                            <div class="col-md-6 col-xs-6"><label>Gang Affiliation </label>
+                                                <span class="pull-right">:</span></div>
+                                            <div class="col-md-6 col-xs-6">{{ participantview.gangaffiliation }}
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6 col-xs-12" ng-if="ncClient">
+                                            <div class="col-md-6 col-xs-6"><label>Gang Affiliation </label>
+                                                <span class="pull-right">:</span></div>
+                                            <div class="col-md-6 col-xs-6"> {{(participantview.isGangAfflicationRequired) ?'Yes':
+                                                    (participantview.isGangAfflicationRequired ==false) ? 'No' : ''}} {{(participantview.gangaffiliation) ? ' (' + participantview.gangaffiliation + ' )': ''}}
+                                        </div>
+                                    </div>
+                                        </div>
+                                    <div class="row m-t-lg">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"><label>RHP </label>
+                                                <span class="pull-right">:</span></div>
+                                            <div class="col-md-5 col-xs-6"> {{(participantview.isRhp) ?'Yes':
+                                                    (participantview.isRhp===false) ? 'No' : ''}}
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-6 col-xs-6"><label>Driver's license number/ID </label><span
+                                                    class="pull-right">:</span></div>
+                                            <div class="col-md-5 col-xs-6"> {{participantview.driverLicense}}</div>
+                                        </div>
+                                        <!--<div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-6 col-xs-6"><label>Supplemental Nutrition Assistance Program Eligibility</label><span
+                                                    class="pull-right">:</span></div>
+                                            <div class="col-md-6 col-xs-6"> {{(participantview.snapEligibility) ?'Yes':
+                                                    (participantview.snapEligibility===false) ? 'No' : ''}}
+                                            </div>
+                                        </div>-->
+                                    </div>
+                                    <div class="row m-t-lg">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"><label>Country of orgin </label>
+                                                <span class="pull-right">:</span></div>
+                                            <div class="col-md-5 col-xs-6"> {{participantview.country}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-t-lg" ng-if= "ncClient">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"><label>Do you own a firearm?</label>
+                                                <span class="pull-right">:</span></div>
+                                            <div class="col-md-5 col-xs-6">{{(participantview.haveFirearm) ?'Yes':
+                                                    (participantview.haveFirearm==false) ? 'No' : ''}}
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6 col-xs-12" >
+                                            <div class="col-md-6 col-xs-6"><label>Have you ever been shot? </label>
+                                                <span class="pull-right">:</span></div>
+                                            <div class="col-md-6 col-xs-6">{{(participantview.haveShot) ?'Yes': (participantview.haveShot==false) ? 'No' : ''}}{{(participantview.shot) ? ' (' + participantview.shot + ' )': ''}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-t-lg" ng-if= "ncClient">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"><label>In the last 6 months have you been in a physical altercation?</label>
+                                                <span class="pull-right" style="margin-top: -40px">:</span></div>
+                                            <div class="col-md-5 col-xs-6">{{(participantview.havePhysicalAltercation) ?'Yes': participantview.physicalAltercation ?'No' : '' }}{{(participantview.physicalAltercation) ? ' (' + participantview.physicalAltercation + ' )'  : ''}}
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-6 col-xs-6"><label>In a weekly period, how often do you hear gunshots?</label>
+                                                <span class="pull-right" style="margin-top: -40px">:</span></div>
+                                            <div class="col-md-6 col-xs-6"> {{participantview.gunshots;}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-t-lg" ng-if= "ncClient">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"><label>Gang Affiliation Date </label><span class="pull-right">:</span></div><div class="col-md-5 col-xs-6"> {{participantview.nrcdate}} </div>
+                                        </div>
+                                        <div class="col-md-6 col-xs-6">
+                                        </div>
+                                        </div>
+                                    <div class="row m-t-lg" ng-if= "ncClient">
+                                        <div class="col-lg-12 col-xs-12">
+                                            <div class="col-md-4 col-xs-6 notes "><label>Gang Affiliation Notes Section</label>
+                                                <span class="pull-right">:</span></div>
+                                            <div class="col-md-8 col-xs-6">{{participantview.notesSection}}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        &nbsp;Dependents
+                                    </h4>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="row m-t-lg">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"> <label>Have Dependents </label><span class="pull-right">:</span></div><div class="col-md-5 col-xs-6"> {{(participantview.hasDependents) ?'Yes': (participantview.hasDependents===false) ? 'No' : ''}} </div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-t-lg">
+                                        <div class="col-lg-12" ng-if="participantview.hasDependents">
+                                            <div class="col-md-12">
+                                                <label>Dependents</label>
+                                                <table class="table table-striped table-bordered">
+                                                    <thead>
+                                                    <tr>
+                                                        <th>Dependent Name</th>
+                                                        <th>Dependent Birth Date</th>
+                                                        <th>Dependent Father</th>
+                                                        <th>Dependent Mother</th>
+                                                        <th>Existing Custodial Arrangement</th>
+                                                        <th>Custodial Arrangement</th>
+                                                        <th>Does the client pay or receive child support</th>
+                                                        <th>Child Support</th>
+                                                        <th>Amount per Month</th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tr ng-repeat="dependent in dependents">
+                                                    <tr ng-repeat-start="dependent in dependents">
+                                                        <td>
+                                                            {{dependent.dependentName}}
+                                                        </td>
+                                                        <td>
+                                                            {{dependent.dependentBirthdate}}
+                                                        </td>
+                                                        <td>
+                                                            {{dependent.dependentFather}}
+                                                        </td>
+                                                        <td>
+                                                            {{dependent.dependentMother}}
+                                                        </td>
+                                                        <td>
+                                                            {{(dependent.hasExistCustodialArrangement) ?'Yes': (dependent.hasExistCustodialArrangement===false) ? 'No' : ''}}
+                                                        </td>
+                                                        <td>
+                                                            {{dependent.specifyCustodyArrangement}}
+                                                        </td>
+                                                        <td>
+                                                            {{(dependent.isChildSupport) ?'Yes': (dependent.isChildSupport===false) ? 'No' : ''}}
+                                                        </td>
+                                                        <td>
+                                                            {{dependent.childSupport}}
+                                                        </td>
+                                                        <td>
+                                                            {{dependent.childSupportAmount|currency}}
+                                                        </td>
+                                                    </tr>
+                                                    <tr ng-repeat-end="">
+                                                        <td colspan="9">
+                                                            <label>Is there current non-criminal legal litigation in process? : </label> <span class="pull-right"></span> {{(dependent.hasLitigation) ?'Yes': (dependent.hasLitigation===false) ? 'No' : ''}}
+                                                            <table ng-show="dependent.hasLitigation" class="table table-striped table-bordered">
+                                                                <thead>
+                                                                <tr>
+                                                                    <th>Court Date</th>
+                                                                    <th>Location</th>
+                                                                </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                <tr ng-repeat="litigation in dependent.litigations">
+                                                                    <td>
+                                                                        {{litigation.courtDate}}
+                                                                    </td>
+                                                                    <td>
+                                                                        {{litigation.location}}
+                                                                    </td>
+                                                                </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </td>
+                                                    </tr>
+                                                    </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        &nbsp;Financial
+                                    </h4>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="row m-t-lg">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"><label>Active Medical Insurance Coverage </label><span class="pull-right">:</span></div><div class="col-md-5 col-xs-6"> {{(participantview.hasActiveMedicalInsurance) ?'Yes': (participantview.hasActiveMedicalInsurance===false) ? 'No' : ''}} </div>
+                                        </div>
+                                        <div class="col-lg-12" ng-if="participantview.hasActiveMedicalInsurance">
+                                            <div class="col-md-12">
+                                                <table class="table table-striped table-bordered">
+                                                    <thead>
+                                                    <tr>
+                                                        <th>Policy Number</th>
+                                                        <th>Carrier</th>
+                                                        <th>Specify The Details</th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                    <tr ng-repeat="medical in medicalInsurance">
+                                                        <td>
+                                                            {{medical.policyNumber}}
+                                                        </td>
+                                                        <td>
+                                                            {{medical.insuranceCarrier | getCarrierType:insuranceCarriers}}
+                                                        </td>
+                                                        <td>
+                                                            {{medical.specifyInsuranceCarrierOther}}
+                                                        </td>
+                                                    </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-t-lg">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"> <label>Qualify for disability coverage </label><span class="pull-right">:</span></div><div class="col-md-5 col-xs-6"> {{(participantview.isQualifyDC === true)?'Yes':(participantview.isQualifyDC === false)?'No':''}}</div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="row" ng-if="participantview.eligibleFS">
+                                                <div class="col-md-12 col-xs-12">
+                                                    <div class="col-md-6 col-xs-6"> <label>Current Disability Status </label><span class="pull-right">:</span></div><div class="col-md-6 col-xs-6"> {{participantview.disabilityStatus}}</div>
+                                                </div>
+                                                <div class="col-md-12 col-xs-12">
+                                                    <div class="col-md-6 col-xs-6" ng-if="participantview.disabilityStatus == 'Currently receiving'"> <label>Monthly Benefit Amount </label><span class="pull-right">:</span></div><div class="col-md-6 col-xs-6"> {{participantview.disabilityAmount}}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-t-lg">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"> <label>Require task-oriented assistance </label><span class="pull-right">:</span></div><div class="col-md-5 col-xs-6"> {{participantview.isAssistanceRequired}} </div>
+                                        </div>
+                                        <div class="col-lg-6 col-xs-12" ng-if="participantview.isAssistanceRequired=='Yes'">
+                                            <div class="col-md-6 col-xs-6"> <label>Required Assistance </label><span class="pull-right">:</span></div><div class="col-md-6 col-xs-6"> {{participantview.requiredAssistance.join(', ')}} <span ng-if="participantview.requiredAssistanceOther">({{participantview.requiredAssistanceOther}})</span></div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-t-lg">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"> <label>Require immediate direct services </label><span class="pull-right">:</span></div><div class="col-md-5 col-xs-6"> {{participantview.isDirectServiceRequired}} </div>
+                                        </div>
+                                        <div class="col-lg-6" ng-if="participantview.isDirectServiceRequired=='Yes'">
+                                            <div class="col-md-6 col-xs-6"> <label>Required Direct Services </label><span class="pull-right">:</span></div><div class="col-md-6 col-xs-6"> {{participantview.requiredDirectService.join(', ')}}</div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-t-lg">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"> <label>Have current access to income </label><span class="pull-right">:</span></div><div class="col-md-5 col-xs-6"> {{participantview.haveCurrentIncome}} </div>
+                                        </div>
+                                        <div class="col-lg-12" ng-if="participantview.haveCurrentIncome=='Yes'">
+                                            <div class="col-md-12">
+                                                <table class="table table-striped table-bordered">
+                                                    <thead>
+                                                    <tr>
+                                                        <th>Monthly Income Amount ($)</th>
+                                                        <th>Current Income</th>
+                                                        <th>Specify current income</th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                    <tr ng-repeat="income in incomes">
+                                                        <td>
+                                                           {{income.monthlyIncome}}
+                                                        </td>
+                                                        <td>
+                                                            {{income.currentIncome}}
+                                                        </td>
+                                                        <td>
+                                                            {{income.currentIncomeOther}}
+                                                        </td>
+                                                    </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-t-lg">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"> <label>Financial Obligations </label><span class="pull-right">:</span></div><div class="col-md-5 col-xs-6"> {{(participantview.haveFinancialOb === true)?'Yes':(participantview.haveFinancialOb === false)?'No':''}}</div>
+                                        </div>
+                                        <div class="col-lg-12" ng-if="participantview.haveFinancialOb">
+                                            <div class="col-md-12">
+                                                <table class="table table-striped table-bordered">
+                                                    <thead>
+                                                    <tr>
+                                                        <th>Obligations</th>
+                                                        <th>Time Obligation</th>
+                                                        <th>Start Date </th>
+                                                        <th>End Date</th>
+                                                        <th>Amount ($)</th>
+                                                        <th>Total ($)</th>
+                                                        <th>Balance Due ($)</th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                    <tr ng-repeat="obligation in obligations" ng-init="calculateTotal($index);dubContributions(contributions);totalobconamount()">
+                                                        <td>
+                                                            {{obligation.financialOb}}
+                                                        </td>
+                                                        <td>
+                                                            {{obligation.financialObTime}}
+                                                        </td>
+                                                        <td>
+                                                            {{obligation.financialObStartDate}}
+                                                        </td>
+                                                        <td>
+                                                            {{obligation.financialObEndDate}}
+                                                        </td>
+                                                        <td>
+                                                            {{obligation.financialObAmount}}
+                                                        </td>
+                                                        <td>
+                                                            {{obligation.total}}
+                                                        </td>
+                                                        <td>
+                                                            {{obligation.balancedue}}
+                                                        </td>
+                                                    </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-t-lg" ng-if="participantview.haveFinancialOb">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"> <label>Contributions Toward Expenses </label><span class="pull-right">:</span></div><div class="col-md-5 col-xs-6"> {{(participantview.hasContributions === true)?'Yes':(participantview.hasContributions === false)?'No':''}} </div>
+                                        </div>
+                                        <div class="col-lg-12" ng-if="participantview.hasContributions">
+                                            <div class="col-md-12">
+                                                <table class="table table-striped table-bordered">
+                                                    <thead>
+                                                    <tr>
+                                                        <th>Expense</th>
+                                                        <th>Time</th>
+                                                        <th>Amount ($)</th>
+                                                        <th>Amount Paid ($)</th>
+                                                        <th>Paid Date</th>
+                                                       <!-- <th>Balance due</th>-->
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                    <tr ng-repeat="contribution in contributions" >
+                                                        <td>
+                                                            {{contribution.expense}}
+                                                        </td>
+                                                        <td>
+                                                            {{contribution.contributionObTime}}
+                                                        </td>
+                                                        <td>
+                                                            {{contribution.objamount}}
+                                                        </td>
+                                                        <td>
+                                                            {{contribution.amount}}
+                                                        </td>
+                                                        <td>
+                                                            {{contribution.paidDate}}
+                                                        </td>
+                                                        <!--<td>
+                                                            {{contribution.due}}
+                                                        </td>-->
+                                                    </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-t-lg">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"> <label>Eligible for Food Stamps </label><span class="pull-right">:</span></div><div class="col-md-5 col-xs-6"> {{(participantview.eligibleFS === true)?'Yes':(participantview.eligibleFS === false)?'No':''}}</div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="row" ng-if="participantview.eligibleFS">
+                                                <div class="col-md-12 col-xs-12">
+                                                    <div class="col-md-6 col-xs-6"> <label>Currently Receiving Food Stamps </label><span class="pull-right">:</span></div><div class="col-md-6 col-xs-6"> {{(participantview.receiveFS === true)?'Yes':(participantview.receiveFS === false)?'No':''}}</div>
+                                                </div>
+                                                <div class="col-md-12 col-xs-12">
+                                                    <div class="col-md-6 col-xs-6" ng-if="participantview.receiveFS"> <label>Amount </label><span class="pull-right">:</span></div><div class="col-md-6 col-xs-6"> {{participantview.fsAmount}}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row m-t-lg">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"><label>Bank Name</label><span
+                                                    class="pull-right">:</span></div>
+                                            <div class="col-md-5 col-xs-6"> {{participantview.bankname}}</div>
+                                        </div>
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-6 col-xs-6"><label>Routing Number </label><span
+                                                    class="pull-right">:</span></div>
+                                            <div class="col-md-6 col-xs-6"> {{participantview.routingnumber}}</div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-t-lg">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"><label>Account Number</label><span
+                                                    class="pull-right">:</span></div>
+                                            <div class="col-md-5 col-xs-6"> {{participantview.accountnumber}}</div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        &nbsp;Legal
+                                    </h4>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="row m-t-lg">
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-7 col-xs-6"> <label>Current Legal Status </label><span class="pull-right">:</span></div><div class="col-md-5 col-xs-6"> {{participantview.currentLegalStatus}}</div>
+                                        </div>
+                                        <div class="col-lg-6 col-xs-12">
+                                            <div class="col-md-6 col-xs-6"> <label>Under Supervision</label><span class="pull-right">:</span></div><div class="col-md-6 col-xs-6"> {{participantview.underSupervision ? 'Yes' : 'No'}} </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        Supervisors
+                                    </h4>
+                                </div>
+                                <div class="row m-t-lg">
+                                    <div class="col-lg-12">
+                                        <div class="col-md-12">
+                                            <label>Supervisors</label>
+                                            <table class="table table-striped table-bordered">
+                                                <thead>
+                                                <tr>
+                                                    <th>Type/Where</th>
+                                                    <th>P.O.Officer</th>
+                                                    <th>P.O.Officer #</th>
+                                                    <th>Cell Number</th>
+                                                    <th>Email</th>
+                                                </tr>
+                                                </thead>
+                                                <tr ng-repeat="supervsr in supervisors">
+                                                    <td>
+                                                        {{supervsr.typeWhere}}
+                                                    </td>
+                                                    <td>
+                                                        {{supervsr.officerName}}
+                                                    </td>
+                                                    <td>
+                                                        {{supervsr.officerNumber}}
+                                                    </td>
+                                                    <td>
+                                                        {{supervsr.cellNumber}}
+                                                    </td>
+                                                    <td>
+                                                        {{supervsr.email}}
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row m-t-lg">
+                                <div class="col-lg-6 col-xs-12">
+                                    <div class="col-md-7 col-xs-6"> <label>Identified learning or cognitive disability </label><span class="pull-right">:</span></div><div class="col-md-5 col-xs-6"> {{(participantview.haveLCDisability === true)?'Yes':(participantview.haveLCDisability === false)?'No':''}}</div>
+                                </div>
+                                <div class="col-lg-6 col-xs-12" ng-if="participantview.haveLCDisability">
+                                    <div class="col-md-6 col-xs-6"> <label>Learning or Cognitive disability </label><span class="pull-right">:</span></div><div class="col-md-5 col-xs-6"> {{participantview.lcDisability }}</div>
+                                </div>
+                            </div>
+                            <div class="row m-t-lg">
+                                <div class="col-lg-6 col-xs-12">
+                                    <div class="col-md-7 col-xs-6"> <label>Reason for Placement with your Organization </label><span class="pull-right">:</span></div><div class="col-md-5 col-xs-6"> {{participantview.placementReason}}</div>
+                                </div>
+                                <div class="col-lg-6 col-xs-12">
+                                    <div class="col-md-6 col-xs-6"> <label>Referral Source </label><span class="pull-right">:</span></div><div class="col-md-6 col-xs-6"> {{participantview.referralSource ? participantview.referralSource+' ('+participantview.referralSourceRegion+')': ''}}</div>
+                                </div>
+                            </div>
+                            <div class="row m-t-lg">
+                                <div class="col-lg-6 col-xs-12">
+                                    <div class="col-md-7 col-xs-6"><label>Region </label><span class="pull-right">:</span></div>
+                                    <div class="col-md-5 col-xs-6"> {{participantview.region}}</div>
+                                </div>
+                                <div class="col-lg-6 col-xs-12">
+                                    <div class="col-md-6 col-xs-6"><label>Service Regions </label><span class="pull-right">:</span>
+                                    </div>
+                                    <div class="col-md-6 col-xs-6">
+                                        <table>
+                                            <tbody>
+                                            <tr ng-repeat="sregion in participantview.serviceRegions">
+                                                <td>
+                                                    {{sregion.regionDesc}}
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <br>
+                            <div class="row m-t-lg">
+                                <div class="col-lg-6 col-xs-12">
+                                    <div class="col-md-7 col-xs-6"><label>Skill Set </label><span class="pull-right">:</span>
+                                    </div>
+                                    <div class="col-md-5 col-xs-6">
+                                        <table>
+                                            <tbody>
+                                            <tr ng-repeat="assign in participantview.skillsset">
+                                                <td>
+                                                    {{assign.ssetDesc}}
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-xs-12">
+                                    <div class="col-md-6 col-xs-6"> <label>Case Manager Assigned</label><span class="pull-right">:</span></div><div class="col-md-6 col-xs-6"> {{participantview.managerAssigned ? 'Yes' : 'No'}} </div>
+                                </div>
+                            </div>
+                            <div class="row m-t-lg">
+                                <div class="col-lg-6">
+                                    <div class="col-md-12">
+                                        <label>Assigned To</label>
+
+                                        <table class="table table-striped table-bordered">
+                                            <thead>
+                                            <tr>
+                                                <th>User Name</th>
+                                                <th>Role Name</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr ng-repeat="assign in participantview.assignedTo">
+                                                <td>
+                                                    {{assign.firstName+' '+assign.lastName}}
+                                                </td>
+                                                <td>
+                                                    {{assign.role}}
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-xs-12">
+                                    <div class="col-md-6 col-xs-6"> <label>Status</label><span class="pull-right">:</span></div><div class="col-md-6 col-xs-6"> {{participantview.isActive ? 'Active' : 'Inactive'}} </div>
+                                </div>
+                            </div>
+                            <div class="row m-t-lg">
+                                <div class="col-lg-6 col-xs-12">
+                                    <div class="col-md-7 col-xs-6"><label>Admit Date </label><span class="pull-right">:</span></div><div class="col-md-5 col-xs-6"> {{participantview.admitDate}} </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="col-md-6 col-xs-6"><label>Discharge Date </label><span class="pull-right">:</span></div><div class="col-md-6 col-xs-6"> {{participantview.dischargeDate}}</div>
+                                </div>
+                            </div>
+                            <div class="row m-t-lg">
+                                <div class="col-lg-12 col-xs-12">
+                                    <div class="col-md-4 col-xs-6 notes "><label>Reason for Discharge</label>
+                                        <span class="pull-right">:</span></div>
+                                    <div class="col-md-8 col-xs-6">{{participantview.reasonforDischarge}}</div>
+                                </div>
+                            </div>
+                            <div class="row m-t-lg">
+                                <div class="col-lg-12 col-xs-12">
+                                    <div class="col-md-4 col-xs-6 notes "><label>Notes</label>
+                                        <span class="pull-right">:</span></div>
+                                    <div class="col-md-8 col-xs-6">{{participantview.notes}}</div>
+                                </div>
+                            </div>
+                            <div class="row m-t-lg" ng-init="getTransferRegions()">
+                                <div class="col-lg-12">
+                                    <div class="col-md-12">
+                                        <label>Region Transfer</label>
+                                        <table class="table table-striped table-bordered">
+                                            <thead>
+                                            <tr>
+                                                <th>From Region</th>
+                                                <th>To Region</th>
+                                                <th>Transfer Date</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr ng-repeat="tr in partTranferRegions">
+                                                <td>{{ tr.fromRegion.toString() }}</td>
+                                                <td>{{ tr.toRegion.toString()}}</td>
+                                                <td>{{ tr.transferDate | dateFormat }}</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row m-t-lg" ng-init="getDemogDocs()">
+                                <div class="col-lg-12">
+                                    <div class="col-md-12">
+                                        <label>Attachments</label>
+                                        <table class="table table-striped table-bordered">
+                                                <thead>
+                                                    <tr>
+                                                        <th>File Name</th>
+                                                        <th>Uploaded On</th>
+                                                        <th>Uploaded By</th>
+                                                        <th>Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr ng-repeat="doc in demogDocs">
+                                                        <td>
+                                                            <span tooltip-placement="top" tooltip="{{doc.fileName}}">{{doc.fileName}}</span>
+                                                        </td>
+                                                        <td>
+                                                            {{doc.created | date : "MM-dd-yyyy"}}
+                                                        </td>
+                                                        <td>
+                                                            <span tooltip-placement="top" tooltip="{{doc.createdBy.displayName}}">{{doc.createdBy.displayName}}</span>
+                                                        </td>
+                                                        <td>
+                                                            <button type="button" ng-if="doc.fileType === 'application/pdf'"
+                                                                    class="btn btn-default btn-circle" tooltip-placement="top"
+                                                                    tooltip="View Document"
+                                                                    onclick="angular.element(this).scope().viewDoc(this.value)"
+                                                                    value="{{doc._id}}"><i class="glyphicon glyphicon-eye-open"></i>
+                                                            </button>
+                                                            <button type="button" class="btn btn-primary btn-circle"
+                                                                    tooltip-placement="top" tooltip="Download Document"
+                                                                    onclick="angular.element(this).scope().downloadDemogDoc(this.value)"
+                                                                    value="{{doc._id}}"><i
+                                                                    class="glyphicon glyphicon-download-alt"></i>
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <br />
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="pull-right">
+                                        <a ng-click="nextPage(['residential_info.write','residential_info.read','education.write','education.read','employment.write','employment.read','medical_mental_health.write','medical_mental_health.read','criminal_justice.write','criminal_justice.read','prerelease_contact.write','prerelease_contact.read'])" class="btn btn-outline btn-primary">Next</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

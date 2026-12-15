@@ -1,0 +1,290 @@
+<div class="row wrapper border-bottom white-bg page-heading" ng-init="resetAssignmentForm()">
+    <div class="col-lg-6 col-sm-4">
+        <h2>Munission SSP Assignments</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="programming.view_assignments">Munission SSP Assignments</a>
+            </li>
+            <li class="active">
+                <strong>Assign Client to Program</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn" ng-init="getRegionsForAssignments()">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Assign client to program</h5>
+                </div>
+                <div class="ibox-content wizard">
+                    <div class="wizard">
+                        <div class="content">
+                            <form name="addAssignmentForm" ng-submit="assignPrograms(addAssignmentForm)" class="p-lg" confirm-on-exit novalidate>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Service Region *</label>
+                                            <select name="region" ng-model="assignment.region" class="form-control" ng-change="getInitiativesForAssignments(assignment.region)"
+                                                    ng-options="region._id as region.regionDesc for region in assignment_regions"
+                                                    ng-required="true">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                            </select>
+                                            <p class="help-block" ng-if="addAssignmentForm.region.$error.required">Service Region
+                                                is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Select Initiative *</label>
+                                                <ui-select name="initiativeID" ng-model="assignment.initiative"
+                                                           sortable="true" ng-change="assignment.supplier = ''; getSupplierByInitiative(assignment.initiative, assignment.region)">
+                                                    <ui-select-match placeholder="">{{$select.selected.initiativename}}
+                                                    </ui-select-match>
+                                                    <ui-select-choices
+                                                            repeat="initiative.initiativeid as initiative in assignment_initiatives | propsFilter: {initiativename: $select.search, program: $select.search}">
+                                                        <div ng-bind-html="initiative.initiativename | highlight: $select.search">
+                                                        </div>
+                                                        <small>
+                                                            Service: <span ng-bind-html="''+initiative.programname | highlight: $select.search"></span>
+                                                        </small>
+                                                    </ui-select-choices>
+                                                </ui-select>
+                                                <p class="help-block" ng-if="addAssignmentForm.initiativeID.$error.required">Initiative is required</p>
+                                            </div>
+                                        </div>
+                                    <!--<div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label for="initiativeID">Select Initiative *</label>
+                                            <select id="initiativeID" select2="" name="initiativeID"  ng-model="assignment.initiative" ng-change="assignment.supplier = ''; getSupplierByInitiative(assignment.initiative, assignment.region)" class="form-control" ng-required="true">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                                <option ng-repeat="initiative in assignment_initiatives"  value="{{initiative.initiativeid}}">{{initiative.initiativename}}</option>
+                                            </select>
+                                            <p class="help-block" ng-if="addAssignmentForm.initiativeID.$error.required">Initiative is required</p>
+                                        </div>
+                                    </div>-->
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Service</label>
+                                            <input  type="text" id="program" name="program" class="form-control" ng-model="assignment.program" ng-required="true" ng-disabled="true">
+                                            <p class="help-block" ng-if="addAssignmentForm.program.$error.required">Service is required</p>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Select Partner *</label>
+                                            <select select2="" name="supplier" class="form-control" ng-model="assignment.supplier" ng-change="getTrackByInitSupplier(assignment.initiative ,assignment.supplier ,assignment.region);getProgramCostDetails()" ng-options="supplier.supplierid as supplier.name for supplier in assignment_suppliers" ng-required="true">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                            </select>
+                                            <p class="help-block" ng-if="addAssignmentForm.supplier.$error.required">Partner is required</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Select Track *</label>
+                                            <select select2="" name="track" class="form-control" ng-model="assignment.track" ng-change="getParticipantsByInitSupplier(assignment.initiative ,assignment.supplier,assignment.track);getProgramCostDetails()" ng-options="track.track as track.track for track in tracks" ng-required="true">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                            </select>
+                                            <p class="help-block" ng-if="addAssignmentForm.track.$error.required">Track is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                    <div class="col-lg-12 alert-message alert-message-notice" ng-show="showProgramCostDetail">
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <div class="form-group">
+                                                    Total Capacity : {{program_detail.totalCapacity}}
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="form-group">
+                                                    Program Cost : {{program_detail.costPerParticipant | currency : '$' : 2}} / client
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <div class="form-group">
+                                                    Available Capacity : {{program_detail.availableCapacity}}
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="form-group">
+                                                    Total Cost : {{program_detail.costForSelected | currency : '$' : 2}}  ({{assignment.participant.length}} clients)
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <div class="form-group">
+                                                    Program Start Date : {{program_detail.startDate | dateFormat}}
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="form-group">
+                                                    Program End Date : {{program_detail.endDate | dateFormat}}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row" ng-if="program_detail.isContinuous">
+                                            <div class="col-lg-12">
+                                                <div class="form-group">
+                                                    <span class="text-success">This Initiative is "CONTINUOUS PROGRAM"</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row" ng-show="!program_detail.isAllowed">
+                                            <div class="col-lg-12">
+                                                <div class="form-group">
+                                                    <p class="text-danger">No of clients exceeds available capacity of this supplier.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Select Clients *</label>
+                                            <ui-select name="participantID"  multiple ng-model="assignment.participant" theme="bootstrap" ng-disabled="disabled" sortable="true" close-on-select="false"  on-select="onSelect($select)" on-remove="getProgramCostDetails()" ui-select-required>
+                                                <ui-select-match placeholder="">{{$item.firstname}} {{$item.lastname}} </ui-select-match>
+                                                <ui-select-choices repeat="participant in participantsByInitSupplier | propsFilter: {firstname: $select.search, lastname: $select.search, birthdate: $select.search}">
+                                                    <div ng-bind-html="participant.firstname+' '+participant.lastname | highlight: $select.search"></div>
+                                                    <small>
+                                                        Date Of Birth: <span ng-bind-html="''+participant.birthdate | dateFormat | highlight: $select.search"></span>
+                                                    </small>
+                                                </ui-select-choices>
+                                            </ui-select>
+                                            <!--<p class="help-block" ng-if="participantValidateErr && addAssignmentForm.$submitted">Participant is required</p>-->
+                                            <p class="help-block" ng-if="addAssignmentForm.participantID.$invalid">Clients is required</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Enrollment Date <span ng-if="assignmentStatusText !='Wait List'">*</span></label>
+                                            <div class="input-group date">
+                                                <input id="enrolldate" name="enrolldate" class="form-control" reentrydatepicker ng-model="assignment.enrolldate" mask="99-99-9999"  ng-change="checkEnrollDate(addAssignmentForm);checkCompletionDate(addAssignmentForm);checkDisenrollDate(addAssignmentForm)" placeholder="mm-dd-yyyy" ng-required="assignmentStatusText !='Wait List'" ng-pattern="regexpDate">
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                            <p class="help-block" ng-if="addAssignmentForm.enrolldate.$error.required">Enroll date is required</p>
+                                            <p class="help-block" ng-if="addAssignmentForm.enrolldate.$error.pattern">Please enter valid date</p>
+                                            <p class="help-block" ng-if="addAssignmentForm.enrolldate.$error.enrollDateStartEnd">Enrollment date should be between program start date and end date</p>
+                                            <p class="help-block" ng-if="addAssignmentForm.enrolldate.$error.enrollDateStart">Enrollment date should be greater than program start date</p>
+                                            <p class="help-block" ng-if="addAssignmentForm.enrolldate.$error.enrollDateEnd">Enrollment date should be less than program end date</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Status *</label>
+                                            <select name="status" ng-model="assignment.status"  class="form-control" ng-change="assignmtStatusChanges(addAssignmentForm, assignment.status)" ng-options="status._id as status.assignmentstatusDesc for status in assignmentstatus" ng-required="true">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                            </select>
+                                            <p class="help-block" ng-if="addAssignmentForm.status.$error.required">Please select status</p>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Completion Date</label>
+                                            <div class="input-group date">
+                                                <input id="enddate" name="enddate" class="form-control" reentrydatepicker ng-model="assignment.enddate" mask="99-99-9999" ng-change="checkCompletionDate(addAssignmentForm)" placeholder="mm-dd-yyyy" ng-pattern="regexpDate" ng-disabled="assignmentStatusText=='Dropped' || assignmentStatusText=='Assigned'">
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                            <p class="help-block" ng-if="addAssignmentForm.enddate.$error.pattern">Please enter valid date</p>
+                                            <p class="help-block" ng-if="addAssignmentForm.enddate.$error.completeDateEnrollEnd"> Completion date should be between enrollment date and program end date</p>
+                                            <p class="help-block" ng-if="addAssignmentForm.enddate.$error.completeDateEnd"> Completion date should be less than program end date</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Disenroll Date</label>
+                                            <div class="input-group date">
+                                                <input id="disenrolldate" name="disenrolldate" class="form-control" reentrydatepicker ng-model="assignment.disenrolldate" mask="99-99-9999" ng-change="checkDisenrollDate(addAssignmentForm)" placeholder="mm-dd-yyyy" ng-pattern="regexpDate" ng-disabled="assignmentStatusText=='Completed' || assignmentStatusText=='Assigned'">
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                            <p class="help-block" ng-if="addAssignmentForm.disenrolldate.$error.pattern">Please enter valid date</p>
+                                            <p class="help-block" ng-if="addAssignmentForm.disenrolldate.$error.disenrollDateEnrollEnd"> Disenroll date should be between enrollment date and program end date</p>
+                                            <p class="help-block" ng-if="addAssignmentForm.disenrolldate.$error.disenrollDateEnd"> Disenroll date should be less than program end date</p>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Review Frequency</label>
+                                            <select id="frequency" name="frequency" ng-model="assignment.frequency"
+                                                    class="form-control"
+                                                    ng-options="frequency._id as frequency.assessmentfrequencyDesc for frequency in assessmentfrequency">
+                                                <option value="" ng-selected="true">-- Select --</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6" ng-if="checkFrequency(assignment.frequency)">
+                                        <div class="form-group">
+                                            <label>Custom Date</label>
+                                            <div class="input-group date">
+                                                <input id="customdate" name="customdate" class="form-control"
+                                                       reentrydatepicker ng-model="assignment.customdate"
+                                                       mask="99-99-9999" placeholder="mm-dd-yyyy"
+                                                       ng-pattern="regexpDate">
+                                                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Attendance/Completion Requirement</label>
+                                            <input type="text" class="form-control" name="acrequirement" ng-model="assignment.attendanceOrCompletionReq"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Disenroll Reason (Max. 200)</label>
+                                            <textarea id="disReason" name="disenrollReason" comments="reason" rows="7" ng-model="assignment.disenrollreason" class="form-control" ng-maxlength="200" ng-disabled="assignmentStatusText!='Dropped'"></textarea>
+                                            <p class="help-block" ng-if="addAssignmentForm.disenrollReason.$error.maxlength">Disenroll reason should be less than 200 characters</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group" show-errors>
+                                            <label>Description (Max. 200)</label>
+                                            <textarea id="descript" name="description" comments="desc" rows="7" ng-model="assignment.description" class="form-control" ng-maxlength="200"></textarea>
+                                            <p class="help-block" ng-if="addAssignmentForm.description.$error.maxlength">Description should be less than 200 characters</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary" access="assignments.write" ng-disabled="!program_detail.isAllowed">Add</button>
+                                <a ui-sref="programming.view_assignments" class="btn btn-warning">Cancel</a>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+

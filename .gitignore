@@ -1,0 +1,8 @@
+log
+node_modules
+reports
+uploads
+.idea
+.env
+.env.*
+!.env.example

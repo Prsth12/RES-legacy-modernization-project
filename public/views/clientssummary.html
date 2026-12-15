@@ -1,0 +1,120 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6">
+        <h2>Munission SSP Clients Summary</h2>
+    </div>
+    <div class="col-lg-6">
+        <ol class="breadcrumb">
+            <li>
+                <a>Home</a>
+            </li>
+            <li>
+                <a>Clients</a>
+            </li>
+            <li class="active">
+                <strong>Clients Summary</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <b>Clients Info</b>
+                </div>
+                <div class="ibox-content h-scroll">
+                    <div>
+                        <highchart style="width: 400px;height: 200px" id="clientsPieChartConfig" config="clientsPieChartConfig"></highchart>
+                        <hr />
+                        <highchart style="width: 400px;height: 200px" id="clientsDrillPieChartConfig" config="clientsDrillPieChartConfig"></highchart>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <b>Clients Summary</b>
+                </div>
+                <div class="ibox-content h-scroll">
+                    <div style="height: 443px; overflow-y: scroll;">
+                        <ul style="width: 50%;float: left;" ng-repeat="info in clientsSummary">
+                            <li>
+                                Plan: <b style="font-size: 15px"><u>{{info["Plan"]}}</u></b><br>
+                                Count: {{info["Count"]}}<br>
+                                <ul ng-repeat="info1 in info['infoEx']">
+                                    <li>
+                                        Status: {{info1["Category"]}}<br>
+                                        Count: {{info1["Count"]}}<br>
+                                        <ul ng-if='info["Plan"] != "freetrial"' ng-repeat="info2 in info1['info']">
+                                            <li>
+                                                Recurring : {{info2["paymentMethod"] == 'Manual'? 'No': 'Yes'}}<br>
+                                                Count: {{info2["count"]}}<br>
+                                                <ol>
+                                                    <li ng-repeat="info3 in info2['planinfo']">
+                                                        Plan: {{info3["Plan Price"] | currency}}<br>
+                                                        Count: {{info3["Count"]}}<br>
+                                                    </li>
+                                                </ol>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <hr />
+                                </ul>
+                            </li>
+                        </ul>
+                        <span style="display: inline-block; padding-left: 30px; padding-right: 30px">
+                        <h5>Manual Payment Clients:</h5>
+                        <ul>
+                            <li ng-repeat="mpClient in manualPaymentClients">
+                                {{mpClient}}
+                            </li>
+                        </ul>
+                    </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <b>Client By Plan & Status</b>
+                    <label style="float: right">Choose Year :
+                        <select name="year" ng-model="historyByYear" ng-change="getClientHistoryByYear(historyByYear)"
+                                ng-options="year as year for year in years">
+                        </select>
+                    </label>
+                </div>
+                <div class="ibox-content h-scroll">
+                    <highchart style="width: 800px;height: 400px" id="clientHistory" config="clientHistory"></highchart>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <b>Braintree Invoice Summary</b>
+                    <label style="float: right">Choose Year :
+                        <select name="biyear" ng-model="paymentHistoryYear" ng-change="getPaymentHistoryByYear(paymentHistoryYear)"
+                                ng-options="year as year for year in years">
+                        </select>
+                    </label>
+                </div>
+                <div class="ibox-content">
+                    <div class="h-scroll">
+                        <highchart style="width: 800px;height: 400px" id="paymentHistory" config="paymentHistory"></highchart>
+                    </div>
+                    <p>
+                        <b>Note:</b>
+                        This report shows only braintree recurring payment details
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,488 @@
+<html>
+    <body>
+        <div class="container">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <h4 class="text-center">Case Plan</h4>
+            </div>
+            <br>
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label>Participant Name </label> <span class="pull-right">:</span>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <%= participantName %>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label>Participant ID </label> <span class="pull-right">:</span>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <%= participantIDNumber %>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label>DOB </label> <span class="pull-right">:</span>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <% if (birthdate) { %>
+                                <%= moment(birthdate).format('MM-DD-YYYY') %>
+                            <% } %>
+
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                                <label>Admit Date </label> <span class="pull-right">:</span>
+                                            </div>
+                                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                                <% if (admitDate) { %>
+                                                    <%= moment(admitDate).format('MM-DD-YYYY') %>
+                                                <% } %>
+                                            </div>
+                                        </div>
+                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                                <label>Discharge Date </label> <span class="pull-right">:</span>
+                                            </div>
+                                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                                <% if (dischargeDate) { %>
+                                                    <%= moment(dischargeDate).format('MM-DD-YYYY') %>
+                                                <% } %>
+                                            </div>
+                                        </div>
+                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label>Assigned</label> <span class="pull-right">:</span>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                              <% if(assignedTo) { %>
+                            <%= assignedTo.firstName %><%= assignedTo.lastName %>
+                            <% } %>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label>Creation Date </label> <span class="pull-right">:</span>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <% if (creationDate) { %>
+                                <%= moment(creationDate).format('MM-DD-YYYY') %>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr/>
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <u><h5 class="text-center">Immediate Direct Services Requirements</h5></u>
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <ul class="list-inline">
+                        <% for(var i=0; i<directServices.length;i++) { %>
+                        <li><%= i+1 %>. <%= directServices[i] %></li>
+                        <% } %>
+                    </ul>
+                </div>
+            </div>
+            <hr/>
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <u><h5 class="text-center">Action Plans</h5></u>
+                <% for(var i=0; i<actionPlans.length;i++) { %>
+                <div class="col-md-12">
+                    <%= i+1 %>.
+                </div>
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                    <label>Need </label> <span class="pull-right">:</span>
+                                </div>
+                                <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                                     <%= actionPlans[i].need %>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                    <label>Action </label> <span class="pull-right">:</span>
+                                </div>
+                                <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                                     <%= actionPlans[i].action %>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                    <label>Comments </label> <span class="pull-right">:</span>
+                                </div>
+                                <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                                    <%= actionPlans[i].comments %>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                    <label>Followup date </label> <span class="pull-right">:</span>
+                                </div>
+                                <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                                    <% if (actionPlans[i].fuDate) { %>
+                                        <%= moment(actionPlans[i].fuDate).format('MM-DD-YYYY') %>
+                                    <% } %>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                    <label>Followup Notes </label> <span class="pull-right">:</span>
+                                </div>
+                                <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                                     <%= actionPlans[i].fuNotes %>
+                                </div>
+                            </div>
+                        </div>
+                <br/>
+                <br/>
+                <% } %>
+            </div>
+            <br><div style="page-break-after:always;"></div>
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <u><h5 class="text-center">Short/Long Term Need Interventions</h5></u>
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <ul class="list-inline">
+                        <% for(var i=0; i<sltNeeds.length;i++) { %>
+                        <li><%= i+1 %>. <%= sltNeeds[i] %></li>
+                        <% } %>
+                    </ul>
+                </div>
+            </div>
+            <hr/>
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <u><h5 class="text-center">S/L Term Plans</h5></u>
+                <% for(var i=0; i<sltPlans.length;i++) { %>
+                <div class="col-md-12">
+                    <%= i+1 %>.
+                </div>
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                    <label>Problem Area/Barrier </label> <span class="pull-right">:</span>
+                                </div>
+                                <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                                     <%= sltPlans[i].problem %>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                    <label>Goal </label> <span class="pull-right">:</span>
+                                </div>
+                                <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                                     <%= sltPlans[i].goal %>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                    <label>S/T Action Plan </label> <span class="pull-right">:</span>
+                                </div>
+                                <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                                     <%= sltPlans[i].stPlan %>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                    <label>Time Line </label> <span class="pull-right">:</span>
+                                </div>
+                                <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                                     <%= sltPlans[i].stTimeline %>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                    <label>Result </label> <span class="pull-right">:</span>
+                                </div>
+                                <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                                     <%= sltPlans[i].stResult %>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                    <label>Follow Up Date  </label> <span class="pull-right">:</span>
+                                </div>
+                                <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                                    <% if (sltPlans[i].stfuDate) { %>
+                                         <%= moment(sltPlans[i].stfuDate).format('MM-DD-YYYY') %>
+                                    <% } %>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                    <label>Follow Up Comments </label> <span class="pull-right">:</span>
+                                </div>
+                                <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                                     <%= sltPlans[i].stfuComments %>
+                                </div>
+                            </div>
+                        </div>
+                       <br/>
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                    <label>L/T Action Plan </label> <span class="pull-right">:</span>
+                                </div>
+                                <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                                      <%= sltPlans[i].ltPlan %>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                    <label>Time Line </label> <span class="pull-right">:</span>
+                                </div>
+                                <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                                      <%= sltPlans[i].ltTimeline %>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                    <label>Result </label> <span class="pull-right">:</span>
+                                </div>
+                                <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                                      <%= sltPlans[i].ltResult %>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                    <label>Follow Up Date </label> <span class="pull-right">:</span>
+                                </div>
+                                <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                                    <% if (sltPlans[i].ltfuDate) { %>
+                                        <%= moment(sltPlans[i].ltfuDate).format('MM-DD-YYYY') %>
+                                    <% } %>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                    <label>Follow Up Comments </label> <span class="pull-right">:</span>
+                                </div>
+                                <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                                      <%= sltPlans[i].ltfuComments %>
+                                </div>
+                            </div>
+                        </div>
+               <hr/>
+                <% } %>
+            </div>
+            <br><div style="page-break-after:always;"></div>
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <u><h5 class="text-center">Strength Analysis Statement</h5></u>
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                            <label>Comments </label> <span class="pull-right">:</span>
+                        </div>
+                        <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                              <%= sasComments %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr/>
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <u><h5 class="text-center">Client Identified Concerns</h5></u>
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                            <label>Concerns </label> <span class="pull-right">:</span>
+                        </div>
+                        <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                              <%= cicConcerns %>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                            <label>Response </label> <span class="pull-right">:</span>
+                        </div>
+                        <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                              <%= cicResponse %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr/>
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <u><h5 class="text-center">Budget Requirements</h5></u>
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                            <label>Req. support </label> <span class="pull-right">:</span>
+                        </div>
+                        <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                             <% if(isFinSupportReq === true){ %>
+                                Yes
+                            <% } else if(isFinSupportReq === false) { %>
+                                No
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr/>
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <u><h5 class="text-center">Financial Support Needs</h5></u>
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <% for(var i=0; i<financialNeeds.length;i++) { %>
+                            <div class="col-md-12">
+                                <%= i+1 %>.
+                            </div>
+                                <div class="row">
+                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                            <label>Amount Needed </label> <span class="pull-right">:</span>
+                                        </div>
+                                        <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                                              <%= financialNeeds[i].amountNeed %>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                            <label>Reason </label> <span class="pull-right">:</span>
+                                        </div>
+                                        <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                                              <%= financialNeeds[i].reason %>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                            <label>Source </label> <span class="pull-right">:</span>
+                                        </div>
+                                        <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                                              <%= financialNeeds[i].source %>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                            <label>Date </label> <span class="pull-right">:</span>
+                                        </div>
+                                        <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                                            <% if (financialNeeds[i].date) { %>
+                                                <%= moment(financialNeeds[i].date).format('MM-DD-YYYY') %>
+                                            <% } %>
+
+                                        </div>
+                                    </div>
+                                </div>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+            <br><div style="page-break-after:always;"></div>
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <u><h5 class="text-center">Release Plan and Outcome Statement</h5></u>
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                            <label>Comments </label> <span class="pull-right">:</span>
+                        </div>
+                        <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                             <%= rpoComments %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <u><h5 class="text-center">Follow-Up Log</h5></u>
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <% for(var i=0; i<followupLogs.length;i++) { %>
+                        <div class="col-md-12">
+                            <%= i+1 %>.
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                    <label>Date </label> <span class="pull-right">:</span>
+                                </div>
+                                <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                                    <% if (followupLogs[i].date) { %>
+                                        <%= moment(followupLogs[i].date).format('MM-DD-YYYY') %>
+                                    <% } %>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                    <label>User </label> <span class="pull-right">:</span>
+                                </div>
+                                <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                                    <% if(followupLogs[i].user) { %>
+                                    <%= followupLogs[i].user.firstName %> <%= followupLogs[i].user.lastName %>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                    <label>Reason </label> <span class="pull-right">:</span>
+                                </div>
+                                <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                                      <%= followupLogs[i].reason %>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                    <label>Action </label> <span class="pull-right">:</span>
+                                </div>
+                                <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+                                      <%= followupLogs[i].action %>
+                                </div>
+                            </div>
+                        </div>
+
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

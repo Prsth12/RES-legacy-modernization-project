@@ -1,0 +1,172 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <h2>Administration</h2>
+    </div>
+    <div class="col-lg-6 col-sm-6 col-xs-12">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="administration.view_user">User Management</a>
+            </li>
+            <li class="active">
+                <strong>Edit User</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>Edit User</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="panel-body" style="padding-bottom:0px">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h5 class="panel-title">
+                                    User Details
+                                </h5>
+                            </div>
+                            <div class="panel-body">
+                                <form role="form" name="updateAdminuserForm" ng-submit="updateUser(updateAdminuserForm)" confirm-on-exit class="p-lg" novalidate>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>First Name *</label>
+                                                <input id="firstname" name="firstname" ng-model="useredit.firstName" type="text" class="form-control" ng-required="true" ng-pattern="regexpName" ng-maxlength="60">
+                                                <p class="help-block" ng-if="updateAdminuserForm.firstname.$error.required">First name is required</p>
+                                                <p class="help-block" ng-if="updateAdminuserForm.firstname.$error.pattern">First name should contain alphabets only</p>
+                                                <p class="help-block" ng-if="updateAdminuserForm.firstname.$error.maxlength">First name should be less than 60 charecters</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Last Name *</label>
+                                                <input id="lastname" name="lastname" ng-model="useredit.lastName" type="text" class="form-control" ng-required="true" ng-pattern="regexpName" ng-maxlength="60">
+                                                <p class="help-block" ng-if="updateAdminuserForm.lastname.$error.required">Last name is required</p>
+                                                <p class="help-block" ng-if="updateAdminuserForm.lastname.$error.pattern">Last name should contain alphabets only</p>
+                                                <p class="help-block" ng-if="updateAdminuserForm.lastname.$error.maxlength">Last name should be less than 60 characters</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Email Address *</label>
+                                                <input name="email" ng-model="useredit.email" type="text" class="form-control" ng-required="true" ng-disabled="true">
+                                                <p class="help-block" ng-if="updateAdminuserForm.email.$error.required">Email address is required</p>
+                                                <p class="help-block" ng-if="updateAdminuserForm.email.$error.email">Valid email address is required</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group"  show-errors>
+                                                <label>Phone Number *</label>
+                                                <div class="row">
+                                                    <div class="col-lg-12">
+                                                        <input id="phone" name="phone" ng-model="useredit.phone"
+                                                               type="text" class="form-control"
+                                                               placeholder="xxx-xxx-xxxx" ng-required="true"
+                                                               mask="999-999-9999" restrict="reject"
+                                                               ng-pattern="/^[0-9]{3}[/-][0-9]{3}[/-][0-9]{4}$/" ng-change=resetPhoneValidity(updateAdminuserForm)>
+                                                        <p class="help-block" ng-if="updateAdminuserForm.phone.$error.required">Phone is required</p>
+                                                        <p class="help-block" ng-if="updateAdminuserForm.phone.$error.pattern">Phone should be 10 digits</p>
+                                                        <p class="help-block" ng-if="updateAdminuserForm.phone.$error.hasValidPhone">Please enter a valid phone number</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Roles *</label>
+                                                <ui-select multiple name="roles" ng-model="useredit.client.rolesObj" theme="bootstrap" ng-disabled="disabled" sortable="true" close-on-select="false" ui-select-required>
+                                                    <ui-select-match placeholder="">{{$item.roleName}} </ui-select-match>
+                                                    <ui-select-choices repeat="role._id as role in roles | propsFilter: { roleName: $select.search} ">
+                                                        <div ng-bind-html="role.roleName | highlight: $select.search"></div>
+                                                    </ui-select-choices>
+                                                </ui-select>
+                                                <p class="help-block" ng-if="updateAdminuserForm.roles.$invalid">Role is required</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" show-errors>
+                                                <label>Region(s) *</label>
+                                                <ui-select multiple name="regions" ng-model="useredit.regions" ng-change="selectAllURFRegions('edit')" theme="bootstrap" ng-disabled="disabled" sortable="true" close-on-select="false" ui-select-required>
+                                                    <ui-select-match placeholder="">{{$item.regionDesc}} </ui-select-match>
+                                                    <ui-select-choices repeat="uRfRegion._id as uRfRegion in uRfRegions | propsFilter: { regionDesc: $select.search} ">
+                                                        <div ng-bind-html="uRfRegion.regionDesc | highlight: $select.search"></div>
+                                                    </ui-select-choices>
+                                                </ui-select>
+                                                <p class="help-block" ng-if="updateAdminuserForm.regions.$invalid">Region(s) is required</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-info" access="user_mgnt.write">Update</button>
+                                    <a ui-sref="administration.view_user" class="btn btn-warning">Cancel</a>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div ng-show="(isAdmin==true)?true:false" style="padding-top:0px">
+                    <div class="panel-body">
+                        <div class="row wrapper-content" ng-init="isCollapsedResetPwd = !isCollapsedResetPwd">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">
+                                    <a data-toggle="collapse" data-parent="#accordion4" ng-click="isCollapsedResetPwd = !isCollapsedResetPwd"> Generate Password Link <i class="pull-left glyphicon" ng-class="{'glyphicon-chevron-down': isCollapsedResetPwd,'glyphicon-chevron-down':!isCollapsedResetPwd,'glyphicon-chevron-right':isCollapsedResetPwd}"></i></a>
+                                </h4>
+                            </div>
+                            <div id="collapse5" collapse="isCollapsedResetPwd" class="panel-collapse collapse">
+                                <div class="panel-body">
+                                    <form role="form" name="ResetForm" confirm-on-exit class="p-lg"
+                                          style="padding-top:2px" ; novalidate>
+                                        <div class="row">
+                                            <div class="password-note alert-message-password">
+                                                <p>Ensure Email address given above is valid before you generate
+                                                    password
+                                                    link.</p>                                    
+                                            </div>
+                                            <div class="col-lg-12" style="padding-bottom: 10px;">
+                                                <label>Reset password Link</label>
+                                            </div>
+                                        </div>
+                                        <div class=row>
+                                            <div class="col-lg-1">
+                                                <button type="submit" class="btn btn-info" access="user_mgnt.write"
+                                                        tooltip="Generate password reset link" ng-disabled="generateLink"
+                                                        onclick="angular.element(this).scope().generateResetLink()">
+                                                    Generate
+                                                </button>
+                                            </div>
+                                            <div class="col-lg-11 passwordlink">
+                                                <input id="resetLink" tooltip-placement="top" name="resetPasswordLink" type="text" class="form-control"
+                                                 ng-model="useredit.resetPasswordLink" ng-disabled="true">
+                                                <button type="submit" class="btn" access="user_mgnt.write" tooltip-placement="top"
+                                                        tooltip="Copy Link" onclick="angular.element(this).scope().copyLink()"><i
+                                                        class="fa fa-copy" aria-hidden="true" ></i></button>
+                                            </div>
+                                        </div>
+                                        <div class=row ng-show="viewAlert">
+                                            <div class="col-lg-12 exclamatiory">
+                                                <p><i class="fa fa-exclamation-triangle" aria-hidden="true"></i>This
+                                                    link will expire in the next 4 hours.Password reset to be done before that
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

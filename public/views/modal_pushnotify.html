@@ -1,0 +1,24 @@
+<div class="signup-modal">
+    <div class="modal-header">
+        <button type="button" ng-click="closeModal()" class="close"><i class="fa fa-times"></i></button>
+        <h2 class="text-center">Update Required</h2>
+    </div>
+    <div class="wrapper-content">
+        <div class="row">
+            <div class="col-lg-12">
+                <fieldset ng-form name="signup_form">
+                    <div class="animated fadeInDown">
+                        <h3 text-align="center">Protecting your data is important to us. Please enable two step verification under
+                            user profile. You will be able to receive one time password to your mobile phone or you can receive a voice call to your landline.</h3>
+                        <br>
+                    </div>
+                    <hr>
+                </fieldset>
+                <div class="pull-right">
+                    <button type="submit" class="btn btn-primary" ng-click="userNotify(signup_form)">Update</button>
+                    <button class="btn btn-warning" ng-click="userDisablePushNotify()">Dismiss</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

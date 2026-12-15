@@ -1,0 +1,109 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-4">
+        <h2>Profile</h2>
+    </div>
+    <div class="col-lg-6">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Profile</a>
+            </li>
+            <li class="active">
+                <strong>View Profile</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+            <div class="title-action">
+                <a ng-click="editProfile()" class="btn btn-primary">Edit Profile</a>
+             </div>
+        </div>
+    <!--<div class="col-lg-2">
+
+    </div>-->
+</div>
+<div class="wrapper wrapper-content">
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <label>Hi, {{user.displayName}}</label>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <img alt="image" class="img-circle" ng-src="data:image/png;base64,{{currentUser.pic}}" height="48px" width="48px">
+                        </div>
+                        <div class="col-lg-8 form-horizontal">
+                            <div class="form-group">
+                                <label class="col-lg-4">Email: </label>
+                                <div class="col-lg-8">{{user.email}}</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-lg-4">First Name: </label>
+                                <div class="col-lg-8">{{user.firstName}}</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-lg-4">Last Name: </label>
+                                <div class="col-lg-8">{{user.lastName}}</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-lg-4">Phone: </label>
+                                <div class="col-lg-8">{{user.phone}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Organization Info</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="form-horizontal">
+                        <div class="form-group">
+                            <label class="col-lg-4">Organization Name: </label>
+                            <div class="col-lg-8">{{user.client.clientName}}</div>
+                        </div>
+                        <div ng-if="user.isAdmin">
+                            <div class="row">
+                                <div class="col-lg-8">
+                                    <div class="form-group">
+                                        <label class="col-lg-6">Address Line1: </label>
+                                        <div class="col-lg-6">{{user.address.address1}}</div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-lg-6">Address Line2: </label>
+                                        <div class="col-lg-6">{{user.address.address2}}</div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-lg-6">City: </label>
+                                        <div class="col-lg-6">{{user.address.city}}</div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-lg-6">State: </label>
+                                        <div class="col-lg-6">{{user.address.state}}</div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-lg-6">Zip: </label>
+                                        <div class="col-lg-6">{{user.address.zip}}</div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-2">
+                                    <div class="form-group">
+                                        <img alt="imag" ng-src="data:image/png;base64,{{clientlogo}}" height="80px"
+                                             width="80px">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,201 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-4">
+        <h2>Case Management</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a>Case Management</a>
+            </li>
+            <li>
+                <a ui-sref="assessments.rnr_toolkit">RNR Toolkit</a>
+            </li>
+            <li class="active">
+                <a ui-sref="assessments.view_risk"><strong>Need</strong></a>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn" ng-init="needAnalysis.participantID='';resetAssessmentsDates()">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Need</h5>
+                </div>
+                <div class="ibox-content">
+                    <form name="prcntNeedAnalysis" novalidate>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <label>Select Client *</label>
+                                <div class="form-group" show-errors>
+                                    <ui-select name="participantid" ng-model="needAnalysis.participantID" theme="bootstrap" ng-disabled="disabled" sortable="true" ng-required="true" on-select="getAssessmentDates('needAnalysis')">
+                                        <ui-select-match placeholder="">{{$select.selected.firstname}} {{$select.selected.lastname}}</ui-select-match>
+                                        <ui-select-choices repeat="item in allParticipants | propsFilter: {firstname: $select.search, lastname: $select.search, birthdate: $select.search}">
+                                            <div ng-bind-html="item.firstname+' '+item.lastname | highlight: $select.search"></div>
+                                            <small>
+                                                Date Of Birth: <span ng-bind-html="''+item.birthdate | dateFormat | highlight: $select.search"></span>
+                                            </small>
+                                        </ui-select-choices>
+                                    </ui-select>
+                                    <p class="help-block" ng-if="prcntNeedAnalysis.participantid.$error.required">Client is required</p>
+                                </div>
+                            </div>
+                        </div>
+                        <br />
+                        <div class="well">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="form-group">
+                                        <div class="alert-message alert-message-notice">
+                                            <p>
+                                                Please select the completed assessments to be included in the analysis.
+                                                <br />
+                                                <br />
+                                                <i>*In order to generate a holistic needs breakdown for this client, all assessments (minus the Client Self-Assessment) must be completed
+                                                    in order to run the analysis.*</i>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-3">
+                                    <div class="form-group">
+                                        <label>Mental Health *</label>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="form-group" show-errors>
+                                        <select name="mentalHealth" class="form-control" ng-model="needAnalysis.need.mentalHealth" ng-options="dates.date for dates in mentalHealthDates"
+                                            ng-required="true"></select>
+                                        <p class="help-block" ng-if="prcntNeedAnalysis.mentalHealth.$error.required">Mental Health is required</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-3">
+                                    <div class="form-group">
+                                        <label>Social and Familial Influences *</label>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="form-group" show-errors>
+                                        <select name="socialAndFamilialInf" class="form-control" ng-model="needAnalysis.need.socialAndFamilialInf" ng-options="dates.date for dates in socialAndFamilialInfDates"
+                                                ng-required="true"></select>
+                                        <p class="help-block" ng-if="prcntNeedAnalysis.socialAndFamilialInf.$error.required">Social and Familial Influences is required</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-3">
+                                    <div class="form-group">
+                                        <label>Substance Use *</label>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="form-group" show-errors>
+                                        <select name="substanceUse" class="form-control" ng-model="needAnalysis.need.substanceUse" ng-options="dates.date for dates in substanceUseDates"
+                                                ng-required="true"></select>
+                                        <p class="help-block" ng-if="prcntNeedAnalysis.substanceUse.$error.required">Substance Use is required</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-3">
+                                    <div class="form-group">
+                                        <label>Direct Trauma Assessment *</label>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="form-group" show-errors>
+                                        <select name="directTraumaAssmnt" class="form-control" ng-model="needAnalysis.need.directTraumaAssmnt" ng-options="dates.date for dates in directTraumaAssmntDates"
+                                                ng-required="true"></select>
+                                        <p class="help-block" ng-if="prcntNeedAnalysis.directTraumaAssmnt.$error.required">Direct Trauma Assessment is required</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-3">
+                                    <div class="form-group">
+                                        <label>Life Stabilizers *</label>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="form-group" show-errors>
+                                        <select name="lifeStabilizer" class="form-control" ng-model="needAnalysis.need.lifeStabilizer" ng-options="dates.date for dates in lifeStabilizerDates"
+                                                ng-required="true"></select>
+                                        <p class="help-block" ng-if="prcntNeedAnalysis.lifeStabilizer.$error.required">Life Stabilizers is required</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-3">
+                                    <div class="form-group">
+                                        <label>Cognitive and Behavioral Thinking *</label>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="form-group" show-errors>
+                                        <select name="cognitiveAndBeh" class="form-control" ng-model="needAnalysis.need.cognitiveAndBeh" ng-options="dates.date for dates in cognitiveAndBehDates"
+                                                ng-required="true"></select>
+                                        <p class="help-block" ng-if="prcntNeedAnalysis.cognitiveAndBeh.$error.required">Cognitive and Behavioral Thinking is required</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-3">
+                                    <div class="form-group">
+                                        <label>Client Self Assessment</label>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="form-group">
+                                        <select name="selfAssessment" class="form-control" ng-model="needAnalysis.need.selfAssessment" ng-options="dates.date for dates in selfAssessmentDates"></select>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--For VFFI Client Only-->
+                            <div access="fmhprepostAssessment"><!--access/ ng-if condition-->
+                                <div class="row">
+                                    <div class="col-lg-3">
+                                        <div class="form-group">
+                                            <label>VFFI Assessment</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="form-group">
+                                            <select id="vffiAssessment" name="vffiAssessmentType" ng-model="needAnalysis.need.vffiAssessmentType" class="form-control" ng-change="getVFFIAssessmentDates('needAnalysis',needAnalysis.need.vffiAssessmentType)">
+                                                <option value="">-- Select --</option>
+                                                <option value="fatherhoodPreAssessment">Fatherhood Pre-Assessment</option>
+                                                <option value="fatherhoodPostAssessment">Fatherhood Post-Assessment</option>
+                                                <option value="motherhoodPreAssessment">Motherhood Pre-Assessment</option>
+                                                <option value="motherhoodPostAssessment">Motherhood Post-Assessment</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="form-group">
+                                            <select name="vffiAssessmentDates" class="form-control" ng-model="needAnalysis.need.vffiAssessmentDate" ng-options="vffiDate.date for vffiDate in vffiAssessmentDates"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="pull-right">
+                                    <button type="button" class="btn btn-primary" ng-click="runNeedAnalysis(prcntNeedAnalysis)" access="rnrtools.write">Run Needs Analysis</button>
+                                    <a ui-sref="assessments.rnr_toolkit" class="btn btn-warning">Cancel</a>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

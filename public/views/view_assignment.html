@@ -1,0 +1,92 @@
+<div class="row wrapper border-bottom white-bg page-heading" xmlns="http://www.w3.org/1999/html">
+    <div class="col-lg-6 col-sm-4">
+        <h2>Munission SSP Assignments</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li>
+                <a ui-sref="programming.view_assignments">Munission SSP Assignments</a>
+            </li>
+            <li class="active">
+                <strong>View Munission SSP Assignment</strong>
+            </li>
+        </ol>
+    </div>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>View Munission SSP Assignment</h5>
+                </div>
+                <div class="ibox-content res-m-t-lg">
+                    <div class="row">
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-6 col-xs-6"><label> Service Region</label><span class="pull-right">:</span></div><div class="col-md-6 col-xs-6"> {{assignmentview.region}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-6 col-xs-6"><label>Initiative</label><span class="pull-right">:</span></div><div class="col-md-6 col-xs-6"> {{assignmentview.initiative}} </div>
+                        </div>
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-6 col-xs-6"><label>Service</label><span class="pull-right">:</span></div><div class="col-md-6 col-xs-6"> {{assignmentview.service}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-6 col-xs-6"><label>Partner</label><span class="pull-right">:</span></div><div class="col-md-6 col-xs-6"> {{assignmentview.supplier}} </div>
+                        </div>
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-6 col-xs-6"><label>Track </label><span class="pull-right">:</span></div><div class="col-md-6 col-xs-6"> {{assignmentview.track}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-6 col-xs-6"><label>Client </label><span class="pull-right">:</span></div><div class="col-md-6 col-xs-6"> {{assignmentview.name}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6 col-xs-12"> 
+                            <div class="col-md-6 col-xs-6"><label>Enrollment Dates </label><span class="pull-right">:</span></div><div class="col-md-6 col-xs-6"> {{assignmentview.assignments.enrolldate}} to {{assignmentview.assignments.enddate}} </div>
+                        </div>
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-6 col-xs-6"><label>Disenroll Date</label><span class="pull-right">:</span></div><div class="col-md-6 col-xs-6"> {{assignmentview.assignments.disenrolldate}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-6 col-xs-6"><label>Status </label><span class="pull-right">:</span></div><div class="col-md-6 col-xs-6"> {{assignmentview.assignmentStatus}} </div>
+                        </div>
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-6 col-xs-6"><label>Review Frequency</label><span class="pull-right">:</span></div><div class="col-md-6 col-xs-6"> {{assignmentview.assessmentFreq}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-6 col-xs-6"><label>Attendance/Completion Requirement</label><span class="pull-right">:</span></div><div class="col-md-6 col-xs-6"> {{assignmentview.assignments.attendanceOrCompletionReq}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-6 col-xs-6"><label>Disenroll Reason</label><span class="pull-right">:</span></div><div class="col-md-6 col-xs-6"> {{assignmentview.assignments.disenrollreason}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <div class="col-lg-6 col-xs-12">
+                            <div class="col-md-6 col-xs-6"><label>Description</label><span class="pull-right">:</span></div><div class="col-md-6 col-xs-6"> {{assignmentview.assignments.description}} </div>
+                        </div>
+                    </div>
+                    <div class="row m-t-lg">
+                        <span class="pull-right"><a ui-sref="programming.view_assignments" class="btn btn-warning">Back</a></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

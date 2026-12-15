@@ -1,0 +1,12 @@
+<table datatable="ng" dt-options="dtOptions" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered">
+    <thead>
+    <tr>
+        <th ng-repeat="field in fieldsObjCopy"> {{field.displayText}} </th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr ng-repeat="customData in customReportData">
+        <td ng-repeat="field in fieldsObjCopy">{{customData[field.field].toString()}}</td>
+    </tr>
+    </tbody>
+</table>

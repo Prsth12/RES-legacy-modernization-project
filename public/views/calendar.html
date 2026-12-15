@@ -1,0 +1,64 @@
+<!--
+<div class="row">
+    <div class="col-md-12">
+        <div ui-calendar="uiConfig.calendar" ng-model="eventSources"></div>
+    </div>
+</div>-->
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-6 col-sm-4">
+        <h2>Calendar</h2>
+    </div>
+    <div class="col-lg-6 col-sm-8">
+        <ol class="breadcrumb">
+            <li>
+                <a ui-sref="dashboards.dashboard_1">Home</a>
+            </li>
+            <li class="active">
+                <strong>Calendar</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content">
+    <div class="row animated fadeInDown">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title row">
+                    <div class="col-lg-12">
+                        <div class="col-lg-8 col-md-8">
+                            <h5>Events</h5>
+                        </div>
+                        <div class="col-lg-2 col-md-12 col-xs-12 col-sm-12">
+                            <h5><input type="radio" icheck name="programEvents" ng-value="'program'" ng-model="eventsType" ng-change="getEvents('program');">Programming</h5>
+                        </div>
+                        <div class="col-lg-2 col-md-12 col-xs-12 col-sm-12">
+                            <h5><input type="radio" icheck name="generalEvents" ng-value="'general'" ng-model="eventsType" ng-change="getEvents('general');">General</h5>
+                        </div>
+                    </div>
+                    <div class="col-lg-12" ng-if="programSearch">
+                        <div class="col-lg-6 col-xs-12 col-sm-12 calender-width">
+                        <label>Service Type</label>
+                        <select select2="" name="programname" ng-model="initiative.programname" class="form-control" ng-options="name._id as name.programNameDesc for name in allprograms" ng-required="true"
+                                ng-change="getServiceInitiative(initiative.programname)">
+                            <option value="" ng-selected="true">-- All --</option>
+                        </select>
+                    </div>
+                        <div class="col-lg-6 col-xs-12 col-sm-12 calender-width">
+                            <label>Initiative</label>
+                            <select select2 name="initiative" ng-model="initiative.initiativename" class="form-control" ng-required="true" ng-options="init._id as init.initiative for init in initiativelookups" ng-change="getServiceInitiativeEvents(initiative)">
+                                <option value="" ng-selected="true">-- All --</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="ibox-content ui-calendar">
+                    <div id="loading">
+                        <img id="loading-images" src="img/spinner.gif" alt="Loading..."/>
+                    </div>
+                    <div ui-calendar="uiConfig.calendar" calendar="myCalendar1" class="calendar" ng-class="{'loader': !changesApply}" ng-model="eventSources"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
